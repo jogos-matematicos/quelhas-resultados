@@ -39,10 +39,10 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <button type="button" data-l="en" aria-pressed="false">English</button>
 </div>
 <section id="pt" lang="pt">
-<h1>O valor de uma tira do Quelhas: demonstração</h1>
+<h1>O valor de uma tira do Quelhas, e somas de tiras: demonstração</h1>
 <p><a href="index.html">← Voltar aos resultados</a></p>
-<p>Estado: demonstração completa a partir de <strong>um</strong> resultado publicado (Siegel, <em>On the General Dead-Ending Universe of Partizan Games</em>, Games of No Chance 6, MSRI Publ. 71, Teorema 3.1), mais argumentos elementares. <strong>Não foi revista por ninguém.</strong> Foi também verificada por programa (<a href="prova_tira.py">prova_tira.py</a>).</p>
-<h2>Enunciado</h2>
+<p>Estado: demonstração completa a partir de <strong>um</strong> resultado publicado (Siegel, <em>On the General Dead-Ending Universe of Partizan Games</em>, Games of No Chance 6, MSRI Publ. 71, Teorema 3.1), mais argumentos elementares, em duas partes: o valor de uma tira (Parte 1) e a comparação de posições com várias tiras do mesmo dono (Parte 2, Teorema 2). <strong>Não foi revista por ninguém.</strong> Foi também verificada por programa (<a href="prova_tira.py">prova_tira.py</a> e <a href="prova_somas.py">prova_somas.py</a>).</p>
+<h2>Parte 1. O valor de uma tira: enunciado</h2>
 <p>Uma <strong>tira</strong> é uma fila de n casas livres seguidas, isolada (nenhuma das casas tem vizinha livre na direção perpendicular), de modo que só um jogador lá pode jogar. Cada jogada do dono tapa 2 ou mais casas seguidas da tira.</p>
 <p>Chamamos Right ao dono e Left ao outro. (Se o dono for o Left, troca-se tudo pelo conjugado, e o resultado é o mesmo com os papéis trocados.)</p>
 <p>Seja Q<sub>n</sub> a tira de n casas e W<sub>k</sub> o jogo de espera de ordem k:</p>
@@ -96,9 +96,49 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <p>Por (S), W<sub>k</sub> ≥<sub>E</sub> Q<sub>n</sub>. Juntando os dois sentidos, Q<sub>n</sub> ≡<sub>E</sub> W<sub>k</sub>. □</p>
 <h2>Consequências</h2>
 <ol>
-<li><strong>Tiras de 2k e 2k+1 casas valem o mesmo.</strong> (Imediato do Teorema.)</li>
-<li><strong>Entre tiras de 2 ou mais casas, uma mais comprida nunca prejudica o dono:</strong> W<sub>k</sub> ≥<sub>E</sub> W<sub>k+1</sub> para todo k ≥ 1 (Lema 2 com G = W<sub>k</sub>, que é diferente de 0 e tem rank k ≤ k+1). Isto <strong>não</strong> vale de zero para uma tira: W<sub>0</sub> = 0 e W<sub>1</sub> são incomparáveis. É o efeito da paridade: em misère, uma jogada a mais, por si só, pode prejudicar o dono.</li>
+<li><p><strong>Tiras de 2k e 2k+1 casas valem o mesmo.</strong> (Imediato do Teorema.)</p>
+</li>
+<li><p><strong>Entre tiras de 2 ou mais casas, uma mais comprida nunca prejudica o dono:</strong> W<sub>k</sub> ≥<sub>E</sub> W<sub>k+1</sub> para todo k ≥ 1 (Lema 2 com G = W<sub>k</sub>, que é diferente de 0 e tem rank k ≤ k+1). Isto <strong>não</strong> vale de zero para uma tira: W<sub>0</sub> = 0 e W<sub>1</sub> são incomparáveis. É o efeito da paridade: em misère, uma jogada a mais, por si só, pode prejudicar o dono.</p>
+</li>
+<li><p><strong>Numa tira isolada só há duas jogadas que valem a pena, em qualquer posição.</strong> Seja L o comprimento da tira e k = ⌊L/2⌋. Fechar a tira toda (ou deixar só casas sem jogada) leva a 0. Tapar 2 casas na ponta deixa uma tira de L − 2 casas, que vale W<sub>k−1</sub>. Qualquer outra jogada na tira deixa duas tiras de metades i e j com i + j ≤ k − 1 e i + j ≥ 1, e W<sub>i</sub> + W<sub>j</sub> ≥<sub>E</sub> W<sub>k−1</sub> (Lema 3). Ou seja, <strong>qualquer outra jogada é, no máximo, tão boa como tapar 2 casas na ponta</strong>, seja qual for o resto do tabuleiro (por (C)). Em particular, partir uma tira em duas nunca ajuda o dono. Isto estende o Corolário 6.3 da nota técnica (que vale só para posições feitas só de tiras) a qualquer posição.</p>
+</li>
 </ol>
+<h2>Parte 2. Somas de tiras do mesmo dono</h2>
+<p>Já sabemos o valor de cada tira. Falta saber como se comparam <strong>posições com várias tiras</strong> do mesmo dono. Uma posição só com tiras do Right, de comprimentos n<sub>1</sub>, …, n<sub>p</sub> (todos ≥ 2), vale G<sub>A</sub> = W<sub>a<sub>1</sub></sub> + … + W<sub>a<sub>p</sub></sub>, com a<sub>i</sub> = ⌊n<sub>i</sub>/2⌋ (pelo Teorema e por (C)). Escrevemos A = (a<sub>1</sub> ≥ … ≥ a<sub>p</sub>) e, para outro multiconjunto B = (b<sub>1</sub> ≥ … ≥ b<sub>q</sub>), S<sub>m</sub>(A) para a soma dos m maiores elementos de A (para m ≥ p, S<sub>m</sub>(A) é o total de A, que escrevemos tot(A)).</p>
+<p><strong>Teorema 2.</strong> G<sub>A</sub> ≥<sub>E</sub> G<sub>B</sub> se e só se q ≤ p e S<sub>m</sub>(A) ≤ S<sub>m</sub>(B) para todo m ≥ 1.</p>
+<p>Em palavras: G<sub>A</sub> é pelo menos tão bom para o Left (o adversário do dono) como G<sub>B</sub> se e só se B não tem mais partes do que A e, para cada m, as m maiores partes de B somam pelo menos tanto como as m maiores de A. Do lado do dono: <strong>o dono prefere ter menos tiras, e tiras mais concentradas e mais compridas.</strong></p>
+<p><strong>Corolário 1 (não há mais simplificações).</strong> G<sub>A</sub> ≡<sub>E</sub> G<sub>B</sub> se e só se A = B como multiconjuntos. Em particular, duas posições de tiras do mesmo dono só são equivalentes se tiverem as mesmas metades ⌊n/2⌋; por exemplo, duas tiras de 2 casas (W<sub>1</sub> + W<sub>1</sub>) <strong>não</strong> valem uma de 4 (W<sub>2</sub>). O monóide das posições só com tiras de um dono é o monóide comutativo livre gerado pelos W<sub>k</sub>, k ≥ 1.</p>
+<p><strong>Corolário 2 (exemplos).</strong> W<sub>1</sub> + W<sub>1</sub> ≥ W<sub>2</sub> (duas tiras de 2 casas são piores para o dono do que uma de 4); W<sub>2</sub> + W<sub>1</sub> ≥ W<sub>3</sub>; W<sub>5</sub> + W<sub>3</sub> ≥ W<sub>6</sub> + W<sub>2</sub> (passar casas de uma tira mais curta para uma mais comprida ajuda o dono, mesmo mantendo o total). Já W<sub>1</sub> não é comparável com W<sub>1</sub> + W<sub>1</sub>, nem com 0: é o efeito da paridade.</p>
+<h3>Demonstração do Teorema 2</h3>
+<p>Escrevemos R(A,B) para &quot;q ≤ p e S<sub>m</sub>(A) ≤ S<sub>m</sub>(B) para todo m&quot;. As jogadas do Right em G<sub>A</sub> são, para cada parte x de A: <strong>D(x)</strong>, substituir x por x − 1 (se x = 1 a parte desaparece), e <strong>E(x)</strong>, apagar a parte (só difere de D(x) se x ≥ 2). Dizemos que A&#39; &quot;sai de A por uma jogada&quot; quando resulta de aplicar D ou E a uma parte de A. G<sub>A</sub> é um Left dead-end (soma de Left dead-ends) e é literalmente 0 se e só se A é vazio. A demonstração é por indução na soma tot(A) + tot(B); o caso A = B = ∅ é trivial.</p>
+<p>Duas observações:</p>
+<ul>
+<li>(M) Se A&#39; sai de A por uma jogada, S<sub>m</sub>(A&#39;) ≤ S<sub>m</sub>(A) para todo m, e tot(A&#39;) ≤ tot(A) − 1.</li>
+<li>(L) Se A&#39; = D(x), e t é a posição da última cópia do valor x em A (ordenado), então S<sub>m</sub>(A&#39;) = S<sub>m</sub>(A) − 1 para m ≥ t e S<sub>m</sub>(A&#39;) = S<sub>m</sub>(A) para m &lt; t.</li>
+</ul>
+<p><strong>(⇐) Suponhamos R(A,B).</strong> Se A = ∅ então q ≤ 0, logo B = ∅ e G<sub>A</sub> ≥ G<sub>B</sub> por (S)(b). Se A ≠ ∅ então B ≠ ∅ (porque S<sub>1</sub>(A) ≤ S<sub>1</sub>(B)). Aplicamos (S): (b) é vazio; para (a), dada uma jogada de A para A&#39;, <strong>escolhemos uma jogada de B para B&#39; com R(A&#39;,B&#39;)</strong>, e G<sub>A&#39;</sub> ≥ G<sub>B&#39;</sub> segue por indução. A regra é:</p>
+<ul>
+<li>se A&#39; = D(x) com x ≥ 2 (A&#39; fica com p partes): B&#39; = D(b<sub>q</sub>), isto é, baixar a menor parte de B;</li>
+<li>caso contrário (A&#39; perde uma parte, de valor y): B&#39; = D(b<sub>q</sub>) se q ≤ p − 1, e B&#39; = E(b<sub>q</sub>) (apagar a menor parte de B) se q = p.</li>
+</ul>
+<p><em>Caso A&#39; = D(x), x ≥ 2.</em> Há p&#39; = p partes em A&#39; e q&#39; ≤ q ≤ p em B&#39;. Seja t como em (L). Por (L) e por S<sub>m</sub>(B&#39;) = S<sub>m</sub>(B) − [m ≥ q]:</p>
+<ul>
+<li>se m &lt; t e m &lt; q, S<sub>m</sub>(A&#39;) = S<sub>m</sub>(A) ≤ S<sub>m</sub>(B) = S<sub>m</sub>(B&#39;);</li>
+<li>se m ≥ t, S<sub>m</sub>(A&#39;) = S<sub>m</sub>(A) − 1 ≤ S<sub>m</sub>(B) − 1 ≤ S<sub>m</sub>(B&#39;);</li>
+<li>se q ≤ m &lt; t, S<sub>m</sub>(B&#39;) = tot(B) − 1, e S<sub>m</sub>(A&#39;) = S<sub>m</sub>(A). Como t &gt; q, S<sub>t</sub>(B) = tot(B), logo S<sub>t</sub>(A) ≤ tot(B), e S<sub>t</sub>(A) − S<sub>m</sub>(A) ≥ a<sub>t</sub> = x ≥ 2. Então S<sub>m</sub>(A&#39;) = S<sub>m</sub>(A) ≤ tot(B) − 2.</li>
+</ul>
+<p><em>Caso A&#39; perde uma parte de valor y (A&#39; = D(1) ou A&#39; = E(x)).</em> Agora p&#39; = p − 1, e a regra dá q&#39; ≤ p − 1 (se q ≤ p − 1, q&#39; ≤ q; se q = p, apagámos uma parte). Para m &lt; q, S<sub>m</sub>(B&#39;) = S<sub>m</sub>(B) (baixar ou apagar a menor parte não mexe nas m &lt; q maiores) e, por (M), S<sub>m</sub>(A&#39;) ≤ S<sub>m</sub>(A) ≤ S<sub>m</sub>(B) = S<sub>m</sub>(B&#39;). Para m ≥ q:</p>
+<ul>
+<li>se q ≤ p − 1 (B&#39; = D(b<sub>q</sub>)): S<sub>m</sub>(B&#39;) = tot(B) − 1. E S<sub>m</sub>(A&#39;) ≤ tot(A&#39;) = tot(A) − y ≤ tot(B) − y ≤ tot(B) − 1, porque tot(A) = S<sub>p</sub>(A) ≤ S<sub>p</sub>(B) = tot(B);</li>
+<li>se q = p (B&#39; = E(b<sub>q</sub>)): S<sub>m</sub>(B&#39;) = tot(B) − b<sub>q</sub>. E S<sub>m</sub>(A&#39;) ≤ tot(A&#39;) = tot(A) − y ≤ tot(A) − a<sub>p</sub> = S<sub>p−1</sub>(A) ≤ S<sub>p−1</sub>(B) = tot(B) − b<sub>q</sub>, onde se usou y ≥ a<sub>p</sub> (a<sub>p</sub> é a menor parte).</li>
+</ul>
+<p><strong>(⇒) Suponhamos G<sub>A</sub> ≥ G<sub>B</sub>.</strong> Se A = ∅, por (S)(b) B = ∅, e R(A,B) é trivial. Seja A ≠ ∅. Por (S)(a), para cada jogada de A para A&#39; existe uma jogada de B para B&#39; com G<sub>A&#39;</sub> ≥ G<sub>B&#39;</sub>, e por indução R(A&#39;,B&#39;). Em particular B tem jogadas, logo B ≠ ∅.</p>
+<ul>
+<li><em>Contagem.</em> Tomando A&#39; = E(a<sub>p</sub>) (apagar a menor parte), A&#39; tem p − 1 partes, e R(A&#39;,B&#39;) dá q&#39; ≤ p − 1. Como uma jogada em B apaga no máximo uma parte, q ≤ q&#39; + 1 ≤ p.</li>
+<li><em>Somas parciais.</em> Tomando A&#39; = D(a<sub>p</sub>): para m &lt; p, S<sub>m</sub>(A&#39;) = S<sub>m</sub>(A) e, por (M), S<sub>m</sub>(A) = S<sub>m</sub>(A&#39;) ≤ S<sub>m</sub>(B&#39;) ≤ S<sub>m</sub>(B). Para m ≥ p (≥ q): S<sub>m</sub>(A&#39;) = tot(A) − 1 ≤ S<sub>m</sub>(B&#39;) ≤ tot(B) − 1, porque B&#39; perde pelo menos 1 de total; logo tot(A) ≤ tot(B) = S<sub>m</sub>(B).</li>
+</ul>
+<p>Portanto R(A,B). □</p>
+<p><strong>Demonstração do Corolário 1.</strong> G<sub>A</sub> ≡<sub>E</sub> G<sub>B</sub> quer dizer G<sub>A</sub> ≥<sub>E</sub> G<sub>B</sub> e G<sub>B</sub> ≥<sub>E</sub> G<sub>A</sub>. Pelo Teorema 2, q ≤ p e p ≤ q, logo p = q, e S<sub>m</sub>(A) = S<sub>m</sub>(B) para todo m, o que dá a<sub>m</sub> = b<sub>m</sub> para todo m. □</p>
 <h2>O que se verificou por programa</h2>
 <p><a href="prova_tira.py">prova_tira.py</a> implementa a comparação (S) (jogos só com jogadas do Right: G ≥ H se cada jogada de G é ≥ alguma jogada de H, e G = 0 só se H = 0) e constrói as tiras Q<sub>n</sub> a partir das regras (todas as jogadas Q<sub>a</sub> + Q<sub>b</sub>, eliminando opções dominadas). Com <code>python3 prova_tira.py 14 80</code>:</p>
 <ul>
@@ -106,12 +146,14 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <li>W<sub>i</sub> + W<sub>j</sub> ≥ W<sub>k−1</sub> para todas as 294 somas com 0 &lt; i + j ≤ k − 1, k ≤ 14 (o passo-chave do Lema 3), e o rank de W<sub>i</sub> + W<sub>j</sub> é i + j;</li>
 <li>a tira reduzida Q<sub>n</sub> é literalmente W<sub>⌊n/2⌋</sub> para todo n ≤ 80.</li>
 </ul>
+<p>O Teorema 2 (Parte 2) foi verificado por <a href="prova_somas.py">prova_somas.py</a>: comparou o enunciado com o critério (S) aplicado aos jogos reais (373 multiconjuntos com total até 13, 139 129 pares, 0 discordâncias; nenhum par de multiconjuntos diferentes dá o mesmo jogo), e testou a regra de resposta e o passo da ida em todos os multiconjuntos com total até 18 (2 685 356 casos, 0 falhas).</p>
 <p>Isto testa a demonstração, mas não a substitui: o programa usa o mesmo critério (S) em que a demonstração se apoia.</p>
 <h2>Já era conhecido?</h2>
 <ul>
 <li>Os jogos de espera W<sub>k</sub> (no preprint, &quot;perfect murders&quot;) são de Larsson, Milley, Nowakowski, Renault e Santos. O Teorema 5 do preprint (Teorema 6 em GONC 6) é o Lema 2.</li>
 <li>Siegel (GONC 6, Teorema 6.1) calcula os valores das tiras 1×n do <strong>Domineering</strong> no universo dead-ending (cada jogada tapa exatamente 2 casas): o valor tem período 6 e é muito mais complicado. Não é este jogo: no Quelhas cada jogada tapa 2 <strong>ou mais</strong>.</li>
-<li>Nos 10 artigos que li não encontrei esta regra para tiras em que se tapam 2 ou mais casas. Mas não li tudo o que existe, e os autores dos W<sub>k</sub> podem ter reparado. A demonstração é curta, e é possível que já seja conhecida.</li>
+<li>Davies (<em>On factorisations of Left dead ends</em>, arXiv 2409.17871; Alfie Davies é coautor do Quelhas) mostra que toda soma de jogos de espera tem fatorização única (Teorema 7.8). Isto aproxima-se do Corolário 1 (somas de W diferentes não são equivalentes), mas não verifiquei se o implica: depende de os W<sub>k</sub> serem átomos do monóide. Quanto ao Teorema 2 (a ordem completa, por majorização fraca), não o encontrei nos artigos que li.</li>
+<li>Nos 10 artigos que li não encontrei a Parte 1 (o valor das tiras em que se tapam 2 ou mais casas). Mas não li tudo o que existe, e os autores dos W<sub>k</sub> podem ter reparado. A demonstração é curta, e é possível que já seja conhecida.</li>
 </ul>
 <h2>Pontos onde convém um olhar de fora</h2>
 <ol>
@@ -122,10 +164,10 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 
 </section>
 <section id="en" lang="en" hidden>
-<h1>The value of a Quelhas strip: a proof</h1>
+<h1>The value of a Quelhas strip, and sums of strips: a proof</h1>
 <p><a href="index.html">← Back to the results</a></p>
-<p>Status: a complete proof from <strong>one</strong> published result (Siegel, <em>On the General Dead-Ending Universe of Partizan Games</em>, Games of No Chance 6, MSRI Publ. 71, Theorem 3.1), plus elementary arguments. <strong>Nobody has reviewed it.</strong> It was also checked by program (<a href="prova_tira.py">prova_tira.py</a>).</p>
-<h2>Statement</h2>
+<p>Status: a complete proof from <strong>one</strong> published result (Siegel, <em>On the General Dead-Ending Universe of Partizan Games</em>, Games of No Chance 6, MSRI Publ. 71, Theorem 3.1), plus elementary arguments, in two parts: the value of a strip (Part 1) and the comparison of positions with several strips of the same owner (Part 2, Theorem 2). <strong>Nobody has reviewed it.</strong> It was also checked by program (<a href="prova_tira.py">prova_tira.py</a> and <a href="prova_somas.py">prova_somas.py</a>).</p>
+<h2>Part 1. The value of a strip: statement</h2>
 <p>A <strong>strip</strong> is a row of n consecutive free cells, isolated (none of its cells has a free neighbour in the perpendicular direction), so that only one player can move there. Each move by the owner covers 2 or more consecutive cells of the strip.</p>
 <p>We call the owner Right and the other player Left. (If the owner is Left, swap everything for the conjugate; the result is the same with the roles exchanged.)</p>
 <p>Let Q<sub>n</sub> be the strip of n cells and W<sub>k</sub> the waiting game of rank k:</p>
@@ -179,9 +221,49 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <p>By (S), W<sub>k</sub> ≥<sub>E</sub> Q<sub>n</sub>. Putting both directions together, Q<sub>n</sub> ≡<sub>E</sub> W<sub>k</sub>. □</p>
 <h2>Consequences</h2>
 <ol>
-<li><strong>Strips of 2k and 2k+1 cells have the same value.</strong> (Immediate from the Theorem.)</li>
-<li><strong>Among strips of 2 or more cells, a longer strip never hurts its owner:</strong> W<sub>k</sub> ≥<sub>E</sub> W<sub>k+1</sub> for all k ≥ 1 (Lemma 2 with G = W<sub>k</sub>, which is different from 0 and has rank k ≤ k+1). This does <strong>not</strong> hold from zero to a strip: W<sub>0</sub> = 0 and W<sub>1</sub> are incomparable. This is the parity effect: in misère play, one extra move can, by itself, hurt its owner.</li>
+<li><p><strong>Strips of 2k and 2k+1 cells have the same value.</strong> (Immediate from the Theorem.)</p>
+</li>
+<li><p><strong>Among strips of 2 or more cells, a longer strip never hurts its owner:</strong> W<sub>k</sub> ≥<sub>E</sub> W<sub>k+1</sub> for all k ≥ 1 (Lemma 2 with G = W<sub>k</sub>, which is different from 0 and has rank k ≤ k+1). This does <strong>not</strong> hold from zero to a strip: W<sub>0</sub> = 0 and W<sub>1</sub> are incomparable. This is the parity effect: in misère play, one extra move can, by itself, hurt its owner.</p>
+</li>
+<li><p><strong>In an isolated strip only two moves are worth playing, in any position.</strong> Let L be the length of the strip and k = ⌊L/2⌋. Filling the whole strip (or leaving only dead cells) leads to 0. Covering 2 cells at an end leaves a strip of L − 2 cells, which equals W<sub>k−1</sub>. Any other move in the strip leaves two strips with halves i and j, with i + j ≤ k − 1 and i + j ≥ 1, and W<sub>i</sub> + W<sub>j</sub> ≥<sub>E</sub> W<sub>k−1</sub> (Lemma 3). So <strong>any other move is at most as good as covering 2 cells at an end</strong>, whatever the rest of the board (by (C)). In particular, splitting a strip in two never helps its owner. This extends Corollary 6.3 of the technical note (which holds only for positions made only of strips) to any position.</p>
+</li>
 </ol>
+<h2>Part 2. Sums of strips with the same owner</h2>
+<p>We know the value of each strip. It remains to compare <strong>positions with several strips</strong> owned by the same player. A position made only of Right&#39;s strips, of lengths n<sub>1</sub>, …, n<sub>p</sub> (all ≥ 2), equals G<sub>A</sub> = W<sub>a<sub>1</sub></sub> + … + W<sub>a<sub>p</sub></sub>, with a<sub>i</sub> = ⌊n<sub>i</sub>/2⌋ (by the Theorem and by (C)). We write A = (a<sub>1</sub> ≥ … ≥ a<sub>p</sub>) and, for another multiset B = (b<sub>1</sub> ≥ … ≥ b<sub>q</sub>), S<sub>m</sub>(A) for the sum of the m largest elements of A (for m ≥ p, S<sub>m</sub>(A) is the total of A, written tot(A)).</p>
+<p><strong>Theorem 2.</strong> G<sub>A</sub> ≥<sub>E</sub> G<sub>B</sub> if and only if q ≤ p and S<sub>m</sub>(A) ≤ S<sub>m</sub>(B) for all m ≥ 1.</p>
+<p>In words: G<sub>A</sub> is at least as good for Left (the owner&#39;s opponent) as G<sub>B</sub> if and only if B has no more parts than A and, for every m, the m largest parts of B add up to at least as much as the m largest parts of A. From the owner&#39;s side: <strong>the owner prefers fewer strips, and strips that are more concentrated and longer.</strong></p>
+<p><strong>Corollary 1 (no further simplification).</strong> G<sub>A</sub> ≡<sub>E</sub> G<sub>B</sub> if and only if A = B as multisets. In particular, two positions of strips with the same owner are equivalent only if they have the same halves ⌊n/2⌋; for example, two strips of 2 cells (W<sub>1</sub> + W<sub>1</sub>) are <strong>not</strong> worth one of 4 (W<sub>2</sub>). The monoid of positions made only of one owner&#39;s strips is the free commutative monoid generated by the W<sub>k</sub>, k ≥ 1.</p>
+<p><strong>Corollary 2 (examples).</strong> W<sub>1</sub> + W<sub>1</sub> ≥ W<sub>2</sub> (two strips of 2 cells are worse for the owner than one of 4); W<sub>2</sub> + W<sub>1</sub> ≥ W<sub>3</sub>; W<sub>5</sub> + W<sub>3</sub> ≥ W<sub>6</sub> + W<sub>2</sub> (moving cells from a shorter strip to a longer one helps the owner, even keeping the total). On the other hand W<sub>1</sub> is not comparable with W<sub>1</sub> + W<sub>1</sub>, nor with 0: this is the parity effect.</p>
+<h3>Proof of Theorem 2</h3>
+<p>We write R(A,B) for &quot;q ≤ p and S<sub>m</sub>(A) ≤ S<sub>m</sub>(B) for all m&quot;. Right&#39;s moves in G<sub>A</sub> are, for each part x of A: <strong>D(x)</strong>, replace x by x − 1 (if x = 1 the part disappears), and <strong>E(x)</strong>, delete the part (it differs from D(x) only if x ≥ 2). We say that A&#39; &quot;comes from A by a move&quot; when it results from applying D or E to a part of A. G<sub>A</sub> is a Left dead-end (a sum of Left dead-ends) and it is literally 0 if and only if A is empty. The proof is by induction on tot(A) + tot(B); the case A = B = ∅ is trivial.</p>
+<p>Two observations:</p>
+<ul>
+<li>(M) If A&#39; comes from A by a move, S<sub>m</sub>(A&#39;) ≤ S<sub>m</sub>(A) for all m, and tot(A&#39;) ≤ tot(A) − 1.</li>
+<li>(L) If A&#39; = D(x), and t is the position of the last copy of the value x in A (sorted), then S<sub>m</sub>(A&#39;) = S<sub>m</sub>(A) − 1 for m ≥ t and S<sub>m</sub>(A&#39;) = S<sub>m</sub>(A) for m &lt; t.</li>
+</ul>
+<p><strong>(⇐) Suppose R(A,B).</strong> If A = ∅ then q ≤ 0, so B = ∅ and G<sub>A</sub> ≥ G<sub>B</sub> by (S)(b). If A ≠ ∅ then B ≠ ∅ (because S<sub>1</sub>(A) ≤ S<sub>1</sub>(B)). We apply (S): (b) is vacuous; for (a), given a move from A to A&#39;, <strong>we choose a move from B to B&#39; with R(A&#39;,B&#39;)</strong>, and G<sub>A&#39;</sub> ≥ G<sub>B&#39;</sub> follows by induction. The rule is:</p>
+<ul>
+<li>if A&#39; = D(x) with x ≥ 2 (A&#39; keeps p parts): B&#39; = D(b<sub>q</sub>), that is, lower the smallest part of B;</li>
+<li>otherwise (A&#39; loses a part, of value y): B&#39; = D(b<sub>q</sub>) if q ≤ p − 1, and B&#39; = E(b<sub>q</sub>) (delete the smallest part of B) if q = p.</li>
+</ul>
+<p><em>Case A&#39; = D(x), x ≥ 2.</em> A&#39; has p&#39; = p parts and B&#39; has q&#39; ≤ q ≤ p. Let t be as in (L). By (L) and S<sub>m</sub>(B&#39;) = S<sub>m</sub>(B) − [m ≥ q]:</p>
+<ul>
+<li>if m &lt; t and m &lt; q, S<sub>m</sub>(A&#39;) = S<sub>m</sub>(A) ≤ S<sub>m</sub>(B) = S<sub>m</sub>(B&#39;);</li>
+<li>if m ≥ t, S<sub>m</sub>(A&#39;) = S<sub>m</sub>(A) − 1 ≤ S<sub>m</sub>(B) − 1 ≤ S<sub>m</sub>(B&#39;);</li>
+<li>if q ≤ m &lt; t, S<sub>m</sub>(B&#39;) = tot(B) − 1, and S<sub>m</sub>(A&#39;) = S<sub>m</sub>(A). Since t &gt; q, S<sub>t</sub>(B) = tot(B), so S<sub>t</sub>(A) ≤ tot(B), and S<sub>t</sub>(A) − S<sub>m</sub>(A) ≥ a<sub>t</sub> = x ≥ 2. Then S<sub>m</sub>(A&#39;) = S<sub>m</sub>(A) ≤ tot(B) − 2.</li>
+</ul>
+<p><em>Case A&#39; loses a part of value y (A&#39; = D(1) or A&#39; = E(x)).</em> Now p&#39; = p − 1, and the rule gives q&#39; ≤ p − 1 (if q ≤ p − 1, q&#39; ≤ q; if q = p, we deleted a part). For m &lt; q, S<sub>m</sub>(B&#39;) = S<sub>m</sub>(B) (lowering or deleting the smallest part does not touch the m &lt; q largest) and, by (M), S<sub>m</sub>(A&#39;) ≤ S<sub>m</sub>(A) ≤ S<sub>m</sub>(B) = S<sub>m</sub>(B&#39;). For m ≥ q:</p>
+<ul>
+<li>if q ≤ p − 1 (B&#39; = D(b<sub>q</sub>)): S<sub>m</sub>(B&#39;) = tot(B) − 1. And S<sub>m</sub>(A&#39;) ≤ tot(A&#39;) = tot(A) − y ≤ tot(B) − y ≤ tot(B) − 1, because tot(A) = S<sub>p</sub>(A) ≤ S<sub>p</sub>(B) = tot(B);</li>
+<li>if q = p (B&#39; = E(b<sub>q</sub>)): S<sub>m</sub>(B&#39;) = tot(B) − b<sub>q</sub>. And S<sub>m</sub>(A&#39;) ≤ tot(A&#39;) = tot(A) − y ≤ tot(A) − a<sub>p</sub> = S<sub>p−1</sub>(A) ≤ S<sub>p−1</sub>(B) = tot(B) − b<sub>q</sub>, where we used y ≥ a<sub>p</sub> (a<sub>p</sub> is the smallest part).</li>
+</ul>
+<p><strong>(⇒) Suppose G<sub>A</sub> ≥ G<sub>B</sub>.</strong> If A = ∅, by (S)(b) B = ∅, and R(A,B) is trivial. Let A ≠ ∅. By (S)(a), for each move from A to A&#39; there is a move from B to B&#39; with G<sub>A&#39;</sub> ≥ G<sub>B&#39;</sub>, and by induction R(A&#39;,B&#39;). In particular B has moves, so B ≠ ∅.</p>
+<ul>
+<li><em>Count.</em> Taking A&#39; = E(a<sub>p</sub>) (delete the smallest part), A&#39; has p − 1 parts, and R(A&#39;,B&#39;) gives q&#39; ≤ p − 1. Since a move in B deletes at most one part, q ≤ q&#39; + 1 ≤ p.</li>
+<li><em>Partial sums.</em> Taking A&#39; = D(a<sub>p</sub>): for m &lt; p, S<sub>m</sub>(A&#39;) = S<sub>m</sub>(A) and, by (M), S<sub>m</sub>(A) = S<sub>m</sub>(A&#39;) ≤ S<sub>m</sub>(B&#39;) ≤ S<sub>m</sub>(B). For m ≥ p (≥ q): S<sub>m</sub>(A&#39;) = tot(A) − 1 ≤ S<sub>m</sub>(B&#39;) ≤ tot(B) − 1, because B&#39; loses at least 1 of total; so tot(A) ≤ tot(B) = S<sub>m</sub>(B).</li>
+</ul>
+<p>Hence R(A,B). □</p>
+<p><strong>Proof of Corollary 1.</strong> G<sub>A</sub> ≡<sub>E</sub> G<sub>B</sub> means G<sub>A</sub> ≥<sub>E</sub> G<sub>B</sub> and G<sub>B</sub> ≥<sub>E</sub> G<sub>A</sub>. By Theorem 2, q ≤ p and p ≤ q, so p = q, and S<sub>m</sub>(A) = S<sub>m</sub>(B) for all m, which gives a<sub>m</sub> = b<sub>m</sub> for all m. □</p>
 <h2>What was checked by program</h2>
 <p><a href="prova_tira.py">prova_tira.py</a> implements the comparison (S) (games with Right moves only: G ≥ H if each move of G is ≥ some move of H, and G = 0 only if H = 0) and builds the strips Q<sub>n</sub> from the rules (all moves Q<sub>a</sub> + Q<sub>b</sub>, removing dominated options). With <code>python3 prova_tira.py 14 80</code>:</p>
 <ul>
@@ -189,12 +271,14 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <li>W<sub>i</sub> + W<sub>j</sub> ≥ W<sub>k−1</sub> for all 294 sums with 0 &lt; i + j ≤ k − 1, k ≤ 14 (the key step of Lemma 3), and the rank of W<sub>i</sub> + W<sub>j</sub> is i + j;</li>
 <li>the reduced strip Q<sub>n</sub> is literally W<sub>⌊n/2⌋</sub> for every n ≤ 80.</li>
 </ul>
+<p>Theorem 2 (Part 2) was checked by <a href="prova_somas.py">prova_somas.py</a>: it compared the statement with criterion (S) applied to the actual games (373 multisets with total up to 13, 139,129 pairs, 0 disagreements; no two different multisets give the same game), and it tested the response rule and the forward step on all multisets with total up to 18 (2,685,356 cases, 0 failures).</p>
 <p>This tests the proof but does not replace it: the program uses the same criterion (S) on which the proof rests.</p>
 <h2>Was it already known?</h2>
 <ul>
 <li>The waiting games W<sub>k</sub> (in the preprint, &quot;perfect murders&quot;) are due to Larsson, Milley, Nowakowski, Renault and Santos. Theorem 5 of the preprint (Theorem 6 in GONC 6) is Lemma 2.</li>
 <li>Siegel (GONC 6, Theorem 6.1) computes the values of the 1×n strips of <strong>Domineering</strong> in the dead-ending universe (each move covers exactly 2 cells): the value has period 6 and is much more complicated. It is not this game: in Quelhas each move covers 2 <strong>or more</strong>.</li>
-<li>In the 10 papers I read I did not find this rule for strips where 2 or more cells are covered. But I have not read everything that exists, and the authors of the W<sub>k</sub> may have noticed it. The proof is short, and it may well be already known.</li>
+<li>Davies (<em>On factorisations of Left dead ends</em>, arXiv 2409.17871; Alfie Davies is a co-author of Quelhas) shows that every sum of waiting games has a unique factorisation (Theorem 7.8). This comes close to Corollary 1 (different sums of W are not equivalent), but I have not checked that it implies it: that depends on the W<sub>k</sub> being atoms of the monoid. As for Theorem 2 (the full order, by weak majorization), I did not find it in the papers I read.</li>
+<li>In the 10 papers I read I did not find Part 1 (the value of strips where 2 or more cells are covered). But I have not read everything that exists, and the authors of the W<sub>k</sub> may have noticed it. The proof is short, and it may well be already known.</li>
 </ul>
 <h2>Points that deserve an outside look</h2>
 <ol>
