@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quelhas: resultados, solver e bot / results, solver and bot</title>
+<meta name="description" content="Resultados, solver e bot do Quelhas, o jogo de Carlos P. Santos e Alfie Davies, por Alexandre Santos. / Results, solver and bot for Quelhas, the game by Carlos P. Santos and Alfie Davies.">
+<style>
+:root{--fundo:#fafaf7;--texto:#1d1f23;--suave:#5b616b;--linha:#e2e2dc;--destaque:#1f4e79;--cartao:#ffffff;--codigo:#f0f0ea}
+@media (prefers-color-scheme: dark){:root{--fundo:#16181c;--texto:#e8e8e3;--suave:#a0a6af;--linha:#2d3138;--destaque:#8fb8e6;--cartao:#1d2025;--codigo:#23272d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font:17px/1.65 Georgia,"Times New Roman",serif}
+main{max-width:46rem;margin:0 auto;padding:1.2rem 1.2rem 4rem}
+.lingua{display:flex;justify-content:flex-end;gap:.4rem;margin:0 0 1rem;font:14px system-ui,sans-serif}
+.lingua button{cursor:pointer;border:1px solid var(--linha);background:var(--cartao);color:var(--texto);padding:.35rem .8rem;border-radius:6px;font:inherit}
+.lingua button[aria-pressed="true"]{background:var(--destaque);border-color:var(--destaque);color:var(--fundo);font-weight:700}
+.lingua button:focus-visible{outline:2px solid var(--destaque);outline-offset:2px}
+h1,h2,h3{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.25}
+h1{font-size:2rem;margin:.6rem 0 .6rem}
+h2{font-size:1.3rem;margin:2.6rem 0 .7rem;padding-top:1.2rem;border-top:1px solid var(--linha)}
+p,li{max-width:42rem}
+a{color:var(--destaque)}
+code{background:var(--codigo);padding:.1em .35em;border-radius:4px;font-size:.92em}
+em{color:var(--suave)}
+.tabela{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;font:15px system-ui,sans-serif;min-width:100%}
+th,td{border:1px solid var(--linha);padding:.35rem .6rem;text-align:center}
+th{background:var(--codigo)}
+tbody tr:nth-child(even){background:var(--cartao)}
+footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<main>
+<div class="lingua" role="group" aria-label="Língua / Language">
+<button type="button" data-l="pt" aria-pressed="true">Português</button>
+<button type="button" data-l="en" aria-pressed="false">English</button>
+</div>
+<section id="pt" lang="pt">
+<h1>Quelhas: resultados, solver e bot</h1>
+<p>Página de Alexandre Santos sobre o Quelhas, o jogo de <strong>Carlos P. Santos e Alfie Davies</strong> jogado no Campeonato Nacional de Jogos Matemáticos (CNJM). Reúne o que foi calculado ou demonstrado sobre o jogo, com o estado de cada resultado.</p>
+<p>Cada resultado tem uma etiqueta:</p>
+<ul>
+<li><strong>Demonstrado</strong>: há uma demonstração.</li>
+<li><strong>Calculado</strong>: obtido por computador, com programa exato e verificações cruzadas, mas sem certificado independente.</li>
+<li><strong>Observado</strong>: padrão visto nos dados, sem demonstração.</li>
+</ul>
+<p>Documentos completos, com as demonstrações, as tabelas e o código para repetir os cálculos:</p>
+<ul>
+<li>Nota técnica (inglês): <a href="https://doi.org/10.5281/zenodo.24634421">https://doi.org/10.5281/zenodo.24634421</a></li>
+<li>Base de Conhecimento (português e inglês): <a href="https://doi.org/10.5281/zenodo.24634038">https://doi.org/10.5281/zenodo.24634038</a></li>
+</ul>
+<h2>As regras, em poucas linhas</h2>
+<p>Tabuleiro 10×10. O Vertical (começa) e o Horizontal jogam alternadamente. Cada jogada ocupa <strong>2 ou mais</strong> casas livres seguidas: numa coluna, para o Vertical; numa linha, para o Horizontal. <strong>Perde quem faz a última jogada</strong> (misère); quem não tem jogada ganha. Joga-se com a <strong>regra da troca</strong>: depois do primeiro lance, o segundo jogador pode trocar de lado.</p>
+<h2>1. A regra da troca dá a vitória ao segundo jogador (demonstrado)</h2>
+<p>Como cada partida acaba e não há empates, cada posição é ganha por um dos jogadores. Depois do primeiro lance, o segundo jogador escolhe o lado que ganha nessa posição. Por isso, com jogo perfeito, ganha sempre o segundo jogador, em qualquer tamanho de tabuleiro. Na prática, quem abre procura aberturas difíceis de avaliar.</p>
+<h2>2. O 10×10 sem troca: ganha quem joga primeiro (calculado)</h2>
+<p>Sem a regra da troca, quem joga primeiro ganha, seja qual for o lado:</p>
+<ul>
+<li>o Vertical ganha abrindo com a coluna E inteira (<strong>E1-E10</strong>);</li>
+<li>o Horizontal, se começar, ganha com a linha 5 inteira (<strong>A5-J5</strong>).</li>
+</ul>
+<p>Obtido com o solver paralelo, repetido com as simplificações desligadas e com outro número de threads; o solver original, de uma só thread, confirma as duas aberturas.</p>
+<h2>3. Aberturas do Vertical (calculado)</h2>
+<ul>
+<li><strong>De 2×2 a 9×9</strong>: todas as aberturas estão decididas. Nenhuma abertura vencedora está numa coluna da borda e nenhuma tem só 2 casas (observado de 4×4 a 9×9).</li>
+<li><strong>10×10</strong>: há 450 aberturas do Vertical, em 125 classes (a menos de reflexões). Estão decididas 15:<ul>
+<li>vencem: B1-B10, C1-C10, D1-D10, E1-E10, E1-E9;</li>
+<li>perdem: A1-A10, B1-B9, A1-A2, A1-A3, A1-A4, A1-A5, A1-A9, E1-E2, E1-E6, E4-E5.</li>
+<li>B1-B10, B1-B9 e E1-E9 vêm de um só cálculo cada, ainda não repetido. As restantes ficaram por decidir com o tempo e a memória disponíveis (até cerca de uma hora cada).</li>
+</ul>
+</li>
+</ul>
+<h2>4. Quem ganha em cada tabuleiro retangular (calculado)</h2>
+<p>Tabuleiro de m linhas por n colunas, sem troca. <strong>N</strong> = ganha quem começa; <strong>P</strong> = ganha o segundo; <strong>L</strong> = ganha o Vertical, comece quem começar; <strong>R</strong> = ganha o Horizontal, comece quem começar.</p>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>m \ n</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+<th>11</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1</strong></td>
+<td>N</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>R</td>
+<td>P</td>
+<td>L</td>
+<td>N</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>R</td>
+<td>R</td>
+<td>P</td>
+<td>L</td>
+<td>N</td>
+<td>N</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>R</td>
+<td>N</td>
+<td>R</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td>R</td>
+<td>L</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+</tr>
+<tr>
+<td><strong>6</strong></td>
+<td>R</td>
+<td>L</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+</tr>
+<tr>
+<td><strong>7</strong></td>
+<td>R</td>
+<td>L</td>
+<td>L</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+</tr>
+<tr>
+<td><strong>8</strong></td>
+<td>R</td>
+<td>L</td>
+<td>L</td>
+<td>N</td>
+<td>L</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+</tr>
+<tr>
+<td><strong>9</strong></td>
+<td>R</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+</tr>
+<tr>
+<td><strong>10</strong></td>
+<td>R</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>?</td>
+</tr>
+<tr>
+<td><strong>11</strong></td>
+<td>R</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>?</td>
+<td>?</td>
+</tr>
+</tbody></table></div>
+<p>A coluna 11 e a linha 11 são novas (dezembro de 2026). O 4×11 foi confirmado por um segundo programa, independente. O 10×11 e o 11×11 ficaram por decidir: a abertura F1-F11 do 11×11 não ficou decidida numa noite de cálculo.</p>
+<h2>5. Só casas exclusivas: contam-se as tiras (demonstrado)</h2>
+<p>Uma casa é <strong>exclusiva</strong> de um jogador quando só ele lá pode jogar. As casas exclusivas do Vertical formam tiras verticais, e as do Horizontal tiras horizontais. Quando todas as casas livres são exclusivas (ou isoladas): <strong>quem tem a vez ganha se e só se não tem mais tiras do que o adversário.</strong> O comprimento das tiras não interessa; quem está a ganhar fecha cada tira numa só jogada.</p>
+<p>Este resultado é um caso particular de um lema de Rebecca Milley sobre somas de jogos sem saída (<em>dead ends</em>): tese de doutoramento, Universidade de Dalhousie, 2013, Lema 5.3.1.</p>
+<h2>6. Tiras e quadrados 2×2: uma fórmula fechada (demonstrado com ajuda do computador)</h2>
+<p>Para posições feitas só de tiras isoladas e de quadrados 2×2 isolados há uma fórmula que diz quem ganha, a partir de quatro números: a diferença no número de tiras, o número de quadrados, e duas contagens ligadas às tiras de 4 ou mais casas. A fórmula está na nota técnica (Teoremas 7.7 e 7.10).</p>
+<ul>
+<li>Foi verificada em <strong>todas as 13 762 854 posições</strong> deste tipo que cabem num 10×10.</li>
+<li>O passo de indução da demonstração foi decidido pelo solver Z3.</li>
+<li>Vale para tiras de 2 a 11 casas. Com tiras de 12 ou 13 casas o Z3 encontra contraexemplos, por isso esse limite é necessário.</li>
+</ul>
+<h2>7. O valor de uma tira no universo <em>dead-ending</em> (calculado; talvez já conhecido)</h2>
+<p>Uma barra só ocupa casas e nunca cria jogadas, por isso o Quelhas pertence ao universo dos jogos <em>dead-ending</em> estudado por Milley, Renault, Siegel, Davies e outros. Nesse universo, os cálculos dão: <strong>uma tira isolada de n casas vale o jogo de espera W de ordem ⌊n/2⌋</strong>, com W₀ = 0 e W_k = {· | 0, W_{k−1}}.</p>
+<ul>
+<li>As tiras de 2k e 2k+1 casas valem o mesmo.</li>
+<li>Uma tira mais comprida nunca prejudica o seu dono.</li>
+<li>Só com tiras no tabuleiro cada uma conta 1 (secção 5). Com zonas disputadas, tiras de tamanhos diferentes já não valem o mesmo: a de 4 ou 5 casas pode gastar 1 ou 2 jogadas, e isso muda a paridade.</li>
+</ul>
+<p>Verificado por programa até n = 20, com o critério de comparação de Siegel para fins mortos. Há um argumento curto a partir dos resultados publicados (Larsson, Milley, Nowakowski, Renault e Santos, <em>Games of No Chance 6</em>, Teorema 6; Siegel, <em>Games of No Chance 6</em>, Teorema 3.1 e Lema 3.7), mas não está revisto por ninguém. É possível que já seja conhecido.</p>
+<h2>8. Tabuleiros 2×n (em parte demonstrado, em parte calculado)</h2>
+<ul>
+<li><strong>Demonstrado</strong>: para n ≥ 4, o Horizontal a começar ganha; para n ≥ 5, o Vertical perde se abrir na primeira ou na última coluna, e para n ≥ 6 também na segunda ou na penúltima.</li>
+<li><strong>Calculado</strong>: o Horizontal ganha o 2×n, comece quem começar, para todo n de 5 a 54; e o 3×n para todo n de 7 a 20.</li>
+<li><strong>Problema em aberto</strong>: o Horizontal ganha o 2×n para todo n ≥ 5?</li>
+</ul>
+<h2>9. O solver</h2>
+<ul>
+<li>Resolve posições de forma exata (quem ganha com jogo perfeito).</li>
+<li>Parte o tabuleiro em <strong>regiões que não interagem</strong> e reconhece regiões iguais a menos de simetria (sem rodar 90°, que trocaria os jogadores).</li>
+<li>Junta regiões que se comportam da mesma forma e guarda os resultados numa tabela partilhada entre várias threads, cada uma a tentar as jogadas por outra ordem.</li>
+<li>Há uma versão em WebAssembly que corre no navegador e prova posições até cerca de 50 casas livres.</li>
+<li>O código está no arquivo da nota técnica no Zenodo.</li>
+</ul>
+<h2>10. O bot e o site</h2>
+<p>O site (<a href="https://quelhas-privado.asantos-prog.workers.dev">https://quelhas-privado.asantos-prog.workers.dev</a>) tem o Quelhas e os outros jogos do CNJM, para jogar contra um bot ou contra outras pessoas. Está na página de treino do CNJM 2027 da Fábrica Ciência Viva de Aveiro.</p>
+<ul>
+<li><strong>Bot</strong>: vários níveis. O mais forte junta uma pesquisa por tempo, uma rede pequena treinada com posições resolvidas pelo solver e o solver exato no fim do jogo.</li>
+<li><strong>Bot perfeito para o 10×10</strong>: no modo perfeito abre com E1-E10 e daí em diante só faz jogadas com vitória provada.</li>
+<li><strong>Análise por provas</strong>: na parte final de uma partida que o solver consegue resolver, o site mostra em que lance a partida ficou decidida e que lance deitou fora uma vitória.</li>
+<li>O Quelhas está também descrito para o sistema Ludii (Universidade de Maastricht), em proposta.</li>
+</ul>
+<h2>Problemas em aberto</h2>
+<ol>
+<li>O 2×n é do Horizontal para todo n ≥ 5?</li>
+<li>As 110 classes de aberturas do 10×10 que ainda não estão decididas.</li>
+<li>O 10×11 e o 11×11.</li>
+<li>Uma teoria para as zonas disputadas, que são o meio-jogo real.</li>
+</ol>
+
+</section>
+<section id="en" lang="en" hidden>
+<h1>Quelhas: results, solver and bot</h1>
+<p>A page by Alexandre Santos about Quelhas, the game by <strong>Carlos P. Santos and Alfie Davies</strong> played in the Portuguese National Championship of Mathematical Games (CNJM). It collects what has been computed or proved about the game, with the status of each result.</p>
+<p>Each result carries a label:</p>
+<ul>
+<li><strong>Proved</strong>: there is a proof.</li>
+<li><strong>Computed</strong>: obtained by computer, with an exact program and cross-checks, but without an independent certificate.</li>
+<li><strong>Observed</strong>: a pattern seen in the data, without a proof.</li>
+</ul>
+<p>Full documents, with the proofs, the tables and the code to repeat the computations:</p>
+<ul>
+<li>Technical note (English): <a href="https://doi.org/10.5281/zenodo.24634421">https://doi.org/10.5281/zenodo.24634421</a></li>
+<li>Knowledge Base (Portuguese and English): <a href="https://doi.org/10.5281/zenodo.24634038">https://doi.org/10.5281/zenodo.24634038</a></li>
+</ul>
+<h2>The rules in a few lines</h2>
+<p>10×10 board. Vertical (who starts) and Horizontal play alternately. Each move occupies <strong>2 or more</strong> consecutive free cells: in a column for Vertical, in a row for Horizontal. <strong>The player who makes the last move loses</strong> (misère); a player with no move wins. The game is played with the <strong>pie rule</strong>: after the first move, the second player may swap sides.</p>
+<h2>1. The pie rule gives the win to the second player (proved)</h2>
+<p>Since every game ends and there are no draws, every position is won by one of the players. After the first move, the second player chooses the side that wins that position. So with perfect play the second player always wins, on any board size. In practice, the opener looks for openings that are hard to evaluate.</p>
+<h2>2. 10×10 without the pie rule: the first player wins (computed)</h2>
+<p>Without the pie rule, the first player wins, whichever side they play:</p>
+<ul>
+<li>Vertical wins by opening with the whole column E (<strong>E1-E10</strong>);</li>
+<li>Horizontal, if starting, wins with the whole row 5 (<strong>A5-J5</strong>).</li>
+</ul>
+<p>Obtained with the parallel solver, repeated with the simplifications switched off and with a different number of threads; the original single-thread solver confirms both openings.</p>
+<h2>3. Vertical&#39;s openings (computed)</h2>
+<ul>
+<li><strong>From 2×2 to 9×9</strong>: every opening is decided. No winning opening is in an edge column and none has only 2 cells (observed from 4×4 to 9×9).</li>
+<li><strong>10×10</strong>: there are 450 Vertical openings, in 125 classes (up to reflections). 15 are decided:<ul>
+<li>win: B1-B10, C1-C10, D1-D10, E1-E10, E1-E9;</li>
+<li>lose: A1-A10, B1-B9, A1-A2, A1-A3, A1-A4, A1-A5, A1-A9, E1-E2, E1-E6, E4-E5.</li>
+<li>B1-B10, B1-B9 and E1-E9 each come from a single computation, not yet repeated. The rest remained undecided with the time and memory available (up to about an hour each).</li>
+</ul>
+</li>
+</ul>
+<h2>4. Who wins on every rectangular board (computed)</h2>
+<p>Board with m rows by n columns, without the pie rule. <strong>N</strong> = the player who starts wins; <strong>P</strong> = the second player wins; <strong>L</strong> = Vertical wins whoever starts; <strong>R</strong> = Horizontal wins whoever starts.</p>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>m \ n</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+<th>11</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1</strong></td>
+<td>N</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>R</td>
+<td>P</td>
+<td>L</td>
+<td>N</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>R</td>
+<td>R</td>
+<td>P</td>
+<td>L</td>
+<td>N</td>
+<td>N</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>R</td>
+<td>N</td>
+<td>R</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td>R</td>
+<td>L</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+</tr>
+<tr>
+<td><strong>6</strong></td>
+<td>R</td>
+<td>L</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+</tr>
+<tr>
+<td><strong>7</strong></td>
+<td>R</td>
+<td>L</td>
+<td>L</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+</tr>
+<tr>
+<td><strong>8</strong></td>
+<td>R</td>
+<td>L</td>
+<td>L</td>
+<td>N</td>
+<td>L</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+</tr>
+<tr>
+<td><strong>9</strong></td>
+<td>R</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+</tr>
+<tr>
+<td><strong>10</strong></td>
+<td>R</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>?</td>
+</tr>
+<tr>
+<td><strong>11</strong></td>
+<td>R</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>?</td>
+<td>?</td>
+</tr>
+</tbody></table></div>
+<p>Column 11 and row 11 are new (December 2026). 4×11 was confirmed by a second, independent program. 10×11 and 11×11 remain undecided: the F1-F11 opening on 11×11 was not decided in one night of computation.</p>
+<h2>5. Only exclusive cells: just count the strips (proved)</h2>
+<p>A cell is <strong>exclusive</strong> to a player when only that player can move there. Vertical&#39;s exclusive cells form vertical strips, and Horizontal&#39;s form horizontal strips. When all free cells are exclusive (or isolated): <strong>the player to move wins if and only if they have no more strips than the opponent.</strong> The length of the strips does not matter; the winning player closes each strip in a single move.</p>
+<p>This result is a special case of a lemma by Rebecca Milley on sums of dead-end games: PhD thesis, Dalhousie University, 2013, Lemma 5.3.1.</p>
+<h2>6. Strips and 2×2 squares: a closed formula (proved with computer help)</h2>
+<p>For positions made only of isolated strips and isolated 2×2 squares there is a formula that says who wins, from four numbers: the difference in the number of strips, the number of squares, and two counts related to the strips of 4 or more cells. The formula is in the technical note (Theorems 7.7 and 7.10).</p>
+<ul>
+<li>It was checked on <strong>all 13,762,854 positions</strong> of this kind that fit on a 10×10 board.</li>
+<li>The induction step of the proof was decided by the Z3 solver.</li>
+<li>It holds for strips of 2 to 11 cells. With strips of 12 or 13 cells Z3 finds counterexamples, so this limit is necessary.</li>
+</ul>
+<h2>7. The value of a strip in the dead-ending universe (computed; perhaps already known)</h2>
+<p>A bar only occupies cells and never creates moves, so Quelhas belongs to the universe of <em>dead-ending</em> games studied by Milley, Renault, Siegel, Davies and others. In that universe, the computations give: <strong>an isolated strip of n cells equals the waiting game W of order ⌊n/2⌋</strong>, with W₀ = 0 and W_k = {· | 0, W_{k−1}}.</p>
+<ul>
+<li>Strips of 2k and 2k+1 cells have the same value.</li>
+<li>A longer strip never hurts its owner.</li>
+<li>With only strips on the board each one counts 1 (section 5). With contested zones, strips of different sizes no longer have the same value: one of 4 or 5 cells may spend 1 or 2 moves, and that changes the parity.</li>
+</ul>
+<p>Checked by program up to n = 20, with Siegel&#39;s comparison criterion for dead ends. There is a short argument from published results (Larsson, Milley, Nowakowski, Renault and Santos, <em>Games of No Chance 6</em>, Theorem 6; Siegel, <em>Games of No Chance 6</em>, Theorem 3.1 and Lemma 3.7), but nobody has reviewed it. It may well be already known.</p>
+<h2>8. 2×n boards (partly proved, partly computed)</h2>
+<ul>
+<li><strong>Proved</strong>: for n ≥ 4, Horizontal wins when starting; for n ≥ 5, Vertical loses if they open in the first or the last column, and for n ≥ 6 also in the second or the second-to-last.</li>
+<li><strong>Computed</strong>: Horizontal wins 2×n, whoever starts, for every n from 5 to 54; and 3×n for every n from 7 to 20.</li>
+<li><strong>Open problem</strong>: does Horizontal win 2×n for every n ≥ 5?</li>
+</ul>
+<h2>9. The solver</h2>
+<ul>
+<li>It solves positions exactly (who wins with perfect play).</li>
+<li>It splits the board into <strong>regions that do not interact</strong> and recognises regions that are equal up to symmetry (without rotating by 90°, which would swap the players).</li>
+<li>It merges regions that behave the same way and stores the results in a table shared between several threads, each trying the moves in a different order.</li>
+<li>There is a WebAssembly version that runs in the browser and proves positions with up to about 50 free cells.</li>
+<li>The code is in the technical note&#39;s archive on Zenodo.</li>
+</ul>
+<h2>10. The bot and the website</h2>
+<p>The website (<a href="https://quelhas-privado.asantos-prog.workers.dev">https://quelhas-privado.asantos-prog.workers.dev</a>) has Quelhas and the other CNJM games, to play against a bot or against other people. It is on the CNJM 2027 training page of the Fábrica Ciência Viva de Aveiro.</p>
+<ul>
+<li><strong>Bot</strong>: several levels. The strongest combines a timed search, a small network trained on positions solved by the solver, and the exact solver in the endgame.</li>
+<li><strong>Perfect bot for 10×10</strong>: in perfect mode it opens with E1-E10 and from then on only plays moves with a proven win.</li>
+<li><strong>Proof-based analysis</strong>: in the final part of a game that the solver can resolve, the site shows at which move the game was decided and which move threw away a win.</li>
+<li>Quelhas is also described for the Ludii system (Maastricht University), as a proposal.</li>
+</ul>
+<h2>Open problems</h2>
+<ol>
+<li>Does Horizontal win 2×n for every n ≥ 5?</li>
+<li>The 110 classes of 10×10 openings that are still undecided.</li>
+<li>10×11 and 11×11.</li>
+<li>A theory for contested zones, which are the real middle game.</li>
+</ol>
+
+</section>
+<footer>Alexandre Santos &middot; 2026</footer>
+</main>
+<script>
+(function(){
+  var chave="quelhas_lingua";
+  function escolher(l,guardar){
+    if(l!=="pt"&&l!=="en")l="pt";
+    document.getElementById("pt").hidden=(l!=="pt");
+    document.getElementById("en").hidden=(l!=="en");
+    document.documentElement.lang=l;
+    document.title=l==="pt"?"Quelhas: resultados, solver e bot":"Quelhas: results, solver and bot";
+    var bs=document.querySelectorAll(".lingua button");
+    for(var i=0;i<bs.length;i++)bs[i].setAttribute("aria-pressed",bs[i].dataset.l===l?"true":"false");
+    if(guardar){try{localStorage.setItem(chave,l)}catch(e){}}
+    try{var u=new URL(location.href);u.searchParams.set("lang",l);history.replaceState(null,"",u)}catch(e){}
+  }
+  var inicial=null;
+  try{inicial=new URL(location.href).searchParams.get("lang")}catch(e){}
+  if(!inicial){try{inicial=localStorage.getItem(chave)}catch(e){}}
+  if(!inicial){inicial=/^pt/i.test(navigator.language||"")?"pt":"en"}
+  escolher(inicial,false);
+  document.querySelector(".lingua").addEventListener("click",function(e){
+    var b=e.target.closest("button");
+    if(b)escolher(b.dataset.l,true);
+  });
+})();
+</script>
+</body>
+</html>
