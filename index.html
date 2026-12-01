@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quelhas: resultados, solver e bot / results, solver and bot</title>
+<title>Quelhas: resultados, solver e bot / Quelhas: results, solver and bot</title>
 <meta name="description" content="Resultados, solver e bot do Quelhas, o jogo de Carlos P. Santos e Alfie Davies, por Alexandre Santos. / Results, solver and bot for Quelhas, the game by Carlos P. Santos and Alfie Davies.">
 <style>
 :root{--fundo:#fafaf7;--texto:#1d1f23;--suave:#5b616b;--linha:#e2e2dc;--destaque:#1f4e79;--cartao:#ffffff;--codigo:#f0f0ea}
@@ -22,6 +22,7 @@ p,li{max-width:42rem}
 a{color:var(--destaque)}
 code{background:var(--codigo);padding:.1em .35em;border-radius:4px;font-size:.92em}
 em{color:var(--suave)}
+sub,sup{font-size:.75em;line-height:0}
 .tabela{overflow-x:auto;margin:1.2rem 0}
 table{border-collapse:collapse;font:15px system-ui,sans-serif;min-width:100%}
 th,td{border:1px solid var(--linha);padding:.35rem .6rem;text-align:center}
@@ -257,14 +258,15 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <li>O passo de indução da demonstração foi decidido pelo solver Z3.</li>
 <li>Vale para tiras de 2 a 11 casas. Com tiras de 12 ou 13 casas o Z3 encontra contraexemplos, por isso esse limite é necessário.</li>
 </ul>
-<h2>7. O valor de uma tira no universo <em>dead-ending</em> (calculado; talvez já conhecido)</h2>
-<p>Uma barra só ocupa casas e nunca cria jogadas, por isso o Quelhas pertence ao universo dos jogos <em>dead-ending</em> estudado por Milley, Renault, Siegel, Davies e outros. Nesse universo, os cálculos dão: <strong>uma tira isolada de n casas vale o jogo de espera W de ordem ⌊n/2⌋</strong>, com W₀ = 0 e W_k = {· | 0, W_{k−1}}.</p>
+<h2>7. O valor de uma tira no universo <em>dead-ending</em> (demonstrado, ainda não revisto; talvez já conhecido)</h2>
+<p>Uma barra só ocupa casas e nunca cria jogadas, por isso o Quelhas pertence ao universo dos jogos <em>dead-ending</em> estudado por Milley, Renault, Siegel, Davies e outros. Nesse universo: <strong>uma tira isolada de n casas vale o jogo de espera W de ordem ⌊n/2⌋</strong>, com W₀ = 0 e W<sub>k</sub> = {· | 0, W<sub>k−1</sub>}.</p>
 <ul>
 <li>As tiras de 2k e 2k+1 casas valem o mesmo.</li>
-<li>Uma tira mais comprida nunca prejudica o seu dono.</li>
+<li>Entre tiras de 2 ou mais casas, uma mais comprida nunca prejudica o seu dono. De zero para uma tira pode prejudicar: é o efeito da paridade.</li>
 <li>Só com tiras no tabuleiro cada uma conta 1 (secção 5). Com zonas disputadas, tiras de tamanhos diferentes já não valem o mesmo: a de 4 ou 5 casas pode gastar 1 ou 2 jogadas, e isso muda a paridade.</li>
 </ul>
-<p>Verificado por programa até n = 20, com o critério de comparação de Siegel para fins mortos. Há um argumento curto a partir dos resultados publicados (Larsson, Milley, Nowakowski, Renault e Santos, <em>Games of No Chance 6</em>, Teorema 6; Siegel, <em>Games of No Chance 6</em>, Teorema 3.1 e Lema 3.7), mas não está revisto por ninguém. É possível que já seja conhecido.</p>
+<p>A demonstração tem uma página e apoia-se num só resultado publicado, o Teorema 3.1 de Siegel (<em>Games of No Chance 6</em>) sobre a comparação de jogos dead-end; o resto é indução. Foi também verificada por programa até n = 80. Os jogos de espera W são de Larsson, Milley, Nowakowski, Renault e Santos. Não foi revista por ninguém, e é possível que já seja conhecido.</p>
+<p><a href="demonstracao.html">Ver a demonstração completa</a></p>
 <h2>8. Tabuleiros 2×n (em parte demonstrado, em parte calculado)</h2>
 <ul>
 <li><strong>Demonstrado</strong>: para n ≥ 4, o Horizontal a começar ganha; para n ≥ 5, o Vertical perde se abrir na primeira ou na última coluna, e para n ≥ 6 também na segunda ou na penúltima.</li>
@@ -516,14 +518,15 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <li>The induction step of the proof was decided by the Z3 solver.</li>
 <li>It holds for strips of 2 to 11 cells. With strips of 12 or 13 cells Z3 finds counterexamples, so this limit is necessary.</li>
 </ul>
-<h2>7. The value of a strip in the dead-ending universe (computed; perhaps already known)</h2>
-<p>A bar only occupies cells and never creates moves, so Quelhas belongs to the universe of <em>dead-ending</em> games studied by Milley, Renault, Siegel, Davies and others. In that universe, the computations give: <strong>an isolated strip of n cells equals the waiting game W of order ⌊n/2⌋</strong>, with W₀ = 0 and W_k = {· | 0, W_{k−1}}.</p>
+<h2>7. The value of a strip in the dead-ending universe (proved, not yet reviewed; perhaps already known)</h2>
+<p>A bar only occupies cells and never creates moves, so Quelhas belongs to the universe of <em>dead-ending</em> games studied by Milley, Renault, Siegel, Davies and others. In that universe: <strong>an isolated strip of n cells equals the waiting game W of order ⌊n/2⌋</strong>, with W₀ = 0 and W<sub>k</sub> = {· | 0, W<sub>k−1</sub>}.</p>
 <ul>
 <li>Strips of 2k and 2k+1 cells have the same value.</li>
-<li>A longer strip never hurts its owner.</li>
+<li>Among strips of 2 or more cells, a longer strip never hurts its owner. From zero to one strip it can hurt: this is the parity effect.</li>
 <li>With only strips on the board each one counts 1 (section 5). With contested zones, strips of different sizes no longer have the same value: one of 4 or 5 cells may spend 1 or 2 moves, and that changes the parity.</li>
 </ul>
-<p>Checked by program up to n = 20, with Siegel&#39;s comparison criterion for dead ends. There is a short argument from published results (Larsson, Milley, Nowakowski, Renault and Santos, <em>Games of No Chance 6</em>, Theorem 6; Siegel, <em>Games of No Chance 6</em>, Theorem 3.1 and Lemma 3.7), but nobody has reviewed it. It may well be already known.</p>
+<p>The proof takes one page and rests on a single published result, Theorem 3.1 of Siegel (<em>Games of No Chance 6</em>) on comparing dead-end games; the rest is induction. It was also checked by program up to n = 80. The waiting games W are due to Larsson, Milley, Nowakowski, Renault and Santos. Nobody has reviewed it, and it may well be already known.</p>
+<p><a href="demonstracao.html">See the full proof</a></p>
 <h2>8. 2×n boards (partly proved, partly computed)</h2>
 <ul>
 <li><strong>Proved</strong>: for n ≥ 4, Horizontal wins when starting; for n ≥ 5, Vertical loses if they open in the first or the last column, and for n ≥ 6 also in the second or the second-to-last.</li>
@@ -560,14 +563,20 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <script>
 (function(){
   var chave="quelhas_lingua";
+  var titulos={pt:"Quelhas: resultados, solver e bot",en:"Quelhas: results, solver and bot"};
   function escolher(l,guardar){
     if(l!=="pt"&&l!=="en")l="pt";
     document.getElementById("pt").hidden=(l!=="pt");
     document.getElementById("en").hidden=(l!=="en");
     document.documentElement.lang=l;
-    document.title=l==="pt"?"Quelhas: resultados, solver e bot":"Quelhas: results, solver and bot";
+    document.title=titulos[l];
     var bs=document.querySelectorAll(".lingua button");
     for(var i=0;i<bs.length;i++)bs[i].setAttribute("aria-pressed",bs[i].dataset.l===l?"true":"false");
+    var as=document.querySelectorAll('a[href]');
+    for(var j=0;j<as.length;j++){
+      var h=as[j].getAttribute("href");
+      if(/^(index|demonstracao)\.html/.test(h)){as[j].setAttribute("href",h.split("?")[0]+"?lang="+l)}
+    }
     if(guardar){try{localStorage.setItem(chave,l)}catch(e){}}
     try{var u=new URL(location.href);u.searchParams.set("lang",l);history.replaceState(null,"",u)}catch(e){}
   }

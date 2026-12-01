@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O valor de uma tira do Quelhas: demonstração / The value of a Quelhas strip: a proof</title>
+<meta name="description" content="Demonstração de que uma tira isolada de n casas do Quelhas vale o jogo de espera de ordem ⌊n/2⌋. / Proof that an isolated strip of n cells in Quelhas equals the waiting game of rank ⌊n/2⌋.">
+<style>
+:root{--fundo:#fafaf7;--texto:#1d1f23;--suave:#5b616b;--linha:#e2e2dc;--destaque:#1f4e79;--cartao:#ffffff;--codigo:#f0f0ea}
+@media (prefers-color-scheme: dark){:root{--fundo:#16181c;--texto:#e8e8e3;--suave:#a0a6af;--linha:#2d3138;--destaque:#8fb8e6;--cartao:#1d2025;--codigo:#23272d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font:17px/1.65 Georgia,"Times New Roman",serif}
+main{max-width:46rem;margin:0 auto;padding:1.2rem 1.2rem 4rem}
+.lingua{display:flex;justify-content:flex-end;gap:.4rem;margin:0 0 1rem;font:14px system-ui,sans-serif}
+.lingua button{cursor:pointer;border:1px solid var(--linha);background:var(--cartao);color:var(--texto);padding:.35rem .8rem;border-radius:6px;font:inherit}
+.lingua button[aria-pressed="true"]{background:var(--destaque);border-color:var(--destaque);color:var(--fundo);font-weight:700}
+.lingua button:focus-visible{outline:2px solid var(--destaque);outline-offset:2px}
+h1,h2,h3{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.25}
+h1{font-size:2rem;margin:.6rem 0 .6rem}
+h2{font-size:1.3rem;margin:2.6rem 0 .7rem;padding-top:1.2rem;border-top:1px solid var(--linha)}
+p,li{max-width:42rem}
+a{color:var(--destaque)}
+code{background:var(--codigo);padding:.1em .35em;border-radius:4px;font-size:.92em}
+em{color:var(--suave)}
+sub,sup{font-size:.75em;line-height:0}
+.tabela{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;font:15px system-ui,sans-serif;min-width:100%}
+th,td{border:1px solid var(--linha);padding:.35rem .6rem;text-align:center}
+th{background:var(--codigo)}
+tbody tr:nth-child(even){background:var(--cartao)}
+footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<main>
+<div class="lingua" role="group" aria-label="Língua / Language">
+<button type="button" data-l="pt" aria-pressed="true">Português</button>
+<button type="button" data-l="en" aria-pressed="false">English</button>
+</div>
+<section id="pt" lang="pt">
+<h1>O valor de uma tira do Quelhas: demonstração</h1>
+<p><a href="index.html">← Voltar aos resultados</a></p>
+<p>Estado: demonstração completa a partir de <strong>um</strong> resultado publicado (Siegel, <em>On the General Dead-Ending Universe of Partizan Games</em>, Games of No Chance 6, MSRI Publ. 71, Teorema 3.1), mais argumentos elementares. <strong>Não foi revista por ninguém.</strong> Foi também verificada por programa (<a href="prova_tira.py">prova_tira.py</a>).</p>
+<h2>Enunciado</h2>
+<p>Uma <strong>tira</strong> é uma fila de n casas livres seguidas, isolada (nenhuma das casas tem vizinha livre na direção perpendicular), de modo que só um jogador lá pode jogar. Cada jogada do dono tapa 2 ou mais casas seguidas da tira.</p>
+<p>Chamamos Right ao dono e Left ao outro. (Se o dono for o Left, troca-se tudo pelo conjugado, e o resultado é o mesmo com os papéis trocados.)</p>
+<p>Seja Q<sub>n</sub> a tira de n casas e W<sub>k</sub> o jogo de espera de ordem k:</p>
+<ul>
+<li>W<sub>0</sub> = 0 (o jogo sem jogadas);</li>
+<li>W<sub>k</sub> = { · | 0, W<sub>k−1</sub> } para k ≥ 1 (o Left não tem jogadas; o Right tem duas: para 0 e para W<sub>k−1</sub>).</li>
+</ul>
+<p><strong>Teorema.</strong> Para todo n ≥ 0, Q<sub>n</sub> ≡ W<sub>⌊n/2⌋</sub> módulo E, o universo dos jogos <em>dead-ending</em>.</p>
+<p>Em particular, as tiras de 2k e de 2k+1 casas valem o mesmo, e cada Q<sub>n</sub> com n ≥ 2 tem, em forma reduzida, só duas jogadas.</p>
+<h2>Notação e resultados usados</h2>
+<p>Jogos misère: quem não pode jogar ganha. G ≥<sub>E</sub> H quer dizer que o(G+X) ≥ o(H+X) para todo X em E (a ordem dos resultados é L &gt; N &gt; R e L &gt; P &gt; R). G ≡<sub>E</sub> H quer dizer G ≥<sub>E</sub> H e H ≥<sub>E</sub> G.</p>
+<p>Um <strong>Left dead-end</strong> é um jogo em que todo o seguidor (posição alcançável) não tem jogadas para o Left. Cada Q<sub>n</sub> é um Left dead-end: o Left nunca joga numa tira do Right. Uma soma de Left dead-ends é um Left dead-end. Todas as posições do Quelhas estão em E: só se tapam casas, por isso quem não pode jogar nunca mais poderá.</p>
+<p><strong>(S) Siegel, Teorema 3.1.</strong> Sejam G e H Left dead-ends. Então G ≥<sub>E</sub> H se e só se</p>
+<ul>
+<li>(a) para cada jogada G<sup>R</sup> do Right em G existe uma jogada H<sup>R</sup> do Right em H com G<sup>R</sup> ≥<sub>E</sub> H<sup>R</sup>; e</li>
+<li>(b) se G é literalmente 0 (sem jogadas), então H também é literalmente 0.</li>
+</ul>
+<p><strong>(C) Congruência.</strong> Se G ≥<sub>E</sub> H e J está em E, então G + J ≥<sub>E</sub> H + J. É imediato da definição: o(G+J+X) = o(G+(J+X)) e J+X está em E. Também é claro que ≥<sub>E</sub> é transitiva.</p>
+<p>Esta é a única citação de que a demonstração depende, (S). O Teorema 5 do preprint de Larsson, Milley, Nowakowski, Renault e Santos (Teorema 6 em GONC 6, vol. 71), que dá o Lema 2 abaixo, é reprovado aqui a partir de (S).</p>
+<h2>Lema 1 (o rank)</h2>
+<p>O rank de W<sub>k</sub> é k, e o rank de uma soma W<sub>i</sub> + W<sub>j</sub> é i + j (é a altura da árvore de jogo: cada W<sub>k</sub> tem uma sequência de k jogadas encadeadas, W<sub>k</sub> → W<sub>k−1</sub> → … → 0, e nenhuma mais longa).</p>
+<h2>Lema 2</h2>
+<p>Seja n ≥ 1 e G um Left dead-end <strong>diferente de 0</strong> com rank (da forma literal) ≤ n. Então G ≥<sub>E</sub> W<sub>n</sub>.</p>
+<p><em>Demonstração.</em> Indução em n. Verificamos (a) e (b) de (S) para G contra H = W<sub>n</sub>, cujas jogadas do Right são 0 e W<sub>n−1</sub> (para n = 1, W<sub>0</sub> = 0).</p>
+<p>(b): G não é 0, logo não há nada a verificar.</p>
+<p>(a): seja G<sup>R</sup> uma jogada do Right em G. O seu rank é ≤ n − 1.</p>
+<ul>
+<li>Se G<sup>R</sup> é literalmente 0, escolhemos H<sup>R</sup> = 0, e 0 ≥<sub>E</sub> 0.</li>
+<li>Se não, G<sup>R</sup> é um Left dead-end diferente de 0 com rank entre 1 e n − 1. Então n − 1 ≥ 1 e, por indução, G<sup>R</sup> ≥<sub>E</sub> W<sub>n−1</sub>. Escolhemos H<sup>R</sup> = W<sub>n−1</sub>. (Para n = 1 este caso não ocorre, porque o rank de G<sup>R</sup> seria 0.) □</li>
+</ul>
+<h2>Lema 3</h2>
+<p>Se 1 ≤ i + j ≤ n, então W<sub>i</sub> + W<sub>j</sub> ≥<sub>E</sub> W<sub>n</sub>. É o Lema 2 com G = W<sub>i</sub> + W<sub>j</sub>, que é um Left dead-end diferente de 0 e com rank i + j ≤ n (Lema 1).</p>
+<h2>Demonstração do Teorema</h2>
+<p>Indução forte em n. Para n = 0 e n = 1, Q<sub>n</sub> é literalmente 0 (uma casa isolada não tem jogadas), e W<sub>0</sub> = 0.</p>
+<p>Seja n ≥ 2 e k = ⌊n/2⌋ ≥ 1. As jogadas do Right em Q<sub>n</sub> são tapar 2 ou mais casas seguidas, e deixam duas tiras Q<sub>a</sub> e Q<sub>b</sub> com a + b = n − L ≤ n − 2. Isto é: as jogadas são exatamente Q<sub>a</sub> + Q<sub>b</sub>, com a, b ≥ 0 e a + b ≤ n − 2. Em particular há as jogadas</p>
+<ul>
+<li>para 0: tapar a tira toda (a = b = 0);</li>
+<li>para Q<sub>n−2</sub>: tapar as duas primeiras casas (a = n − 2, b = 0).</li>
+</ul>
+<p>As jogadas de W<sub>k</sub> são 0 e W<sub>k−1</sub>. Por indução, Q<sub>a</sub> ≡<sub>E</sub> W<sub>⌊a/2⌋</sub> para a &lt; n, e por (C) Q<sub>a</sub> + Q<sub>b</sub> ≡<sub>E</sub> W<sub>i</sub> + W<sub>j</sub> com i = ⌊a/2⌋, j = ⌊b/2⌋. Como a + b ≤ n − 2, i + j ≤ ⌊(a+b)/2⌋ ≤ ⌊(n−2)/2⌋ = k − 1.</p>
+<p><strong>Q<sub>n</sub> ≥<sub>E</sub> W<sub>k</sub>.</strong> Aplicamos (S) com G = Q<sub>n</sub> e H = W<sub>k</sub>. (b): Q<sub>n</sub> tem jogadas, não é 0, nada a verificar. (a): seja Q<sub>a</sub> + Q<sub>b</sub> uma jogada do Right em Q<sub>n</sub>.</p>
+<ul>
+<li>Se i = j = 0 (ou seja, a, b ≤ 1), Q<sub>a</sub> + Q<sub>b</sub> é literalmente 0, e 0 ≥<sub>E</sub> 0, com H<sup>R</sup> = 0.</li>
+<li>Se i + j ≥ 1, então Q<sub>a</sub> + Q<sub>b</sub> ≡<sub>E</sub> W<sub>i</sub> + W<sub>j</sub> ≥<sub>E</sub> W<sub>k−1</sub> pelo Lema 3 (usa-se i + j ≤ k − 1). Escolhemos H<sup>R</sup> = W<sub>k−1</sub>.</li>
+</ul>
+<p><strong>W<sub>k</sub> ≥<sub>E</sub> Q<sub>n</sub>.</strong> Aplicamos (S) com G = W<sub>k</sub> e H = Q<sub>n</sub>. (b): W<sub>k</sub> não é 0 (k ≥ 1), nada a verificar. (a): as jogadas do Right em W<sub>k</sub> são</p>
+<ul>
+<li>0: corresponde à jogada de Q<sub>n</sub> que tapa a tira toda, que é literalmente 0; e 0 ≥<sub>E</sub> 0;</li>
+<li>W<sub>k−1</sub>: corresponde à jogada Q<sub>n−2</sub> + Q<sub>0</sub> de Q<sub>n</sub>. Como ⌊(n−2)/2⌋ = k − 1, por indução Q<sub>n−2</sub> ≡<sub>E</sub> W<sub>k−1</sub>, logo W<sub>k−1</sub> ≥<sub>E</sub> Q<sub>n−2</sub>.</li>
+</ul>
+<p>Por (S), W<sub>k</sub> ≥<sub>E</sub> Q<sub>n</sub>. Juntando os dois sentidos, Q<sub>n</sub> ≡<sub>E</sub> W<sub>k</sub>. □</p>
+<h2>Consequências</h2>
+<ol>
+<li><strong>Tiras de 2k e 2k+1 casas valem o mesmo.</strong> (Imediato do Teorema.)</li>
+<li><strong>Entre tiras de 2 ou mais casas, uma mais comprida nunca prejudica o dono:</strong> W<sub>k</sub> ≥<sub>E</sub> W<sub>k+1</sub> para todo k ≥ 1 (Lema 2 com G = W<sub>k</sub>, que é diferente de 0 e tem rank k ≤ k+1). Isto <strong>não</strong> vale de zero para uma tira: W<sub>0</sub> = 0 e W<sub>1</sub> são incomparáveis. É o efeito da paridade: em misère, uma jogada a mais, por si só, pode prejudicar o dono.</li>
+</ol>
+<h2>O que se verificou por programa</h2>
+<p><a href="prova_tira.py">prova_tira.py</a> implementa a comparação (S) (jogos só com jogadas do Right: G ≥ H se cada jogada de G é ≥ alguma jogada de H, e G = 0 só se H = 0) e constrói as tiras Q<sub>n</sub> a partir das regras (todas as jogadas Q<sub>a</sub> + Q<sub>b</sub>, eliminando opções dominadas). Com <code>python3 prova_tira.py 14 80</code>:</p>
+<ul>
+<li>W<sub>1</sub> e 0 não são comparáveis; W<sub>n</sub> ≥ W<sub>n+1</sub> e W<sub>n+1</sub> ≱ W<sub>n</sub>, para 1 ≤ n ≤ 14;</li>
+<li>W<sub>i</sub> + W<sub>j</sub> ≥ W<sub>k−1</sub> para todas as 294 somas com 0 &lt; i + j ≤ k − 1, k ≤ 14 (o passo-chave do Lema 3), e o rank de W<sub>i</sub> + W<sub>j</sub> é i + j;</li>
+<li>a tira reduzida Q<sub>n</sub> é literalmente W<sub>⌊n/2⌋</sub> para todo n ≤ 80.</li>
+</ul>
+<p>Isto testa a demonstração, mas não a substitui: o programa usa o mesmo critério (S) em que a demonstração se apoia.</p>
+<h2>Já era conhecido?</h2>
+<ul>
+<li>Os jogos de espera W<sub>k</sub> (no preprint, &quot;perfect murders&quot;) são de Larsson, Milley, Nowakowski, Renault e Santos. O Teorema 5 do preprint (Teorema 6 em GONC 6) é o Lema 2.</li>
+<li>Siegel (GONC 6, Teorema 6.1) calcula os valores das tiras 1×n do <strong>Domineering</strong> no universo dead-ending (cada jogada tapa exatamente 2 casas): o valor tem período 6 e é muito mais complicado. Não é este jogo: no Quelhas cada jogada tapa 2 <strong>ou mais</strong>.</li>
+<li>Nos 10 artigos que li não encontrei esta regra para tiras em que se tapam 2 ou mais casas. Mas não li tudo o que existe, e os autores dos W<sub>k</sub> podem ter reparado. A demonstração é curta, e é possível que já seja conhecida.</li>
+</ul>
+<h2>Pontos onde convém um olhar de fora</h2>
+<ol>
+<li>(S) é citado, não reprovado aqui. A versão em GONC 6 (MSRI Publ. 71) e a do preprint (arXiv 2312.16259) têm a mesma numeração (Teorema 3.1, Lema 3.7).</li>
+<li>A passagem de Q<sub>a</sub> + Q<sub>b</sub> para W<sub>i</sub> + W<sub>j</sub> usa (C), que é a definição de ≡<sub>E</sub>: vale porque todas as posições do Quelhas estão em E.</li>
+<li>Uma tira &quot;isolada&quot; é uma componente da soma. A decomposição do tabuleiro em regiões independentes pressupõe que nenhuma casa de uma região tem vizinha livre noutra.</li>
+</ol>
+
+</section>
+<section id="en" lang="en" hidden>
+<h1>The value of a Quelhas strip: a proof</h1>
+<p><a href="index.html">← Back to the results</a></p>
+<p>Status: a complete proof from <strong>one</strong> published result (Siegel, <em>On the General Dead-Ending Universe of Partizan Games</em>, Games of No Chance 6, MSRI Publ. 71, Theorem 3.1), plus elementary arguments. <strong>Nobody has reviewed it.</strong> It was also checked by program (<a href="prova_tira.py">prova_tira.py</a>).</p>
+<h2>Statement</h2>
+<p>A <strong>strip</strong> is a row of n consecutive free cells, isolated (none of its cells has a free neighbour in the perpendicular direction), so that only one player can move there. Each move by the owner covers 2 or more consecutive cells of the strip.</p>
+<p>We call the owner Right and the other player Left. (If the owner is Left, swap everything for the conjugate; the result is the same with the roles exchanged.)</p>
+<p>Let Q<sub>n</sub> be the strip of n cells and W<sub>k</sub> the waiting game of rank k:</p>
+<ul>
+<li>W<sub>0</sub> = 0 (the game with no moves);</li>
+<li>W<sub>k</sub> = { · | 0, W<sub>k−1</sub> } for k ≥ 1 (Left has no moves; Right has two: to 0 and to W<sub>k−1</sub>).</li>
+</ul>
+<p><strong>Theorem.</strong> For every n ≥ 0, Q<sub>n</sub> ≡ W<sub>⌊n/2⌋</sub> modulo E, the universe of <em>dead-ending</em> games.</p>
+<p>In particular, strips of 2k and 2k+1 cells have the same value, and each Q<sub>n</sub> with n ≥ 2 has, in reduced form, only two moves.</p>
+<h2>Notation and results used</h2>
+<p>Misère play: a player who cannot move wins. G ≥<sub>E</sub> H means o(G+X) ≥ o(H+X) for all X in E (the outcomes are ordered L &gt; N &gt; R and L &gt; P &gt; R). G ≡<sub>E</sub> H means G ≥<sub>E</sub> H and H ≥<sub>E</sub> G.</p>
+<p>A <strong>Left dead-end</strong> is a game in which every follower (reachable position) has no moves for Left. Every Q<sub>n</sub> is a Left dead-end: Left never moves in a strip owned by Right. A sum of Left dead-ends is a Left dead-end. All Quelhas positions are in E: cells are only covered, so a player who cannot move will never be able to.</p>
+<p><strong>(S) Siegel, Theorem 3.1.</strong> Let G and H be Left dead-ends. Then G ≥<sub>E</sub> H if and only if</p>
+<ul>
+<li>(a) for every Right move G<sup>R</sup> in G there is a Right move H<sup>R</sup> in H with G<sup>R</sup> ≥<sub>E</sub> H<sup>R</sup>; and</li>
+<li>(b) if G is literally 0 (no moves), then H is also literally 0.</li>
+</ul>
+<p><strong>(C) Congruence.</strong> If G ≥<sub>E</sub> H and J is in E, then G + J ≥<sub>E</sub> H + J. This is immediate from the definition: o(G+J+X) = o(G+(J+X)) and J+X is in E. It is also clear that ≥<sub>E</sub> is transitive.</p>
+<p>This is the only citation the proof depends on, (S). Theorem 5 of the preprint by Larsson, Milley, Nowakowski, Renault and Santos (Theorem 6 in GONC 6, vol. 71), which gives Lemma 2 below, is reproved here from (S).</p>
+<h2>Lemma 1 (rank)</h2>
+<p>The rank of W<sub>k</sub> is k, and the rank of a sum W<sub>i</sub> + W<sub>j</sub> is i + j (this is the height of the game tree: each W<sub>k</sub> has a chain of k moves, W<sub>k</sub> → W<sub>k−1</sub> → … → 0, and no longer one).</p>
+<h2>Lemma 2</h2>
+<p>Let n ≥ 1 and let G be a Left dead-end <strong>different from 0</strong> with (literal) rank ≤ n. Then G ≥<sub>E</sub> W<sub>n</sub>.</p>
+<p><em>Proof.</em> Induction on n. We check (a) and (b) of (S) for G against H = W<sub>n</sub>, whose Right moves are 0 and W<sub>n−1</sub> (for n = 1, W<sub>0</sub> = 0).</p>
+<p>(b): G is not 0, so there is nothing to check.</p>
+<p>(a): let G<sup>R</sup> be a Right move in G. Its rank is ≤ n − 1.</p>
+<ul>
+<li>If G<sup>R</sup> is literally 0, choose H<sup>R</sup> = 0, and 0 ≥<sub>E</sub> 0.</li>
+<li>Otherwise G<sup>R</sup> is a Left dead-end different from 0 with rank between 1 and n − 1. Then n − 1 ≥ 1 and, by induction, G<sup>R</sup> ≥<sub>E</sub> W<sub>n−1</sub>. Choose H<sup>R</sup> = W<sub>n−1</sub>. (For n = 1 this case does not occur, because the rank of G<sup>R</sup> would be 0.) □</li>
+</ul>
+<h2>Lemma 3</h2>
+<p>If 1 ≤ i + j ≤ n, then W<sub>i</sub> + W<sub>j</sub> ≥<sub>E</sub> W<sub>n</sub>. This is Lemma 2 with G = W<sub>i</sub> + W<sub>j</sub>, which is a Left dead-end different from 0 and has rank i + j ≤ n (Lemma 1).</p>
+<h2>Proof of the Theorem</h2>
+<p>Strong induction on n. For n = 0 and n = 1, Q<sub>n</sub> is literally 0 (an isolated cell has no moves), and W<sub>0</sub> = 0.</p>
+<p>Let n ≥ 2 and k = ⌊n/2⌋ ≥ 1. Right&#39;s moves in Q<sub>n</sub> cover 2 or more consecutive cells and leave two strips Q<sub>a</sub> and Q<sub>b</sub> with a + b = n − L ≤ n − 2. That is: the moves are exactly Q<sub>a</sub> + Q<sub>b</sub>, with a, b ≥ 0 and a + b ≤ n − 2. In particular there are the moves</p>
+<ul>
+<li>to 0: cover the whole strip (a = b = 0);</li>
+<li>to Q<sub>n−2</sub>: cover the first two cells (a = n − 2, b = 0).</li>
+</ul>
+<p>The moves of W<sub>k</sub> are 0 and W<sub>k−1</sub>. By induction, Q<sub>a</sub> ≡<sub>E</sub> W<sub>⌊a/2⌋</sub> for a &lt; n, and by (C) Q<sub>a</sub> + Q<sub>b</sub> ≡<sub>E</sub> W<sub>i</sub> + W<sub>j</sub> with i = ⌊a/2⌋, j = ⌊b/2⌋. Since a + b ≤ n − 2, i + j ≤ ⌊(a+b)/2⌋ ≤ ⌊(n−2)/2⌋ = k − 1.</p>
+<p><strong>Q<sub>n</sub> ≥<sub>E</sub> W<sub>k</sub>.</strong> Apply (S) with G = Q<sub>n</sub> and H = W<sub>k</sub>. (b): Q<sub>n</sub> has moves, it is not 0, nothing to check. (a): let Q<sub>a</sub> + Q<sub>b</sub> be a Right move in Q<sub>n</sub>.</p>
+<ul>
+<li>If i = j = 0 (that is, a, b ≤ 1), Q<sub>a</sub> + Q<sub>b</sub> is literally 0, and 0 ≥<sub>E</sub> 0, with H<sup>R</sup> = 0.</li>
+<li>If i + j ≥ 1, then Q<sub>a</sub> + Q<sub>b</sub> ≡<sub>E</sub> W<sub>i</sub> + W<sub>j</sub> ≥<sub>E</sub> W<sub>k−1</sub> by Lemma 3 (using i + j ≤ k − 1). Choose H<sup>R</sup> = W<sub>k−1</sub>.</li>
+</ul>
+<p><strong>W<sub>k</sub> ≥<sub>E</sub> Q<sub>n</sub>.</strong> Apply (S) with G = W<sub>k</sub> and H = Q<sub>n</sub>. (b): W<sub>k</sub> is not 0 (k ≥ 1), nothing to check. (a): the Right moves in W<sub>k</sub> are</p>
+<ul>
+<li>0: it corresponds to the move in Q<sub>n</sub> that covers the whole strip, which is literally 0; and 0 ≥<sub>E</sub> 0;</li>
+<li>W<sub>k−1</sub>: it corresponds to the move Q<sub>n−2</sub> + Q<sub>0</sub> in Q<sub>n</sub>. Since ⌊(n−2)/2⌋ = k − 1, by induction Q<sub>n−2</sub> ≡<sub>E</sub> W<sub>k−1</sub>, hence W<sub>k−1</sub> ≥<sub>E</sub> Q<sub>n−2</sub>.</li>
+</ul>
+<p>By (S), W<sub>k</sub> ≥<sub>E</sub> Q<sub>n</sub>. Putting both directions together, Q<sub>n</sub> ≡<sub>E</sub> W<sub>k</sub>. □</p>
+<h2>Consequences</h2>
+<ol>
+<li><strong>Strips of 2k and 2k+1 cells have the same value.</strong> (Immediate from the Theorem.)</li>
+<li><strong>Among strips of 2 or more cells, a longer strip never hurts its owner:</strong> W<sub>k</sub> ≥<sub>E</sub> W<sub>k+1</sub> for all k ≥ 1 (Lemma 2 with G = W<sub>k</sub>, which is different from 0 and has rank k ≤ k+1). This does <strong>not</strong> hold from zero to a strip: W<sub>0</sub> = 0 and W<sub>1</sub> are incomparable. This is the parity effect: in misère play, one extra move can, by itself, hurt its owner.</li>
+</ol>
+<h2>What was checked by program</h2>
+<p><a href="prova_tira.py">prova_tira.py</a> implements the comparison (S) (games with Right moves only: G ≥ H if each move of G is ≥ some move of H, and G = 0 only if H = 0) and builds the strips Q<sub>n</sub> from the rules (all moves Q<sub>a</sub> + Q<sub>b</sub>, removing dominated options). With <code>python3 prova_tira.py 14 80</code>:</p>
+<ul>
+<li>W<sub>1</sub> and 0 are incomparable; W<sub>n</sub> ≥ W<sub>n+1</sub> and W<sub>n+1</sub> ≱ W<sub>n</sub>, for 1 ≤ n ≤ 14;</li>
+<li>W<sub>i</sub> + W<sub>j</sub> ≥ W<sub>k−1</sub> for all 294 sums with 0 &lt; i + j ≤ k − 1, k ≤ 14 (the key step of Lemma 3), and the rank of W<sub>i</sub> + W<sub>j</sub> is i + j;</li>
+<li>the reduced strip Q<sub>n</sub> is literally W<sub>⌊n/2⌋</sub> for every n ≤ 80.</li>
+</ul>
+<p>This tests the proof but does not replace it: the program uses the same criterion (S) on which the proof rests.</p>
+<h2>Was it already known?</h2>
+<ul>
+<li>The waiting games W<sub>k</sub> (in the preprint, &quot;perfect murders&quot;) are due to Larsson, Milley, Nowakowski, Renault and Santos. Theorem 5 of the preprint (Theorem 6 in GONC 6) is Lemma 2.</li>
+<li>Siegel (GONC 6, Theorem 6.1) computes the values of the 1×n strips of <strong>Domineering</strong> in the dead-ending universe (each move covers exactly 2 cells): the value has period 6 and is much more complicated. It is not this game: in Quelhas each move covers 2 <strong>or more</strong>.</li>
+<li>In the 10 papers I read I did not find this rule for strips where 2 or more cells are covered. But I have not read everything that exists, and the authors of the W<sub>k</sub> may have noticed it. The proof is short, and it may well be already known.</li>
+</ul>
+<h2>Points that deserve an outside look</h2>
+<ol>
+<li>(S) is cited, not reproved here. The version in GONC 6 (MSRI Publ. 71) and the preprint (arXiv 2312.16259) have the same numbering (Theorem 3.1, Lemma 3.7).</li>
+<li>The step from Q<sub>a</sub> + Q<sub>b</sub> to W<sub>i</sub> + W<sub>j</sub> uses (C), which is the definition of ≡<sub>E</sub>: it holds because all Quelhas positions are in E.</li>
+<li>An &quot;isolated&quot; strip is a component of the sum. Splitting the board into independent regions assumes that no cell of one region has a free neighbour in another.</li>
+</ol>
+
+</section>
+<footer>Alexandre Santos &middot; 2026</footer>
+</main>
+<script>
+(function(){
+  var chave="quelhas_lingua";
+  var titulos={pt:"O valor de uma tira do Quelhas: demonstração",en:"The value of a Quelhas strip: a proof"};
+  function escolher(l,guardar){
+    if(l!=="pt"&&l!=="en")l="pt";
+    document.getElementById("pt").hidden=(l!=="pt");
+    document.getElementById("en").hidden=(l!=="en");
+    document.documentElement.lang=l;
+    document.title=titulos[l];
+    var bs=document.querySelectorAll(".lingua button");
+    for(var i=0;i<bs.length;i++)bs[i].setAttribute("aria-pressed",bs[i].dataset.l===l?"true":"false");
+    var as=document.querySelectorAll('a[href]');
+    for(var j=0;j<as.length;j++){
+      var h=as[j].getAttribute("href");
+      if(/^(index|demonstracao)\.html/.test(h)){as[j].setAttribute("href",h.split("?")[0]+"?lang="+l)}
+    }
+    if(guardar){try{localStorage.setItem(chave,l)}catch(e){}}
+    try{var u=new URL(location.href);u.searchParams.set("lang",l);history.replaceState(null,"",u)}catch(e){}
+  }
+  var inicial=null;
+  try{inicial=new URL(location.href).searchParams.get("lang")}catch(e){}
+  if(!inicial){try{inicial=localStorage.getItem(chave)}catch(e){}}
+  if(!inicial){inicial=/^pt/i.test(navigator.language||"")?"pt":"en"}
+  escolher(inicial,false);
+  document.querySelector(".lingua").addEventListener("click",function(e){
+    var b=e.target.closest("button");
+    if(b)escolher(b.dataset.l,true);
+  });
+})();
+</script>
+</body>
+</html>
