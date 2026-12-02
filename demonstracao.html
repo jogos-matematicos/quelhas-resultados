@@ -41,8 +41,12 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <section id="pt" lang="pt">
 <h1>O valor de uma tira do Quelhas, e somas de tiras: demonstração</h1>
 <p><a href="index.html">← Voltar aos resultados</a></p>
-<p>Estado: demonstração completa a partir de <strong>um</strong> resultado publicado (Siegel, <em>On the General Dead-Ending Universe of Partizan Games</em>, Games of No Chance 6, MSRI Publ. 71, Teorema 3.1), mais argumentos elementares, em duas partes: o valor de uma tira (Parte 1) e a comparação de posições com várias tiras do mesmo dono (Parte 2, Teorema 2). <strong>Não foi revista por ninguém.</strong> Foi também verificada por programa (<a href="prova_tira.py">prova_tira.py</a> e <a href="prova_somas.py">prova_somas.py</a>).</p>
+<blockquote>
+<p><strong>Atenção:</strong> estas demonstrações ainda não foram revistas por ninguém. Podem ter erros. Correções e comentários são bem-vindos.</p>
+</blockquote>
+<p>Estado: demonstração completa. As Partes 1 a 3 partem de <strong>um</strong> resultado publicado (Siegel, <em>On the General Dead-Ending Universe of Partizan Games</em>, Games of No Chance 6, MSRI Publ. 71, Teorema 3.1), mais argumentos elementares; a Parte 4 usa também o teste de comparação de Larsson, Milley, Nowakowski, Renault e Santos (GONC 6, Teorema 8) e a invertibilidade dos fins (Teorema 22). Ao todo, cinco partes: o valor de uma tira (Parte 1), a comparação de posições com várias tiras do mesmo dono (Parte 2, Teorema 2) e, com quadrados 2×2, os casos extremos e as tiras curtas (Parte 3, Teoremas 3 e 4), as regiões em canto (Parte 4, Teoremas 5 e 6) e o valor exato dos cantos (Parte 5, Teorema 7). <strong>Não foi revista por ninguém.</strong> Foi também verificada por programa (<a href="prova_tira.py">prova_tira.py</a> <a href="prova_somas.py">prova_somas.py</a> <a href="prova_extremos.py">prova_extremos.py</a> <a href="prova_cantos.py">prova_cantos.py</a> e <a href="prova_cantos2.py">prova_cantos2.py</a>).</p>
 <h2>Parte 1. O valor de uma tira: enunciado</h2>
+<p><a href="explicacoes.html?lang=pt#parte1">Explicação desta parte com exemplos e desenhos</a></p>
 <p>Uma <strong>tira</strong> é uma fila de n casas livres seguidas, isolada (nenhuma das casas tem vizinha livre na direção perpendicular), de modo que só um jogador lá pode jogar. Cada jogada do dono tapa 2 ou mais casas seguidas da tira.</p>
 <p>Chamamos Right ao dono e Left ao outro. (Se o dono for o Left, troca-se tudo pelo conjugado, e o resultado é o mesmo com os papéis trocados.)</p>
 <p>Seja Q<sub>n</sub> a tira de n casas e W<sub>k</sub> o jogo de espera de ordem k:</p>
@@ -104,6 +108,7 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 </li>
 </ol>
 <h2>Parte 2. Somas de tiras do mesmo dono</h2>
+<p><a href="explicacoes.html?lang=pt#parte2">Explicação desta parte com exemplos e desenhos</a></p>
 <p>Já sabemos o valor de cada tira. Falta saber como se comparam <strong>posições com várias tiras</strong> do mesmo dono. Uma posição só com tiras do Right, de comprimentos n<sub>1</sub>, …, n<sub>p</sub> (todos ≥ 2), vale G<sub>A</sub> = W<sub>a<sub>1</sub></sub> + … + W<sub>a<sub>p</sub></sub>, com a<sub>i</sub> = ⌊n<sub>i</sub>/2⌋ (pelo Teorema e por (C)). Escrevemos A = (a<sub>1</sub> ≥ … ≥ a<sub>p</sub>) e, para outro multiconjunto B = (b<sub>1</sub> ≥ … ≥ b<sub>q</sub>), S<sub>m</sub>(A) para a soma dos m maiores elementos de A (para m ≥ p, S<sub>m</sub>(A) é o total de A, que escrevemos tot(A)).</p>
 <p><strong>Teorema 2.</strong> G<sub>A</sub> ≥<sub>E</sub> G<sub>B</sub> se e só se q ≤ p e S<sub>m</sub>(A) ≤ S<sub>m</sub>(B) para todo m ≥ 1.</p>
 <p>Em palavras: G<sub>A</sub> é pelo menos tão bom para o Left (o adversário do dono) como G<sub>B</sub> se e só se B não tem mais partes do que A e, para cada m, as m maiores partes de B somam pelo menos tanto como as m maiores de A. Do lado do dono: <strong>o dono prefere ter menos tiras, e tiras mais concentradas e mais compridas.</strong></p>
@@ -139,7 +144,274 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 </ul>
 <p>Portanto R(A,B). □</p>
 <p><strong>Demonstração do Corolário 1.</strong> G<sub>A</sub> ≡<sub>E</sub> G<sub>B</sub> quer dizer G<sub>A</sub> ≥<sub>E</sub> G<sub>B</sub> e G<sub>B</sub> ≥<sub>E</sub> G<sub>A</sub>. Pelo Teorema 2, q ≤ p e p ≤ q, logo p = q, e S<sub>m</sub>(A) = S<sub>m</sub>(B) para todo m, o que dá a<sub>m</sub> = b<sub>m</sub> para todo m. □</p>
+<h2>Parte 3. Tiras e quadrados 2×2: os casos extremos e as tiras curtas</h2>
+<p><a href="explicacoes.html?lang=pt#parte3">Explicação desta parte com exemplos e desenhos</a></p>
+<p>A nota técnica prova a fórmula das tiras e quadrados com o solver Z3. Aqui provamos <strong>à mão</strong> duas partes dela, e a primeira vale para tiras de <strong>qualquer</strong> comprimento.</p>
+<p><strong>O modelo.</strong> Pela Parte 1, cada tira de L casas vale W<sub>⌊L/2⌋</sub>, e só duas jogadas valem a pena (Corolário 3): <strong>fechar</strong> a pilha (leva a 0) ou <strong>encurtá-la</strong> (de r para r − 1, se r ≥ 2). Um quadrado 2×2 isolado é uma jogada que qualquer dos dois jogadores pode fazer e que deixa ao jogador que a fez uma tira de 2 casas, isto é, uma pilha de 1. Por (C), o resultado de uma posição feita só de tiras e quadrados isolados é o do jogo deste modelo. (Os quadrados são o jogo {W̄<sub>1</sub> | W<sub>1</sub>}.) Seja J o jogador que tem a vez e A o adversário; x e y os números de tiras de J e de A; d = x − y; n o número de quadrados. A convenção é a misère de sempre: quem não pode jogar ganha.</p>
+<p><strong>Teorema 3 (casos extremos, tiras de qualquer comprimento).</strong> Quem joga ganha se d ≤ −2n, e perde se d ≥ 2n + 1. (Para n = 0 é o Teorema 6.1 da nota: ganha quem tem a vez se não tem mais tiras do que o adversário.)</p>
+<p><em>Demonstração.</em> Indução na soma (total das pilhas) + 2n: cada jogada diminui-a. As jogadas de J são: fechar uma pilha (x passa a x − 1), encurtar uma pilha (x não muda) e jogar num quadrado (x passa a x + 1 e n a n − 1); o adversário fica com a vez, e do ponto de vista dele d passa a ser y − x&#39;.</p>
+<ul>
+<li><em>d ≤ −2n, J ganha.</em> Se n = 0 e x = 0, J não tem jogadas e ganha. Se x ≥ 1, J fecha uma pilha: para A, d&#39; = y − (x − 1) = 1 − d ≥ 2n + 1, e por indução A perde. Se x = 0 e n ≥ 1, então y = −d ≥ 2n; J joga num quadrado, e para A temos n&#39; = n − 1 e d&#39; = y − 1 ≥ 2n − 1 = 2n&#39; + 1: por indução A perde.</li>
+<li><em>d ≥ 2n + 1, J perde.</em> Como d ≥ 1, x ≥ 1 e J tem jogadas. Se fecha uma pilha, para A, d&#39; = 1 − d ≤ −2n: por indução A ganha. Se encurta uma pilha, d&#39; = −d ≤ −(2n + 1) ≤ −2n: A ganha. Se joga num quadrado, d&#39; = −d − 1 ≤ −2n − 2 ≤ −2(n − 1) = −2n&#39;: A ganha. □</li>
+</ul>
+<p><strong>Teorema 4 (só tiras de 2 ou 3 casas).</strong> Nas posições em que todas as tiras têm 2 ou 3 casas (pilhas de 1), quem joga ganha se e só se
+d ≤ −2n, ou (d ≤ 2n e (2n − d) deixa resto 0 ou 1 quando se divide por 4).
+Para n = 0 isto é &quot;d ≤ 0&quot;. Em palavras: com n quadrados, os resultados repetem-se de 4 em 4 em d, e sobem aos pares: nos últimos valores antes do limite (d = 2n e d = 2n − 1) ganha, nos dois de baixo perde, e assim por diante.</p>
+<p><em>Demonstração.</em> Seja u = 2n − d. A regra diz: J ganha se u ≥ 4n; perde se u &lt; 0; e, para 0 ≤ u &lt; 4n, ganha se u mod 4 ∈ {0, 1} e perde se u mod 4 ∈ {2, 3}. Os casos u ≥ 4n e u &lt; 0 são o Teorema 3. Seja 0 ≤ u &lt; 4n (logo n ≥ 1), por indução na soma x + y + 2n. Com pilhas de 1, &quot;fechar&quot; é a única jogada numa tira (encurtar é fechar). Depois de qualquer jogada, para A:</p>
+<ul>
+<li>se J fecha uma pilha: n&#39; = n, d&#39; = 1 − d, u&#39; = 2n − d&#39; = 4n − 1 − u =: v, com 0 ≤ v &lt; 4n;</li>
+<li>se J joga num quadrado: n&#39; = n − 1, d&#39; = −d − 1, u&#39; = 2n&#39; − d&#39; = 2n − 1 + d = v também.</li>
+</ul>
+<p>Por indução, A perde depois de fechar se e só se v mod 4 ∈ {2, 3}, isto é, (v = 4n − 1 − u) se e só se u mod 4 ∈ {0, 1}. Depois de jogar num quadrado, A está num estado com n − 1 quadrados, em que &quot;ganha&quot; é v ≥ 4(n − 1) ou v mod 4 ∈ {0, 1}; por isso A perde se e só se v &lt; 4n − 4 e v mod 4 ∈ {2, 3}, isto é, u ≥ 4 e u mod 4 ∈ {0, 1}.</p>
+<ul>
+<li><em>u mod 4 ∈ {0, 1}.</em> Se u ≤ 3 (u ∈ {0, 1}), d = 2n ou 2n − 1 ≥ 1, logo x ≥ 1 e J pode fechar uma pilha, e A perde. Se u ≥ 4, J joga num quadrado (há quadrados porque n ≥ 1) e A perde. Em ambos os casos J ganha.</li>
+<li><em>u mod 4 ∈ {2, 3}.</em> Nenhuma jogada de J deixa A a perder: fechar dá v mod 4 ∈ {1, 0}, e A ganha; jogar num quadrado também (v mod 4 ∈ {1, 0}). Como n ≥ 1, J tem sempre uma jogada (o quadrado), por isso não ganha por falta de jogadas. J perde. □</li>
+</ul>
+<p><strong>Relação com a nota.</strong> O Teorema 3 é a parte (b) do Teorema 7.7 da nota e a sua zona em que quem joga perde, mas agora para tiras de qualquer comprimento e sem Z3. O Teorema 4 é o caso do Teorema 7.7 em que não há tiras de 4 casas ou mais. A zona intermédia com tiras compridas continua a precisar do Z3 (Teoremas 7.7 e 7.10 da nota): aí o resultado depende dos tamanhos das tiras.</p>
+<h2>Parte 4. Regiões em canto: quando o canto não conta</h2>
+<p><a href="explicacoes.html?lang=pt#parte4">Explicação desta parte com exemplos e desenhos</a></p>
+<p>Até aqui só havia tiras isoladas. O caso seguinte é o mais simples em que <strong>os dois jogadores jogam na mesma região</strong>: um canto. Seja Γ(a, b), com a, b ≥ 1, a região formada pelas casas (0, c), 0 ≤ c &lt; a (braço horizontal, com a casas) e (r, 0), 0 ≤ r &lt; b (braço vertical, com b casas); a casa (0, 0) é o canto e conta nos dois braços, por isso Γ(a, b) tem a + b − 1 casas. O Left joga barras verticais (V) e o Right barras horizontais (H), sempre de 2 ou mais casas. Γ(a, 1) é uma tira horizontal e Γ(1, b) é uma tira vertical.</p>
+<p>Escrevemos H(n) e V(n) para a tira horizontal e a tira vertical isoladas de n casas. Pela Parte 1, H(n) ≡ W<sub>⌊n/2⌋</sub>, e, trocando Left e Right, V(n) ≡ W̄<sub>⌊n/2⌋</sub>, onde W̄<sub>k</sub> = { 0, W̄<sub>k−1</sub> | · } é o conjugado de W<sub>k</sub>. Casas que ninguém pode usar não mudam o jogo: H(0) = H(1) = V(0) = V(1) = 0.</p>
+<p><strong>Teorema 5 (braços ímpares).</strong> Se a e b são ímpares, com α = (a − 1)/2 e β = (b − 1)/2,</p>
+<p>Γ(a, b) ≡<sub>E</sub> W<sub>α</sub> + W̄<sub>β</sub> = H(a) + V(b).</p>
+<p>Ou seja, o canto vale o mesmo que os dois braços separados, cada um com as suas a e b casas (o canto contado duas vezes, sem efeito). Em particular Γ(a, a) ≡<sub>E</sub> 0 para a ímpar: por exemplo o L de 5 casas (a = b = 3).</p>
+<p><strong>Teorema 6 (um braço par).</strong> Se a é par e b é ímpar, Γ(a, b) ≥<sub>E</sub> H(a) + V(b). Se a é ímpar e b é par, Γ(a, b) ≤<sub>E</sub> H(a) + V(b).</p>
+<p><strong>O que não está demonstrado aqui.</strong> Com um braço par a desigualdade é estrita, e com os dois braços pares Γ(a, b) e H(a) + V(b) não são comparáveis (por exemplo Γ(2, 2) = { 0 | 0 } é uma posição em que perde quem joga primeiro, e 0 não é). Isto <strong>não</strong> foi demonstrado à mão: foi calculado com o teste (R) para 2 ≤ a, b ≤ 9, com a tabela seguinte (= igual, &gt; Γ maior, &lt; Γ menor, # incomparáveis), e confirmado, para alguns casos pequenos, por testemunhas explícitas obtidas por procura direta de contextos, sem usar o teste (R): juntando um quadrado 2×2 a Γ(2, 3) e a H(2) + V(3), o resultado é melhor para o Left com Γ(2, 3); para Γ(2, 2), juntar V(2) é melhor para o Left e juntar H(2) é pior, logo não são comparáveis.</p>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th></th>
+<th>b = 2</th>
+<th>b = 3</th>
+<th>b = 4</th>
+<th>b = 5</th>
+<th>b = 6</th>
+<th>b = 7</th>
+<th>b = 8</th>
+<th>b = 9</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>a = 2</strong></td>
+<td>#</td>
+<td>&gt;</td>
+<td>#</td>
+<td>&gt;</td>
+<td>#</td>
+<td>&gt;</td>
+<td>#</td>
+<td>&gt;</td>
+</tr>
+<tr>
+<td><strong>a = 3</strong></td>
+<td>&lt;</td>
+<td>=</td>
+<td>&lt;</td>
+<td>=</td>
+<td>&lt;</td>
+<td>=</td>
+<td>&lt;</td>
+<td>=</td>
+</tr>
+<tr>
+<td><strong>a = 4</strong></td>
+<td>#</td>
+<td>&gt;</td>
+<td>#</td>
+<td>&gt;</td>
+<td>#</td>
+<td>&gt;</td>
+<td>#</td>
+<td>&gt;</td>
+</tr>
+<tr>
+<td><strong>a = 5</strong></td>
+<td>&lt;</td>
+<td>=</td>
+<td>&lt;</td>
+<td>=</td>
+<td>&lt;</td>
+<td>=</td>
+<td>&lt;</td>
+<td>=</td>
+</tr>
+<tr>
+<td><strong>a = 6</strong></td>
+<td>#</td>
+<td>&gt;</td>
+<td>#</td>
+<td>&gt;</td>
+<td>#</td>
+<td>&gt;</td>
+<td>#</td>
+<td>&gt;</td>
+</tr>
+<tr>
+<td><strong>a = 7</strong></td>
+<td>&lt;</td>
+<td>=</td>
+<td>&lt;</td>
+<td>=</td>
+<td>&lt;</td>
+<td>=</td>
+<td>&lt;</td>
+<td>=</td>
+</tr>
+<tr>
+<td><strong>a = 8</strong></td>
+<td>#</td>
+<td>&gt;</td>
+<td>#</td>
+<td>&gt;</td>
+<td>#</td>
+<td>&gt;</td>
+<td>#</td>
+<td>&gt;</td>
+</tr>
+<tr>
+<td><strong>a = 9</strong></td>
+<td>&lt;</td>
+<td>=</td>
+<td>&lt;</td>
+<td>=</td>
+<td>&lt;</td>
+<td>=</td>
+<td>&lt;</td>
+<td>=</td>
+</tr>
+</tbody></table></div>
+<h3>Ferramentas</h3>
+<ul>
+<li><p><strong>(T)</strong> O Teorema da Parte 1 e a congruência (C): dentro de uma opção podemos trocar uma tira pelo seu W.</p>
+</li>
+<li><p><strong>(K) Conjugação.</strong> O conjunto E é fechado por conjugação (trocar Left e Right) e G ≥<sub>E</sub> H se e só se H̄ ≥<sub>E</sub> Ḡ: conjugando também os jogos de teste X, que percorrem todo E, trocam-se Left e Right e inverte-se a ordem dos resultados. Refletir o tabuleiro na diagonal troca barras verticais por horizontais, logo Γ(b, a) é o conjugado de Γ(a, b). Em particular a afirmação &quot;Γ(a, b) ≥ W<sub>x</sub> + W̄<sub>y</sub>&quot; tem como conjugada &quot;Γ(b, a) ≤ W<sub>y</sub> + W̄<sub>x</sub>&quot;.</p>
+</li>
+<li><p><strong>(P) Desigualdades entre peças.</strong> Sejam n ≥ 1 e x, y ≥ 0 inteiros com 1 ≤ x + y ≤ n. Então W<sub>x</sub> + W<sub>y</sub> ≥<sub>E</sub> W<sub>n</sub> (Lema 3) e, por (K), W̄<sub>x</sub> + W̄<sub>y</sub> ≤<sub>E</sub> W̄<sub>n</sub>. Com y = 0: se 1 ≤ x ≤ n, W<sub>x</sub> ≥<sub>E</sub> W<sub>n</sub> e W̄<sub>x</sub> ≤<sub>E</sub> W̄<sub>n</sub> (Consequência 2). Atenção: com x + y = 0 isto <strong>não</strong> vale (W<sub>0</sub> = 0 e W<sub>n</sub> não são comparáveis), por isso esse caso é tratado à parte, com uma igualdade.</p>
+</li>
+<li><p><strong>(R) Teste de comparação.</strong> Larsson, Milley, Nowakowski, Renault e Santos, GONC 6 (MSRI Publ. 71), Teorema 8 (no preprint, Teorema 17), para G, H em E: G ≥<sub>E</sub> H se e só se</p>
+<ol>
+<li>(proviso) ô(G) ≥ ô(H);</li>
+<li>(a) para cada jogada H<sup>L</sup> do Left em H, ou existe uma jogada G<sup>L</sup> do Left em G com G<sup>L</sup> ≥<sub>E</sub> H<sup>L</sup>, ou existe uma jogada do Right H<sup>LR</sup> de H<sup>L</sup> com G ≥<sub>E</sub> H<sup>LR</sup>;</li>
+<li>(b) para cada jogada G<sup>R</sup> do Right em G, ou existe uma jogada H<sup>R</sup> do Right em H com G<sup>R</sup> ≥<sub>E</sub> H<sup>R</sup>, ou existe uma jogada do Left G<sup>RL</sup> de G<sup>R</sup> com G<sup>RL</sup> ≥<sub>E</sub> H.</li>
+</ol>
+<p>Aqui ô(G) = (o<sup>L</sup>(G), o<sup>R</sup>(G)) é o resultado &quot;protegido por espera&quot; (GONC 6, Definição 7; no preprint, Definição 6 e Teorema 7): com n = rank(G), o<sup>L</sup>(G) = min{ oL(G), oL(G + W<sub>n−1</sub>) } e o<sup>R</sup>(G) = max{ oR(G), oR(G + W̄<sub>n−1</sub>) }, onde oL(Y) diz quem ganha Y se o Left começa, oR(Y) quem ganha se o Right começa, e a ordem dos resultados é R &lt; L. Só usamos: o<sup>L</sup>(G) = L quando o Left ganha, a começar, em G e em G + W<sub>n−1</sub>; o<sup>R</sup>(G) = R quando o Right ganha, a começar, em G e em G + W̄<sub>n−1</sub>.
+Só usamos a primeira alternativa de (a) e de (b); a segunda nunca é precisa.</p>
+</li>
+<li><p><strong>(I)</strong> Os fins são invertíveis, com inverso o conjugado (GONC 6, Teorema 22; no preprint, Teorema 30): W<sub>k</sub> + W̄<sub>k</sub> ≡<sub>E</sub> 0. Só serve para a última frase do Teorema 5.</p>
+</li>
+</ul>
+<h3>As jogadas de Γ(a, b)</h3>
+<p>Uma barra do Left é um segmento vertical da coluna 0, entre as linhas s e t, com 0 ≤ s &lt; t ≤ b − 1.</p>
+<ul>
+<li>Se s = 0 (apanha o canto): sobram o braço horizontal sem o canto e o resto da coluna. Chamamos-lhe <strong>A<sub>t</sub></strong>, com 1 ≤ t ≤ b − 1, e o resultado é H(a − 1) + V(b − 1 − t).</li>
+<li>Se s ≥ 1: o canto fica livre. Chamamos-lhe <strong>B<sub>s,t</sub></strong>, com 1 ≤ s &lt; t ≤ b − 1, e o resultado é Γ(a, s) + V(b − 1 − t). Com s = 1, Γ(a, 1) = H(a).</li>
+</ul>
+<p>Do lado do Right, simetricamente, <strong>C<sub>t</sub></strong> (1 ≤ t ≤ a − 1, apanha o canto): V(b − 1) + H(a − 1 − t); e <strong>D<sub>s,t</sub></strong> (1 ≤ s &lt; t ≤ a − 1): Γ(s, b) + H(a − 1 − t). Não há mais jogadas.</p>
+<h3>Lema 7 (os testes de resultado)</h3>
+<p>(i) Se a ≥ 2 e b ≥ 3, então o<sup>L</sup>(Γ(a, b)) = L. (ii) Se a ≥ 3 e b ≥ 2, então o<sup>R</sup>(Γ(a, b)) = R. (iii) Se α, β ≥ 1 (ou seja, ambas as tiras têm jogadas), então o<sup>L</sup>(W<sub>α</sub> + W̄<sub>β</sub>) = L e o<sup>R</sup>(W<sub>α</sub> + W̄<sub>β</sub>) = R.</p>
+<p><em>Demonstração.</em> (i) Seja X = 0 ou X = W<sub>m</sub>, que são fins sem jogadas para o Left (dead Left-ends). O Left começa e joga B<sub>1, b−1</sub> (a barra das linhas 1 a b − 1; existe porque b ≥ 3): sobra H(a) + X, onde só o Right tem jogadas, e tem pelo menos uma (a ≥ 2). O Right joga; a posição continua a não ter jogadas para o Left (os seguidores de um dead Left-end são Left-ends), por isso o Left, a jogar, não pode e <strong>ganha</strong>. (ii) É simétrico: o Right joga D<sub>1, a−1</sub> e sobra V(b) + Y com Y = 0 ou W̄<sub>m</sub>; o Left tem de jogar (b ≥ 2) e depois o Right não pode, e ganha. (iii) O Left a começar joga W̄<sub>β</sub> → 0 e sobra W<sub>α</sub> + X, como em (i). O Right a começar joga W<sub>α</sub> → 0 e sobra W̄<sub>β</sub> + Y, como em (ii). □</p>
+<h3>Demonstração do Teorema 5</h3>
+<p>Indução na soma a + b (os dois teoremas juntos, ver abaixo). Os casos a = 1 ou b = 1 são tiras: Γ(1, b) = V(b) ≡ W̄<sub>β</sub> com β = (b − 1)/2, e W<sub>0</sub> = 0; e Γ(a, 1) = H(a) ≡ W<sub>α</sub>. Sejam então a, b ≥ 3 ímpares e S = W<sub>α</sub> + W̄<sub>β</sub>, com α, β ≥ 1. As jogadas de S são: do Left, S<sup>L</sup> = W<sub>α</sub> ou W<sub>α</sub> + W̄<sub>β−1</sub>; do Right, S<sup>R</sup> = W̄<sub>β</sub> ou W<sub>α−1</sub> + W̄<sub>β</sub>.</p>
+<p>Hipótese de indução, para níveis menores: (E1) Γ(s, b) ≡ W<sub>⌊s/2⌋</sub> + W̄<sub>β</sub> para s ímpar, s &lt; a; (E2) Γ(s, b) ≥ W<sub>s/2</sub> + W̄<sub>β</sub> para s par, s &lt; a (Teorema 6); em ambos os casos <strong>Γ(s, b) ≥ W<sub>y</sub> + W̄<sub>β</sub> com y = ⌊s/2⌋</strong> (para s = 1 é a tira V(b)). Pela conjugação (K), o mesmo para o outro braço: <strong>Γ(a, s) ≤ W<sub>α</sub> + W̄<sub>z</sub> com z = ⌊s/2⌋</strong>, para s &lt; b (para s par, é a conjugada de (E2) no nível s + a).</p>
+<p><strong>Proviso.</strong> Pelo Lema 7, ô(Γ(a, b)) = (L, R) = ô(S). O proviso vale nos dois sentidos.</p>
+<p><strong>Γ ≥ S.</strong></p>
+<ul>
+<li><em>(a)</em> Para S<sup>L</sup> = W<sub>α</sub>: a jogada B<sub>1, b−1</sub> deixa H(a) ≡ W<sub>α</sub> (a ímpar, ⌊a/2⌋ = α). Para S<sup>L</sup> = W<sub>α</sub> + W̄<sub>β−1</sub>: a jogada B<sub>1, 2</sub> (existe, b ≥ 3) deixa H(a) + V(b − 3) ≡ W<sub>α</sub> + W̄<sub>β−1</sub>, porque ⌊(b − 3)/2⌋ = β − 1.</li>
+<li><em>(b)</em> Seja Γ<sup>R</sup> uma jogada do Right. Procuramos S<sup>R</sup> ≤ Γ<sup>R</sup>.<ul>
+<li>Γ<sup>R</sup> = C<sub>t</sub>: vale V(b − 1) + H(a − 1 − t) ≡ W̄<sub>β</sub> + W<sub>x</sub>, com x = ⌊(a − 1 − t)/2⌋ ≤ ⌊(a − 2)/2⌋ = α − 1. Se x = 0, é igual a S<sup>R</sup> = W̄<sub>β</sub>. Se x ≥ 1, então 1 ≤ x ≤ α − 1, e por (P) W<sub>α−1</sub> ≤ W<sub>x</sub>; somando W̄<sub>β</sub> por (C), S<sup>R</sup> = W<sub>α−1</sub> + W̄<sub>β</sub> ≤ Γ<sup>R</sup>.</li>
+<li>Γ<sup>R</sup> = D<sub>s,t</sub>, com 1 ≤ s &lt; t ≤ a − 1: vale Γ(s, b) + H(a − 1 − t). Seja y = ⌊s/2⌋ e x = ⌊(a − 1 − t)/2⌋. Como t ≥ s + 1, y + x ≤ ⌊(s + a − 1 − t)/2⌋ ≤ ⌊(a − 2)/2⌋ = α − 1. Pela hipótese de indução e por (C), Γ<sup>R</sup> ≥ W<sub>y</sub> + W<sub>x</sub> + W̄<sub>β</sub>. Se y + x = 0, isto dá Γ<sup>R</sup> ≥ W̄<sub>β</sub> = S<sup>R</sup>. Se y + x ≥ 1, então α − 1 ≥ y + x ≥ 1 e por (P) W<sub>y</sub> + W<sub>x</sub> ≥ W<sub>α−1</sub>, logo Γ<sup>R</sup> ≥ W<sub>α−1</sub> + W̄<sub>β</sub> = S<sup>R</sup>.</li>
+</ul>
+</li>
+</ul>
+<p><strong>S ≥ Γ.</strong></p>
+<ul>
+<li><em>(a)</em> Seja Γ<sup>L</sup> uma jogada do Left. Procuramos S<sup>L</sup> ≥ Γ<sup>L</sup>.<ul>
+<li>Γ<sup>L</sup> = A<sub>t</sub>: vale H(a − 1) + V(b − 1 − t) ≡ W<sub>α</sub> + W̄<sub>x</sub>, com x = ⌊(b − 1 − t)/2⌋ ≤ β − 1. Se x = 0 é igual a S<sup>L</sup> = W<sub>α</sub>. Se x ≥ 1, por (P) W̄<sub>x</sub> ≤ W̄<sub>β−1</sub>, e S<sup>L</sup> = W<sub>α</sub> + W̄<sub>β−1</sub> ≥ Γ<sup>L</sup>.</li>
+<li>Γ<sup>L</sup> = B<sub>s,t</sub>: vale Γ(a, s) + V(b − 1 − t) ≤ W<sub>α</sub> + W̄<sub>z</sub> + W̄<sub>x</sub>, com z = ⌊s/2⌋, x = ⌊(b − 1 − t)/2⌋ e z + x ≤ ⌊(b − 2)/2⌋ = β − 1. Se z + x = 0 é ≤ W<sub>α</sub> = S<sup>L</sup>; se z + x ≥ 1, por (P) W̄<sub>z</sub> + W̄<sub>x</sub> ≤ W̄<sub>β−1</sub>, e é ≤ S<sup>L</sup> = W<sub>α</sub> + W̄<sub>β−1</sub>.</li>
+</ul>
+</li>
+<li><em>(b)</em> Para S<sup>R</sup> = W̄<sub>β</sub>: a jogada C<sub>a−1</sub> deixa V(b − 1) ≡ W̄<sub>β</sub> (b − 1 é par). Para S<sup>R</sup> = W<sub>α−1</sub> + W̄<sub>β</sub>: a jogada C<sub>1</sub> deixa V(b − 1) + H(a − 2) ≡ W̄<sub>β</sub> + W<sub>α−1</sub>.</li>
+</ul>
+<p>Por (R), Γ(a, b) ≡<sub>E</sub> S. Finalmente, W<sub>α</sub> + W̄<sub>α</sub> ≡<sub>E</sub> 0 por (I), logo Γ(a, a) ≡<sub>E</sub> 0. □</p>
+<h3>Demonstração do Teorema 6</h3>
+<p>Basta a primeira afirmação: a segunda é a sua conjugada (K), no mesmo nível. Seja a par, b ímpar, e α&#39; = a/2 ≥ 1, β = (b − 1)/2. Se b = 1, Γ(a, 1) = H(a) ≡ W<sub>α&#39;</sub>. Seja então b ≥ 3 (β ≥ 1) e S&#39; = W<sub>α&#39;</sub> + W̄<sub>β</sub> = H(a) + V(b). As jogadas de S&#39; são S&#39;^L = W<sub>α&#39;</sub> ou W<sub>α&#39;</sub> + W̄<sub>β−1</sub>, e S&#39;^R = W̄<sub>β</sub> ou W<sub>α&#39;−1</sub> + W̄<sub>β</sub>. Mostramos Γ(a, b) ≥ S&#39;.</p>
+<p><strong>Proviso.</strong> o<sup>L</sup>(Γ) = L pelo Lema 7(i), e o<sup>R</sup>(Γ) ≥ R sempre; logo ô(Γ) ≥ (L, R) = ô(S&#39;), este último pelo Lema 7(iii).</p>
+<p><em>(a)</em> Para S&#39;^L = W<sub>α&#39;</sub>: a jogada B<sub>1, b−1</sub> deixa H(a) ≡ W<sub>a/2</sub> = W<sub>α&#39;</sub>. Para S&#39;^L = W<sub>α&#39;</sub> + W̄<sub>β−1</sub>: a jogada B<sub>1,2</sub> deixa H(a) + V(b − 3) ≡ W<sub>α&#39;</sub> + W̄<sub>β−1</sub>. (A jogada A<sub>b−1</sub>, que apanha o canto, não serve: deixa H(a − 1) ≡ W<sub>α&#39;−1</sub>, e para a = 2 isso é W<sub>0</sub> = 0, que não é comparável com W<sub>1</sub>. É por isso que se joga a partir da linha 1.)</p>
+<p><em>(b)</em> Seja Γ<sup>R</sup> uma jogada do Right. Procuramos S&#39;^R ≤ Γ<sup>R</sup>.</p>
+<ul>
+<li>Γ<sup>R</sup> = C<sub>t</sub>: vale W̄<sub>β</sub> + W<sub>x</sub> com x = ⌊(a − 1 − t)/2⌋ ≤ ⌊(a − 2)/2⌋ = α&#39; − 1 (a é par). Se x = 0, é igual a S&#39;^R = W̄<sub>β</sub>; se x ≥ 1, por (P) W<sub>α&#39;−1</sub> ≤ W<sub>x</sub> e S&#39;^R = W<sub>α&#39;−1</sub> + W̄<sub>β</sub> ≤ Γ<sup>R</sup>.</li>
+<li>Γ<sup>R</sup> = D<sub>s,t</sub>: Γ(s, b) + H(a − 1 − t), com y = ⌊s/2⌋, x = ⌊(a − 1 − t)/2⌋ e y + x ≤ ⌊(a − 2)/2⌋ = α&#39; − 1. Pela hipótese de indução (E1 ou E2), Γ(s, b) ≥ W<sub>y</sub> + W̄<sub>β</sub>, e o resto é igual ao caso do Teorema 5. □</li>
+</ul>
+<p><strong>Ordem da indução.</strong> No nível n = a + b provam-se o Teorema 5 (a, b ímpares) e a primeira afirmação do Teorema 6 (a par, b ímpar); a segunda afirmação do Teorema 6 é a conjugada da primeira e sai logo a seguir. O Teorema 5 no nível n usa só a hipótese de indução em níveis menores: Γ(s, b) com s &lt; a (casos E1 e E2) e Γ(a, s) com s &lt; b (E1 e a conjugada de E2 em Γ(s, a), de nível s + a &lt; n). O Teorema 6 no nível n usa só Γ(s, b), s &lt; a. Os casos de base são as tiras Γ(1, b) e Γ(a, 1).</p>
+<h3>O que isto diz</h3>
+<ul>
+<li>Num canto com os dois braços ímpares, a casa do canto é <strong>grátis</strong>: o canto vale o mesmo que os dois braços separados, e uma posição só com cantos desse tipo vale o mesmo que posições só com tiras (Partes 1 a 3 aplicam-se). O L de 5 casas e todos os cantos com os dois braços iguais e ímpares valem 0, isto é, não mudam o resultado de nenhuma posição.</li>
+<li>Se um braço é par, o canto é melhor para o Left do que as tiras separadas quando o braço par é o horizontal, e pior quando é o vertical (Teorema 6); que seja sempre estritamente, ou incomparável quando os dois são pares, é só calculado.</li>
+</ul>
+<h2>Parte 5. O valor exato dos cantos: a casa do canto é uma jogada de espera</h2>
+<p><a href="explicacoes.html?lang=pt#parte5">Explicação desta parte com exemplos e desenhos</a></p>
+<p>A Parte 4 trata os cantos com os dois braços ímpares (valem os braços separados) e dá só desigualdades quando um braço é par. Aqui está o valor <strong>exato</strong> de todos os cantos Γ(a, b) com a, b ≥ 3. Usa-se a notação da Parte 4: H(n) ≡ W<sub>⌊n/2⌋</sub>, V(n) ≡ W̄<sub>⌊n/2⌋</sub>, e as jogadas A<sub>t</sub>, B<sub>s,t</sub>, C<sub>t</sub>, D<sub>s,t</sub> de Γ(a, b).</p>
+<p>Sejam x = ⌊(a − 1)/2⌋, y = ⌊(b − 1)/2⌋ e</p>
+<p>C = W<sub>x</sub> + W̄<sub>y</sub> ≡ H(a − 1) + V(b − 1),</p>
+<p>isto é, o canto <strong>sem a casa do canto</strong>: os dois braços, cada um sem essa casa. Escrevemos C<sup>L</sup> para as jogadas do Left em C (W<sub>x</sub> + W̄<sub>y−1</sub> e W<sub>x</sub>) e C<sup>R</sup> para as do Right (W̄<sub>y</sub> e W<sub>x−1</sub> + W̄<sub>y</sub>).</p>
+<p><strong>Teorema 7.</strong> Para a, b ≥ 3, Γ(a, b) ≡<sub>E</sub> F(a, b), onde F(a, b) é o jogo cujas jogadas são:</p>
+<ul>
+<li>do Left: as de C, e <strong>mais a jogada para C se b é par</strong>;</li>
+<li>do Right: as de C, e <strong>mais a jogada para C se a é par</strong>.</li>
+</ul>
+<p>Isto vale também para a = b = 2. Em palavras: <strong>a casa do canto é uma jogada de espera</strong> (passar, deixando o mesmo C): é do Left se o braço dele (b, o vertical) tem comprimento par, e é do Right se o braço dele (a, o horizontal) tem comprimento par. Se os dois braços são ímpares ninguém a tem, e F = C: é o Teorema 5.</p>
+<p>Exemplos (com W<sub>1</sub> + W̄<sub>1</sub> ≡ 0):</p>
+<ul>
+<li>Γ(3, 3) ≡ C = W<sub>1</sub> + W̄<sub>1</sub> ≡ 0.</li>
+<li>Γ(4, 3) ≡ { W<sub>1</sub> | W̄<sub>1</sub>, W<sub>1</sub> + W̄<sub>1</sub> }: o Right tem uma jogada de espera.</li>
+<li>Γ(4, 4) ≡ { W<sub>1</sub>, 0 | 0, W̄<sub>1</sub> }: os dois têm uma jogada de espera.</li>
+</ul>
+<p><strong>O que não cobre.</strong> Os cantos com a = 2 ou b = 2 (e o outro ≥ 3) <strong>não</strong> seguem esta fórmula: nesse caso a jogada B<sub>1,t</sub> (que deixa o braço inteiro, W<sub>a/2</sub>) já não é dominada pelas jogadas A<sub>t</sub>, porque W<sub>0</sub> = 0 e W<sub>1</sub> não são comparáveis. Foi calculado por programa que a fórmula falha exatamente nesses casos (para a, b ≤ 12); não há aqui uma fórmula para eles.</p>
+<h3>Lema 8 (os limites)</h3>
+<p>(L1) Para a ≥ 1 e b ≥ 3: Γ(a, b) ≥<sub>E</sub> W<sub>⌊a/2⌋</sub> + W̄<sub>⌊(b−1)/2⌋</sub>.
+(L2) Para a ≥ 3 e b ≥ 1: Γ(a, b) ≤<sub>E</sub> W<sub>⌊(a−1)/2⌋</sub> + W̄<sub>⌊b/2⌋</sub>.</p>
+<p>(L2) é a conjugada de (L1) (K). Estes limites generalizam o Teorema 6.</p>
+<p><em>Demonstração de (L1).</em> Indução em a, com b fixo, y = ⌊(b − 1)/2⌋ ≥ 1 e p = ⌊a/2⌋. Se a = 1, Γ(1, b) = V(b) ≡ W̄<sub>⌊b/2⌋</sub> ≥ W̄<sub>y</sub> por (P). Seja a ≥ 2 (p ≥ 1) e G0 = W<sub>p</sub> + W̄<sub>y</sub>, cujas jogadas são G0^L = W<sub>p</sub> ou W<sub>p</sub> + W̄<sub>y−1</sub>, e G0^R = W̄<sub>y</sub> ou W<sub>p−1</sub> + W̄<sub>y</sub>. Aplicamos (R).</p>
+<ul>
+<li><em>Proviso.</em> o<sup>L</sup>(Γ) = L pelo Lema 7(i) (a ≥ 2, b ≥ 3), e o<sup>R</sup>(Γ) ≥ R sempre; logo ô(Γ) ≥ (L, R) = ô(G0), este último pelo Lema 7(iii) (p, y ≥ 1).</li>
+<li><em>(a)</em> A jogada B<sub>1, b−1</sub> deixa H(a) ≡ W<sub>p</sub>. A jogada B<sub>1,2</sub> deixa H(a) + V(b − 3) ≡ W<sub>p</sub> + W̄<sub>y−1</sub>, porque ⌊(b − 3)/2⌋ = y − 1.</li>
+<li><em>(b)</em> Seja Γ<sup>R</sup> uma jogada do Right. Pondo u = ⌊(a − 1 − t)/2⌋ ≤ ⌊(a − 2)/2⌋ = p − 1:<ul>
+<li>Γ<sup>R</sup> = C<sub>t</sub>: vale W̄<sub>y</sub> + W<sub>u</sub> (porque ⌊(b − 1)/2⌋ = y). Se u = 0 é G0^R = W̄<sub>y</sub>. Se u ≥ 1, por (P) W<sub>p−1</sub> ≤ W<sub>u</sub>, e G0^R = W<sub>p−1</sub> + W̄<sub>y</sub> ≤ Γ<sup>R</sup>.</li>
+<li>Γ<sup>R</sup> = D<sub>s,t</sub>: vale Γ(s, b) + H(a − 1 − t), com s &lt; a. Por indução Γ(s, b) ≥ W<sub>⌊s/2⌋</sub> + W̄<sub>y</sub>, e ⌊s/2⌋ + u ≤ ⌊(s + a − 1 − t)/2⌋ ≤ p − 1. Se ⌊s/2⌋ + u = 0, Γ<sup>R</sup> ≥ W̄<sub>y</sub> = G0^R; senão, por (P), W<sub>⌊s/2⌋</sub> + W<sub>u</sub> ≥ W<sub>p−1</sub> e Γ<sup>R</sup> ≥ W<sub>p−1</sub> + W̄<sub>y</sub> = G0^R. □</li>
+</ul>
+</li>
+</ul>
+<h3>Demonstração do Teorema 7</h3>
+<p>Seja a, b ≥ 3, de modo que x, y ≥ 1. O jogo F = F(a, b) está em E: todos os seus seguidores são somas de W e de W̄, que são fins sem jogadas para um dos lados. Sejam z = ⌊(b − 2)/2⌋ (que é y − 1 se b é ímpar e y se b é par) e x&#39; = ⌊(a − 2)/2⌋ (que é x − 1 se a é ímpar e x se a é par).</p>
+<p><strong>Proviso.</strong> o<sup>L</sup>(F) = L: o Left joga para W<sub>x</sub> (existe em F), onde só o Right tem jogadas, e ganha como no Lema 7 (também com W<sub>m</sub> somado). o<sup>R</sup>(F) = R: o Right joga para W̄<sub>y</sub> e ganha. Logo ô(F) = (L, R) = ô(Γ), pelo Lema 7 (i) e (ii); o proviso vale nos dois sentidos.</p>
+<p><strong>Γ ≥ F.</strong></p>
+<ul>
+<li><em>(a)</em> Para F<sup>L</sup> = W<sub>x</sub>: a jogada A<sub>b−1</sub> deixa H(a − 1) ≡ W<sub>x</sub>. Para F<sup>L</sup> = W<sub>x</sub> + W̄<sub>y−1</sub>: a jogada A<sub>2</sub> deixa H(a − 1) + V(b − 3) ≡ W<sub>x</sub> + W̄<sub>⌊(b−3)/2⌋</sub>, e ⌊(b − 3)/2⌋ = y − 1. Para F<sup>L</sup> = C (b par): a jogada A<sub>1</sub> deixa H(a − 1) + V(b − 2) ≡ W<sub>x</sub> + W̄<sub>(b−2)/2</sub> = C.</li>
+<li><em>(b)</em> Seja Γ<sup>R</sup> uma jogada do Right. Procuramos F<sup>R</sup> ≤ Γ<sup>R</sup>. Pomos u = ⌊(a − 1 − t)/2⌋ ≤ x&#39;. O jogo W<sub>x&#39;</sub> + W̄<sub>y</sub> é uma jogada do Right em F: é W<sub>x−1</sub> + W̄<sub>y</sub> se a é ímpar e C se a é par.<ul>
+<li>Γ<sup>R</sup> = C<sub>t</sub>: vale W̄<sub>y</sub> + W<sub>u</sub>. Se u = 0, é igual à jogada F<sup>R</sup> = W̄<sub>y</sub>. Se u ≥ 1, por (P) W<sub>x&#39;</sub> ≤ W<sub>u</sub>, e F<sup>R</sup> = W<sub>x&#39;</sub> + W̄<sub>y</sub> ≤ Γ<sup>R</sup>.</li>
+<li>Γ<sup>R</sup> = D<sub>s,t</sub>: por (L1), Γ(s, b) + H(a − 1 − t) ≥ W<sub>⌊s/2⌋</sub> + W<sub>u</sub> + W̄<sub>y</sub>, com ⌊s/2⌋ + u ≤ x&#39;. Se a soma é 0, é ≥ W̄<sub>y</sub> = F<sup>R</sup>; senão, por (P), é ≥ W<sub>x&#39;</sub> + W̄<sub>y</sub> = F<sup>R</sup>.</li>
+</ul>
+</li>
+</ul>
+<p><strong>F ≥ Γ.</strong></p>
+<ul>
+<li><em>(a)</em> Seja Γ<sup>L</sup> uma jogada do Left. Procuramos F<sup>L</sup> ≥ Γ<sup>L</sup>. A jogada W<sub>x</sub> + W̄<sub>z</sub> é uma de F (é W<sub>x</sub> + W̄<sub>y−1</sub> se b é ímpar e C se b é par), e W<sub>x</sub> também.<ul>
+<li>Γ<sup>L</sup> = A<sub>t</sub>: vale W<sub>x</sub> + W̄<sub>z<sub>t</sub></sub>, com z<sub>t</sub> = ⌊(b − 1 − t)/2⌋ ≤ z. Se z<sub>t</sub> = 0 é igual a W<sub>x</sub>; senão, por (P), W̄<sub>z<sub>t</sub></sub> ≤ W̄<sub>z</sub> e Γ<sup>L</sup> ≤ W<sub>x</sub> + W̄<sub>z</sub>.</li>
+<li>Γ<sup>L</sup> = B<sub>s,t</sub>: vale Γ(a, s) + V(b − 1 − t). Por (L2), Γ(a, s) ≤ W<sub>x</sub> + W̄<sub>⌊s/2⌋</sub>, e com u = ⌊(b − 1 − t)/2⌋ temos ⌊s/2⌋ + u ≤ z. Se a soma é 0, Γ<sup>L</sup> ≤ W<sub>x</sub>; senão, por (P), W̄<sub>⌊s/2⌋</sub> + W̄<sub>u</sub> ≤ W̄<sub>z</sub> e Γ<sup>L</sup> ≤ W<sub>x</sub> + W̄<sub>z</sub>.</li>
+</ul>
+</li>
+<li><em>(b)</em> Para F<sup>R</sup> = W̄<sub>y</sub>: a jogada C<sub>a−1</sub> deixa V(b − 1) ≡ W̄<sub>y</sub>. Para F<sup>R</sup> = W<sub>x−1</sub> + W̄<sub>y</sub>: se a é ímpar, a jogada C<sub>1</sub> deixa V(b − 1) + H(a − 2) ≡ W̄<sub>y</sub> + W<sub>x−1</sub>; se a é par, a jogada C<sub>3</sub> (existe, a ≥ 4) deixa V(b − 1) + H(a − 4) ≡ W̄<sub>y</sub> + W<sub>a/2−2</sub>, e a/2 − 2 = x − 1. Para F<sup>R</sup> = C (a par): a jogada C<sub>1</sub> deixa V(b − 1) + H(a − 2) ≡ W̄<sub>y</sub> + W<sub>a/2−1</sub> = C.</li>
+</ul>
+<p>Por (R), Γ(a, b) ≡<sub>E</sub> F(a, b). Para a = b = 2, Γ(2, 2) = { 0 | 0 } = F(2, 2) diretamente. □</p>
+<p>Note-se que (L1) e (L2) são provados por indução num só dos índices e não dependem do Teorema 7; o Teorema 7 não precisa de indução própria.</p>
+<h3>O que isto diz</h3>
+<ul>
+<li><strong>A casa do canto é um tempo (uma jogada de espera) para o jogador cujo braço é par.</strong> O Teorema 5 é o caso em que ninguém o tem. Com os dois braços pares os dois jogadores o têm: Γ(2p, 2q) ≡ { C<sup>L</sup>, C | C<sup>R</sup>, C }.</li>
+<li><strong>O valor sai de uma fórmula.</strong> Por exemplo, em Γ(4, 3) o Right pode &quot;passar&quot; uma vez; o valor obtém-se desta fórmula, sem pesquisa, para qualquer comprimento.</li>
+<li><strong>Só calculado (não demonstrado):</strong> com 2 ≤ a, b ≤ 14 e os dois braços não ambos ímpares, os cantos Γ(a, b) têm todos valores diferentes, exceto Γ(2p, 2p + 1) ≡ Γ(2p + 1, 2p + 2) e o seu conjugado Γ(2p + 1, 2p) ≡ Γ(2p + 2, 2p + 1) (por exemplo Γ(2, 3) ≡ Γ(3, 4) e Γ(4, 5) ≡ Γ(5, 6)). Com a, b ≤ 9 há 63 classes de valor no total, listadas por <code>python3 cantos_classes.py 9</code>. Nesse cálculo nenhum canto com um braço par ficou na mesma classe que uma soma de até 2 peças de {W<sub>1</sub> a W<sub>4</sub>, W̄<sub>1</sub> a W̄<sub>4</sub>, quadrado 2×2}; não está demonstrado que nenhum canto com um braço par seja uma soma de tiras.</li>
+</ul>
 <h2>O que se verificou por programa</h2>
+<p><a href="explicacoes.html?lang=pt#verificacao">Explicação simples das verificações</a></p>
 <p><a href="prova_tira.py">prova_tira.py</a> implementa a comparação (S) (jogos só com jogadas do Right: G ≥ H se cada jogada de G é ≥ alguma jogada de H, e G = 0 só se H = 0) e constrói as tiras Q<sub>n</sub> a partir das regras (todas as jogadas Q<sub>a</sub> + Q<sub>b</sub>, eliminando opções dominadas). Com <code>python3 prova_tira.py 14 80</code>:</p>
 <ul>
 <li>W<sub>1</sub> e 0 não são comparáveis; W<sub>n</sub> ≥ W<sub>n+1</sub> e W<sub>n+1</sub> ≱ W<sub>n</sub>, para 1 ≤ n ≤ 14;</li>
@@ -147,27 +419,36 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <li>a tira reduzida Q<sub>n</sub> é literalmente W<sub>⌊n/2⌋</sub> para todo n ≤ 80.</li>
 </ul>
 <p>O Teorema 2 (Parte 2) foi verificado por <a href="prova_somas.py">prova_somas.py</a>: comparou o enunciado com o critério (S) aplicado aos jogos reais (373 multiconjuntos com total até 13, 139 129 pares, 0 discordâncias; nenhum par de multiconjuntos diferentes dá o mesmo jogo), e testou a regra de resposta e o passo da ida em todos os multiconjuntos com total até 18 (2 685 356 casos, 0 falhas).</p>
-<p>Isto testa a demonstração, mas não a substitui: o programa usa o mesmo critério (S) em que a demonstração se apoia.</p>
+<p>Os Teoremas 3 e 4 (Parte 3) foram verificados por <a href="prova_extremos.py">prova_extremos.py</a>: o Teorema 3 em 119 134 estados das zonas extremas (tiras até 7 casas por pilha, até 4 por lado, até 4 quadrados), e o Teorema 4 em 332 100 estados só com tiras curtas (até 89 por lado e 40 quadrados); 0 falhas. Uma verificação separada do modelo contra tabuleiros reais deu 0 diferenças em 1786 posições.</p>
+<p>Os Teoremas 5 e 6 (Parte 4) foram verificados por <a href="prova_cantos.py">prova_cantos.py</a> (que usa <a href="regioes_dead.py">regioes_dead.py</a>): (1) repete a análise de casos da demonstração, com o critério do Teorema 2 para as peças, para todos os a, b ímpares até 61 (900 pares, Teorema 5) e a par até 60 com b ímpar até 61 (900 pares, Teorema 6), 0 falhas; (2) confirma, em tabuleiros reais até 13×13, que as jogadas de Γ(a, b) são exatamente os tipos A, B, C, D (169 regiões); (3) confirma o Lema 7 em tabuleiros reais (136 testes); (4) corre o teste de comparação (R) sobre as regiões reais para 2 ≤ a, b ≤ 7 (a tabela da Parte 4 foi calculada até 9 com o mesmo motor, mais lento e com vários GB de memória): Teoremas 5 e 6 confirmados; (5) com braços ímpares, Γ(a, b) e H(a) + V(b) dão o mesmo resultado em 91 contextos pequenos, e com braços pares há contextos explícitos que os distinguem, achados por procura direta sem usar (R).</p>
+<p>O Lema 8 e o Teorema 7 (Parte 5) foram verificados por <a href="prova_cantos2.py">prova_cantos2.py</a> (que usa <a href="prova_cantos.py">prova_cantos.py</a> e <a href="jogos_abs.py">jogos_abs.py</a>): (1) repete a análise de casos do Lema 8 (3 599 pares) e do Teorema 7 (3 481 pares, com a, b ≥ 3 até 61), 0 falhas; (2) um segundo motor de comparação, independente do das regiões (jogos abstratos construídos a partir das jogadas A, B, C, D, com as tiras trocadas pelos seus W), confirma Γ(a, b) ≡ F(a, b) para todos os 1 ≤ a, b ≤ 12 e que a fórmula falha exatamente quando um braço é 2 e o outro ≥ 3; o mesmo motor reproduz a tabela da Parte 4, e com 2 ≤ a, b ≤ 14 (braços não ambos ímpares) os 133 cantos dão 121 classes, cujas únicas coincidências são as da Parte 5 (12 pares); (3) <code>python3 cantos_classes.py</code> classifica os cantos pelo motor das regiões (63 classes com os braços até 9; nenhum canto com um braço par fica na classe de uma soma de até 2 peças).</p>
+<p>Isto testa a demonstração, mas não a substitui: o programa usa o mesmo critério (S) (e, na Parte 4, o teste (R)) em que a demonstração se apoia.</p>
 <h2>Já era conhecido?</h2>
 <ul>
 <li>Os jogos de espera W<sub>k</sub> (no preprint, &quot;perfect murders&quot;) são de Larsson, Milley, Nowakowski, Renault e Santos. O Teorema 5 do preprint (Teorema 6 em GONC 6) é o Lema 2.</li>
 <li>Siegel (GONC 6, Teorema 6.1) calcula os valores das tiras 1×n do <strong>Domineering</strong> no universo dead-ending (cada jogada tapa exatamente 2 casas): o valor tem período 6 e é muito mais complicado. Não é este jogo: no Quelhas cada jogada tapa 2 <strong>ou mais</strong>.</li>
 <li>Davies (<em>On factorisations of Left dead ends</em>, arXiv 2409.17871; Alfie Davies é coautor do Quelhas) mostra que toda soma de jogos de espera tem fatorização única (Teorema 7.8). Isto aproxima-se do Corolário 1 (somas de W diferentes não são equivalentes), mas não verifiquei se o implica: depende de os W<sub>k</sub> serem átomos do monóide. Quanto ao Teorema 2 (a ordem completa, por majorização fraca), não o encontrei nos artigos que li.</li>
 <li>Nos 10 artigos que li não encontrei a Parte 1 (o valor das tiras em que se tapam 2 ou mais casas). Mas não li tudo o que existe, e os autores dos W<sub>k</sub> podem ter reparado. A demonstração é curta, e é possível que já seja conhecida.</li>
+<li>Nos artigos que li não encontrei os Teoremas 5, 6 e 7 (cantos). O teste de comparação que usam é de Larsson et al., e a demonstração é uma indução curta sobre ele; não sei se já foi feita.</li>
 </ul>
 <h2>Pontos onde convém um olhar de fora</h2>
 <ol>
 <li>(S) é citado, não reprovado aqui. A versão em GONC 6 (MSRI Publ. 71) e a do preprint (arXiv 2312.16259) têm a mesma numeração (Teorema 3.1, Lema 3.7).</li>
 <li>A passagem de Q<sub>a</sub> + Q<sub>b</sub> para W<sub>i</sub> + W<sub>j</sub> usa (C), que é a definição de ≡<sub>E</sub>: vale porque todas as posições do Quelhas estão em E.</li>
 <li>Uma tira &quot;isolada&quot; é uma componente da soma. A decomposição do tabuleiro em regiões independentes pressupõe que nenhuma casa de uma região tem vizinha livre noutra.</li>
+<li>Os Teoremas 5 a 7 dependem do teste de comparação (R) (GONC 6, Teorema 8; preprint, Teorema 17), citado e não reprovado aqui, e da definição do resultado protegido por espera, de que o Lema 7 trata à mão. As desigualdades estritas e a incomparabilidade da tabela da Parte 4 e as coincidências de valores da Parte 5 não estão demonstradas: só calculadas e confirmadas por testemunhas em casos pequenos.</li>
 </ol>
 
 </section>
 <section id="en" lang="en" hidden>
 <h1>The value of a Quelhas strip, and sums of strips: a proof</h1>
 <p><a href="index.html">← Back to the results</a></p>
-<p>Status: a complete proof from <strong>one</strong> published result (Siegel, <em>On the General Dead-Ending Universe of Partizan Games</em>, Games of No Chance 6, MSRI Publ. 71, Theorem 3.1), plus elementary arguments, in two parts: the value of a strip (Part 1) and the comparison of positions with several strips of the same owner (Part 2, Theorem 2). <strong>Nobody has reviewed it.</strong> It was also checked by program (<a href="prova_tira.py">prova_tira.py</a> and <a href="prova_somas.py">prova_somas.py</a>).</p>
+<blockquote>
+<p><strong>Please note:</strong> these proofs have not been reviewed by anyone yet. They may contain mistakes. Corrections and comments are welcome.</p>
+</blockquote>
+<p>Status: a complete proof. Parts 1 to 3 start from <strong>one</strong> published result (Siegel, <em>On the General Dead-Ending Universe of Partizan Games</em>, Games of No Chance 6, MSRI Publ. 71, Theorem 3.1), plus elementary arguments; Part 4 also uses the comparison test of Larsson, Milley, Nowakowski, Renault and Santos (GONC 6, Theorem 8) and the invertibility of ends (Theorem 22). Five parts in all: the value of a strip (Part 1), the comparison of positions with several strips of the same owner (Part 2, Theorem 2) and, with 2×2 squares, the extreme cases and short strips (Part 3, Theorems 3 and 4), corner regions (Part 4, Theorems 5 and 6) and the exact value of corners (Part 5, Theorem 7). <strong>Nobody has reviewed it.</strong> It was also checked by program (<a href="prova_tira.py">prova_tira.py</a> <a href="prova_somas.py">prova_somas.py</a> <a href="prova_extremos.py">prova_extremos.py</a> <a href="prova_cantos.py">prova_cantos.py</a> and <a href="prova_cantos2.py">prova_cantos2.py</a>).</p>
 <h2>Part 1. The value of a strip: statement</h2>
+<p><a href="explicacoes.html?lang=en#parte1">This part explained with examples and drawings</a></p>
 <p>A <strong>strip</strong> is a row of n consecutive free cells, isolated (none of its cells has a free neighbour in the perpendicular direction), so that only one player can move there. Each move by the owner covers 2 or more consecutive cells of the strip.</p>
 <p>We call the owner Right and the other player Left. (If the owner is Left, swap everything for the conjugate; the result is the same with the roles exchanged.)</p>
 <p>Let Q<sub>n</sub> be the strip of n cells and W<sub>k</sub> the waiting game of rank k:</p>
@@ -229,6 +510,7 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 </li>
 </ol>
 <h2>Part 2. Sums of strips with the same owner</h2>
+<p><a href="explicacoes.html?lang=en#parte2">This part explained with examples and drawings</a></p>
 <p>We know the value of each strip. It remains to compare <strong>positions with several strips</strong> owned by the same player. A position made only of Right&#39;s strips, of lengths n<sub>1</sub>, …, n<sub>p</sub> (all ≥ 2), equals G<sub>A</sub> = W<sub>a<sub>1</sub></sub> + … + W<sub>a<sub>p</sub></sub>, with a<sub>i</sub> = ⌊n<sub>i</sub>/2⌋ (by the Theorem and by (C)). We write A = (a<sub>1</sub> ≥ … ≥ a<sub>p</sub>) and, for another multiset B = (b<sub>1</sub> ≥ … ≥ b<sub>q</sub>), S<sub>m</sub>(A) for the sum of the m largest elements of A (for m ≥ p, S<sub>m</sub>(A) is the total of A, written tot(A)).</p>
 <p><strong>Theorem 2.</strong> G<sub>A</sub> ≥<sub>E</sub> G<sub>B</sub> if and only if q ≤ p and S<sub>m</sub>(A) ≤ S<sub>m</sub>(B) for all m ≥ 1.</p>
 <p>In words: G<sub>A</sub> is at least as good for Left (the owner&#39;s opponent) as G<sub>B</sub> if and only if B has no more parts than A and, for every m, the m largest parts of B add up to at least as much as the m largest parts of A. From the owner&#39;s side: <strong>the owner prefers fewer strips, and strips that are more concentrated and longer.</strong></p>
@@ -264,7 +546,274 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 </ul>
 <p>Hence R(A,B). □</p>
 <p><strong>Proof of Corollary 1.</strong> G<sub>A</sub> ≡<sub>E</sub> G<sub>B</sub> means G<sub>A</sub> ≥<sub>E</sub> G<sub>B</sub> and G<sub>B</sub> ≥<sub>E</sub> G<sub>A</sub>. By Theorem 2, q ≤ p and p ≤ q, so p = q, and S<sub>m</sub>(A) = S<sub>m</sub>(B) for all m, which gives a<sub>m</sub> = b<sub>m</sub> for all m. □</p>
+<h2>Part 3. Strips and 2×2 squares: the extreme cases and short strips</h2>
+<p><a href="explicacoes.html?lang=en#parte3">This part explained with examples and drawings</a></p>
+<p>The technical note proves the formula for strips and squares with the Z3 solver. Here we prove <strong>by hand</strong> two parts of it, and the first holds for strips of <strong>any</strong> length.</p>
+<p><strong>The model.</strong> By Part 1, a strip of L cells equals W<sub>⌊L/2⌋</sub>, and only two moves are worth playing (Corollary 3): <strong>fill</strong> the pile (leads to 0) or <strong>shorten</strong> it (from r to r − 1, if r ≥ 2). An isolated 2×2 square is a move that either player can make and that leaves the player who made it a strip of 2 cells, that is, a pile of 1. By (C), the outcome of a position made only of isolated strips and squares is that of the game of this model. (The squares are the game {W̄<sub>1</sub> | W<sub>1</sub>}.) Let J be the player to move and A the opponent; x and y the numbers of strips of J and of A; d = x − y; n the number of squares. The convention is the usual misère: a player who cannot move wins.</p>
+<p><strong>Theorem 3 (extreme cases, strips of any length).</strong> The player to move wins if d ≤ −2n, and loses if d ≥ 2n + 1. (For n = 0 this is Theorem 6.1 of the note: the player to move wins if they do not have more strips than the opponent.)</p>
+<p><em>Proof.</em> Induction on (total of the piles) + 2n: each move decreases it. J&#39;s moves are: fill a pile (x becomes x − 1), shorten a pile (x does not change) and play in a square (x becomes x + 1 and n becomes n − 1); the opponent then has the move, and from their point of view d becomes y − x&#39;.</p>
+<ul>
+<li><em>d ≤ −2n, J wins.</em> If n = 0 and x = 0, J has no moves and wins. If x ≥ 1, J fills a pile: for A, d&#39; = y − (x − 1) = 1 − d ≥ 2n + 1, and by induction A loses. If x = 0 and n ≥ 1, then y = −d ≥ 2n; J plays in a square, and for A we have n&#39; = n − 1 and d&#39; = y − 1 ≥ 2n − 1 = 2n&#39; + 1: by induction A loses.</li>
+<li><em>d ≥ 2n + 1, J loses.</em> Since d ≥ 1, x ≥ 1 and J has moves. If J fills a pile, for A, d&#39; = 1 − d ≤ −2n: by induction A wins. If J shortens a pile, d&#39; = −d ≤ −(2n + 1) ≤ −2n: A wins. If J plays in a square, d&#39; = −d − 1 ≤ −2n − 2 ≤ −2(n − 1) = −2n&#39;: A wins. □</li>
+</ul>
+<p><strong>Theorem 4 (only strips of 2 or 3 cells).</strong> In positions where all strips have 2 or 3 cells (piles of 1), the player to move wins if and only if
+d ≤ −2n, or (d ≤ 2n and (2n − d) leaves remainder 0 or 1 when divided by 4).
+For n = 0 this is &quot;d ≤ 0&quot;. In words: with n squares, the results repeat every 4 in d, in pairs: at the last values before the limit (d = 2n and d = 2n − 1) the player to move wins, at the two below it loses, and so on.</p>
+<p><em>Proof.</em> Let u = 2n − d. The rule says: J wins if u ≥ 4n; loses if u &lt; 0; and, for 0 ≤ u &lt; 4n, wins if u mod 4 ∈ {0, 1} and loses if u mod 4 ∈ {2, 3}. The cases u ≥ 4n and u &lt; 0 are Theorem 3. Let 0 ≤ u &lt; 4n (so n ≥ 1), by induction on x + y + 2n. With piles of 1, &quot;fill&quot; is the only move in a strip (shortening is filling). After any move, for A:</p>
+<ul>
+<li>if J fills a pile: n&#39; = n, d&#39; = 1 − d, u&#39; = 2n − d&#39; = 4n − 1 − u =: v, with 0 ≤ v &lt; 4n;</li>
+<li>if J plays in a square: n&#39; = n − 1, d&#39; = −d − 1, u&#39; = 2n&#39; − d&#39; = 2n − 1 + d = v as well.</li>
+</ul>
+<p>By induction, A loses after the fill if and only if v mod 4 ∈ {2, 3}, that is (v = 4n − 1 − u) if and only if u mod 4 ∈ {0, 1}. After playing in a square, A is in a state with n − 1 squares, where &quot;wins&quot; means v ≥ 4(n − 1) or v mod 4 ∈ {0, 1}; so A loses if and only if v &lt; 4n − 4 and v mod 4 ∈ {2, 3}, that is, u ≥ 4 and u mod 4 ∈ {0, 1}.</p>
+<ul>
+<li><em>u mod 4 ∈ {0, 1}.</em> If u ≤ 3 (u ∈ {0, 1}), d = 2n or 2n − 1 ≥ 1, so x ≥ 1 and J can fill a pile, and A loses. If u ≥ 4, J plays in a square (there are squares because n ≥ 1) and A loses. In both cases J wins.</li>
+<li><em>u mod 4 ∈ {2, 3}.</em> No move by J leaves A losing: filling gives v mod 4 ∈ {1, 0}, and A wins; playing in a square also (v mod 4 ∈ {1, 0}). Since n ≥ 1, J always has a move (the square), so J does not win for lack of moves. J loses. □</li>
+</ul>
+<p><strong>Relation to the note.</strong> Theorem 3 is part (b) of Theorem 7.7 of the note and its region where the player to move loses, but now for strips of any length and without Z3. Theorem 4 is the case of Theorem 7.7 in which there are no strips of 4 or more cells. The intermediate zone with long strips still needs Z3 (Theorems 7.7 and 7.10 of the note): there the result depends on the sizes of the strips.</p>
+<h2>Part 4. Corner regions: when the corner does not count</h2>
+<p><a href="explicacoes.html?lang=en#parte4">This part explained with examples and drawings</a></p>
+<p>So far there were only isolated strips. The next case is the simplest one in which <strong>both players move in the same region</strong>: a corner. Let Γ(a, b), with a, b ≥ 1, be the region made of the cells (0, c), 0 ≤ c &lt; a (horizontal arm, with a cells) and (r, 0), 0 ≤ r &lt; b (vertical arm, with b cells); the cell (0, 0) is the corner and belongs to both arms, so Γ(a, b) has a + b − 1 cells. Left plays vertical bars (V) and Right plays horizontal bars (H), always of 2 or more cells. Γ(a, 1) is a horizontal strip and Γ(1, b) is a vertical strip.</p>
+<p>We write H(n) and V(n) for the isolated horizontal and vertical strips of n cells. By Part 1, H(n) ≡ W<sub>⌊n/2⌋</sub> and, swapping Left and Right, V(n) ≡ W̄<sub>⌊n/2⌋</sub>, where W̄<sub>k</sub> = { 0, W̄<sub>k−1</sub> | · } is the conjugate of W<sub>k</sub>. Cells that nobody can use do not change the game: H(0) = H(1) = V(0) = V(1) = 0.</p>
+<p><strong>Theorem 5 (odd arms).</strong> If a and b are odd, with α = (a − 1)/2 and β = (b − 1)/2,</p>
+<p>Γ(a, b) ≡<sub>E</sub> W<sub>α</sub> + W̄<sub>β</sub> = H(a) + V(b).</p>
+<p>That is, the corner is worth the same as the two arms taken separately, each with its own a and b cells (the corner counted twice, with no effect). In particular Γ(a, a) ≡<sub>E</sub> 0 for odd a: for instance the 5-cell L (a = b = 3).</p>
+<p><strong>Theorem 6 (one even arm).</strong> If a is even and b is odd, Γ(a, b) ≥<sub>E</sub> H(a) + V(b). If a is odd and b is even, Γ(a, b) ≤<sub>E</sub> H(a) + V(b).</p>
+<p><strong>What is not proved here.</strong> With an even arm the inequality is strict, and with both arms even Γ(a, b) and H(a) + V(b) are not comparable (for instance Γ(2, 2) = { 0 | 0 } is a position where the player to move loses, and 0 is not). This was <strong>not</strong> proved by hand: it was computed with the test (R) for 2 ≤ a, b ≤ 9, giving the table below (= equal, &gt; Γ larger, &lt; Γ smaller, # incomparable), and confirmed in some small cases by explicit witnesses found by a direct search over contexts, without using the test (R): adding a 2×2 square to Γ(2, 3) and to H(2) + V(3), the result is better for Left with Γ(2, 3); for Γ(2, 2), adding V(2) is better for Left and adding H(2) is worse, so they are not comparable.</p>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th></th>
+<th>b = 2</th>
+<th>b = 3</th>
+<th>b = 4</th>
+<th>b = 5</th>
+<th>b = 6</th>
+<th>b = 7</th>
+<th>b = 8</th>
+<th>b = 9</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>a = 2</strong></td>
+<td>#</td>
+<td>&gt;</td>
+<td>#</td>
+<td>&gt;</td>
+<td>#</td>
+<td>&gt;</td>
+<td>#</td>
+<td>&gt;</td>
+</tr>
+<tr>
+<td><strong>a = 3</strong></td>
+<td>&lt;</td>
+<td>=</td>
+<td>&lt;</td>
+<td>=</td>
+<td>&lt;</td>
+<td>=</td>
+<td>&lt;</td>
+<td>=</td>
+</tr>
+<tr>
+<td><strong>a = 4</strong></td>
+<td>#</td>
+<td>&gt;</td>
+<td>#</td>
+<td>&gt;</td>
+<td>#</td>
+<td>&gt;</td>
+<td>#</td>
+<td>&gt;</td>
+</tr>
+<tr>
+<td><strong>a = 5</strong></td>
+<td>&lt;</td>
+<td>=</td>
+<td>&lt;</td>
+<td>=</td>
+<td>&lt;</td>
+<td>=</td>
+<td>&lt;</td>
+<td>=</td>
+</tr>
+<tr>
+<td><strong>a = 6</strong></td>
+<td>#</td>
+<td>&gt;</td>
+<td>#</td>
+<td>&gt;</td>
+<td>#</td>
+<td>&gt;</td>
+<td>#</td>
+<td>&gt;</td>
+</tr>
+<tr>
+<td><strong>a = 7</strong></td>
+<td>&lt;</td>
+<td>=</td>
+<td>&lt;</td>
+<td>=</td>
+<td>&lt;</td>
+<td>=</td>
+<td>&lt;</td>
+<td>=</td>
+</tr>
+<tr>
+<td><strong>a = 8</strong></td>
+<td>#</td>
+<td>&gt;</td>
+<td>#</td>
+<td>&gt;</td>
+<td>#</td>
+<td>&gt;</td>
+<td>#</td>
+<td>&gt;</td>
+</tr>
+<tr>
+<td><strong>a = 9</strong></td>
+<td>&lt;</td>
+<td>=</td>
+<td>&lt;</td>
+<td>=</td>
+<td>&lt;</td>
+<td>=</td>
+<td>&lt;</td>
+<td>=</td>
+</tr>
+</tbody></table></div>
+<h3>Tools</h3>
+<ul>
+<li><p><strong>(T)</strong> The Theorem of Part 1 and congruence (C): inside an option we may replace a strip by its W.</p>
+</li>
+<li><p><strong>(K) Conjugation.</strong> The set E is closed under conjugation (swapping Left and Right) and G ≥<sub>E</sub> H if and only if H̄ ≥<sub>E</sub> Ḡ: conjugating also the test games X, which range over all of E, swaps Left and Right and reverses the order of the outcomes. Reflecting the board in the diagonal swaps vertical and horizontal bars, so Γ(b, a) is the conjugate of Γ(a, b). In particular the statement &quot;Γ(a, b) ≥ W<sub>x</sub> + W̄<sub>y</sub>&quot; has the conjugate &quot;Γ(b, a) ≤ W<sub>y</sub> + W̄<sub>x</sub>&quot;.</p>
+</li>
+<li><p><strong>(P) Inequalities between pieces.</strong> Let n ≥ 1 and x, y ≥ 0 be integers with 1 ≤ x + y ≤ n. Then W<sub>x</sub> + W<sub>y</sub> ≥<sub>E</sub> W<sub>n</sub> (Lemma 3) and, by (K), W̄<sub>x</sub> + W̄<sub>y</sub> ≤<sub>E</sub> W̄<sub>n</sub>. With y = 0: if 1 ≤ x ≤ n, W<sub>x</sub> ≥<sub>E</sub> W<sub>n</sub> and W̄<sub>x</sub> ≤<sub>E</sub> W̄<sub>n</sub> (Consequence 2). Note: with x + y = 0 this does <strong>not</strong> hold (W<sub>0</sub> = 0 and W<sub>n</sub> are not comparable), so that case is treated separately, with an equality.</p>
+</li>
+<li><p><strong>(R) Comparison test.</strong> Larsson, Milley, Nowakowski, Renault and Santos, GONC 6 (MSRI Publ. 71), Theorem 8 (in the preprint, Theorem 17), for G, H in E: G ≥<sub>E</sub> H if and only if</p>
+<ol>
+<li>(proviso) ô(G) ≥ ô(H);</li>
+<li>(a) for each Left move H<sup>L</sup> in H, either there is a Left move G<sup>L</sup> in G with G<sup>L</sup> ≥<sub>E</sub> H<sup>L</sup>, or there is a Right move H<sup>LR</sup> of H<sup>L</sup> with G ≥<sub>E</sub> H<sup>LR</sup>;</li>
+<li>(b) for each Right move G<sup>R</sup> in G, either there is a Right move H<sup>R</sup> in H with G<sup>R</sup> ≥<sub>E</sub> H<sup>R</sup>, or there is a Left move G<sup>RL</sup> of G<sup>R</sup> with G<sup>RL</sup> ≥<sub>E</sub> H.</li>
+</ol>
+<p>Here ô(G) = (o<sup>L</sup>(G), o<sup>R</sup>(G)) is the &quot;waiting protected&quot; outcome (GONC 6, Definition 7; in the preprint, Definition 6 and Theorem 7): with n = rank(G), o<sup>L</sup>(G) = min{ oL(G), oL(G + W<sub>n−1</sub>) } and o<sup>R</sup>(G) = max{ oR(G), oR(G + W̄<sub>n−1</sub>) }, where oL(Y) says who wins Y if Left starts, oR(Y) who wins if Right starts, and the order of outcomes is R &lt; L. We only use: o<sup>L</sup>(G) = L when Left wins, moving first, in G and in G + W<sub>n−1</sub>; o<sup>R</sup>(G) = R when Right wins, moving first, in G and in G + W̄<sub>n−1</sub>.
+We only use the first alternative of (a) and of (b); the second is never needed.</p>
+</li>
+<li><p><strong>(I)</strong> Ends are invertible, with the conjugate as inverse (GONC 6, Theorem 22; in the preprint, Theorem 30): W<sub>k</sub> + W̄<sub>k</sub> ≡<sub>E</sub> 0. It is only used for the last sentence of Theorem 5.</p>
+</li>
+</ul>
+<h3>The moves of Γ(a, b)</h3>
+<p>A Left bar is a vertical segment of column 0, between rows s and t, with 0 ≤ s &lt; t ≤ b − 1.</p>
+<ul>
+<li>If s = 0 (it covers the corner): what is left is the horizontal arm without the corner and the rest of the column. We call it <strong>A<sub>t</sub></strong>, with 1 ≤ t ≤ b − 1, and the result is H(a − 1) + V(b − 1 − t).</li>
+<li>If s ≥ 1: the corner stays free. We call it <strong>B<sub>s,t</sub></strong>, with 1 ≤ s &lt; t ≤ b − 1, and the result is Γ(a, s) + V(b − 1 − t). With s = 1, Γ(a, 1) = H(a).</li>
+</ul>
+<p>On Right&#39;s side, symmetrically, <strong>C<sub>t</sub></strong> (1 ≤ t ≤ a − 1, covers the corner): V(b − 1) + H(a − 1 − t); and <strong>D<sub>s,t</sub></strong> (1 ≤ s &lt; t ≤ a − 1): Γ(s, b) + H(a − 1 − t). There are no other moves.</p>
+<h3>Lemma 7 (the outcome tests)</h3>
+<p>(i) If a ≥ 2 and b ≥ 3, then o<sup>L</sup>(Γ(a, b)) = L. (ii) If a ≥ 3 and b ≥ 2, then o<sup>R</sup>(Γ(a, b)) = R. (iii) If α, β ≥ 1 (that is, both strips have moves), then o<sup>L</sup>(W<sub>α</sub> + W̄<sub>β</sub>) = L and o<sup>R</sup>(W<sub>α</sub> + W̄<sub>β</sub>) = R.</p>
+<p><em>Proof.</em> (i) Let X = 0 or X = W<sub>m</sub>, which are ends with no moves for Left (dead Left-ends). Left starts and plays B<sub>1, b−1</sub> (the bar of rows 1 to b − 1; it exists because b ≥ 3): what is left is H(a) + X, where only Right has moves, and has at least one (a ≥ 2). Right moves; the position still has no moves for Left (the followers of a dead Left-end are Left-ends), so Left, to move, cannot, and <strong>wins</strong>. (ii) It is symmetric: Right plays D<sub>1, a−1</sub> and what is left is V(b) + Y with Y = 0 or W̄<sub>m</sub>; Left has to move (b ≥ 2) and then Right cannot, and wins. (iii) Left starting plays W̄<sub>β</sub> → 0 and what is left is W<sub>α</sub> + X, as in (i). Right starting plays W<sub>α</sub> → 0 and what is left is W̄<sub>β</sub> + Y, as in (ii). □</p>
+<h3>Proof of Theorem 5</h3>
+<p>Induction on a + b (the two theorems together, see below). The cases a = 1 or b = 1 are strips: Γ(1, b) = V(b) ≡ W̄<sub>β</sub> with β = (b − 1)/2, and W<sub>0</sub> = 0; and Γ(a, 1) = H(a) ≡ W<sub>α</sub>. So let a, b ≥ 3 be odd and S = W<sub>α</sub> + W̄<sub>β</sub>, with α, β ≥ 1. The moves of S are: for Left, S<sup>L</sup> = W<sub>α</sub> or W<sub>α</sub> + W̄<sub>β−1</sub>; for Right, S<sup>R</sup> = W̄<sub>β</sub> or W<sub>α−1</sub> + W̄<sub>β</sub>.</p>
+<p>Induction hypothesis, for smaller levels: (E1) Γ(s, b) ≡ W<sub>⌊s/2⌋</sub> + W̄<sub>β</sub> for s odd, s &lt; a; (E2) Γ(s, b) ≥ W<sub>s/2</sub> + W̄<sub>β</sub> for s even, s &lt; a (Theorem 6); in both cases <strong>Γ(s, b) ≥ W<sub>y</sub> + W̄<sub>β</sub> with y = ⌊s/2⌋</strong> (for s = 1 it is the strip V(b)). By conjugation (K), the same for the other arm: <strong>Γ(a, s) ≤ W<sub>α</sub> + W̄<sub>z</sub> with z = ⌊s/2⌋</strong>, for s &lt; b (for s even, it is the conjugate of (E2) at level s + a).</p>
+<p><strong>Proviso.</strong> By Lemma 7, ô(Γ(a, b)) = (L, R) = ô(S). The proviso holds in both directions.</p>
+<p><strong>Γ ≥ S.</strong></p>
+<ul>
+<li><em>(a)</em> For S<sup>L</sup> = W<sub>α</sub>: the move B<sub>1, b−1</sub> leaves H(a) ≡ W<sub>α</sub> (a odd, ⌊a/2⌋ = α). For S<sup>L</sup> = W<sub>α</sub> + W̄<sub>β−1</sub>: the move B<sub>1, 2</sub> (it exists, b ≥ 3) leaves H(a) + V(b − 3) ≡ W<sub>α</sub> + W̄<sub>β−1</sub>, because ⌊(b − 3)/2⌋ = β − 1.</li>
+<li><em>(b)</em> Let Γ<sup>R</sup> be a Right move. We look for S<sup>R</sup> ≤ Γ<sup>R</sup>.<ul>
+<li>Γ<sup>R</sup> = C<sub>t</sub>: it is V(b − 1) + H(a − 1 − t) ≡ W̄<sub>β</sub> + W<sub>x</sub>, with x = ⌊(a − 1 − t)/2⌋ ≤ ⌊(a − 2)/2⌋ = α − 1. If x = 0, it equals S<sup>R</sup> = W̄<sub>β</sub>. If x ≥ 1, then 1 ≤ x ≤ α − 1, and by (P) W<sub>α−1</sub> ≤ W<sub>x</sub>; adding W̄<sub>β</sub> by (C), S<sup>R</sup> = W<sub>α−1</sub> + W̄<sub>β</sub> ≤ Γ<sup>R</sup>.</li>
+<li>Γ<sup>R</sup> = D<sub>s,t</sub>, with 1 ≤ s &lt; t ≤ a − 1: it is Γ(s, b) + H(a − 1 − t). Let y = ⌊s/2⌋ and x = ⌊(a − 1 − t)/2⌋. Since t ≥ s + 1, y + x ≤ ⌊(s + a − 1 − t)/2⌋ ≤ ⌊(a − 2)/2⌋ = α − 1. By the induction hypothesis and (C), Γ<sup>R</sup> ≥ W<sub>y</sub> + W<sub>x</sub> + W̄<sub>β</sub>. If y + x = 0, this gives Γ<sup>R</sup> ≥ W̄<sub>β</sub> = S<sup>R</sup>. If y + x ≥ 1, then α − 1 ≥ y + x ≥ 1 and by (P) W<sub>y</sub> + W<sub>x</sub> ≥ W<sub>α−1</sub>, so Γ<sup>R</sup> ≥ W<sub>α−1</sub> + W̄<sub>β</sub> = S<sup>R</sup>.</li>
+</ul>
+</li>
+</ul>
+<p><strong>S ≥ Γ.</strong></p>
+<ul>
+<li><em>(a)</em> Let Γ<sup>L</sup> be a Left move. We look for S<sup>L</sup> ≥ Γ<sup>L</sup>.<ul>
+<li>Γ<sup>L</sup> = A<sub>t</sub>: it is H(a − 1) + V(b − 1 − t) ≡ W<sub>α</sub> + W̄<sub>x</sub>, with x = ⌊(b − 1 − t)/2⌋ ≤ β − 1. If x = 0 it equals S<sup>L</sup> = W<sub>α</sub>. If x ≥ 1, by (P) W̄<sub>x</sub> ≤ W̄<sub>β−1</sub>, and S<sup>L</sup> = W<sub>α</sub> + W̄<sub>β−1</sub> ≥ Γ<sup>L</sup>.</li>
+<li>Γ<sup>L</sup> = B<sub>s,t</sub>: it is Γ(a, s) + V(b − 1 − t) ≤ W<sub>α</sub> + W̄<sub>z</sub> + W̄<sub>x</sub>, with z = ⌊s/2⌋, x = ⌊(b − 1 − t)/2⌋ and z + x ≤ ⌊(b − 2)/2⌋ = β − 1. If z + x = 0 it is ≤ W<sub>α</sub> = S<sup>L</sup>; if z + x ≥ 1, by (P) W̄<sub>z</sub> + W̄<sub>x</sub> ≤ W̄<sub>β−1</sub>, and it is ≤ S<sup>L</sup> = W<sub>α</sub> + W̄<sub>β−1</sub>.</li>
+</ul>
+</li>
+<li><em>(b)</em> For S<sup>R</sup> = W̄<sub>β</sub>: the move C<sub>a−1</sub> leaves V(b − 1) ≡ W̄<sub>β</sub> (b − 1 is even). For S<sup>R</sup> = W<sub>α−1</sub> + W̄<sub>β</sub>: the move C<sub>1</sub> leaves V(b − 1) + H(a − 2) ≡ W̄<sub>β</sub> + W<sub>α−1</sub>.</li>
+</ul>
+<p>By (R), Γ(a, b) ≡<sub>E</sub> S. Finally, W<sub>α</sub> + W̄<sub>α</sub> ≡<sub>E</sub> 0 by (I), so Γ(a, a) ≡<sub>E</sub> 0. □</p>
+<h3>Proof of Theorem 6</h3>
+<p>The first statement is enough: the second is its conjugate (K), at the same level. Let a be even, b odd, and α&#39; = a/2 ≥ 1, β = (b − 1)/2. If b = 1, Γ(a, 1) = H(a) ≡ W<sub>α&#39;</sub>. So let b ≥ 3 (β ≥ 1) and S&#39; = W<sub>α&#39;</sub> + W̄<sub>β</sub> = H(a) + V(b). The moves of S&#39; are S&#39;^L = W<sub>α&#39;</sub> or W<sub>α&#39;</sub> + W̄<sub>β−1</sub>, and S&#39;^R = W̄<sub>β</sub> or W<sub>α&#39;−1</sub> + W̄<sub>β</sub>. We show Γ(a, b) ≥ S&#39;.</p>
+<p><strong>Proviso.</strong> o<sup>L</sup>(Γ) = L by Lemma 7(i), and o<sup>R</sup>(Γ) ≥ R always; so ô(Γ) ≥ (L, R) = ô(S&#39;), the latter by Lemma 7(iii).</p>
+<p><em>(a)</em> For S&#39;^L = W<sub>α&#39;</sub>: the move B<sub>1, b−1</sub> leaves H(a) ≡ W<sub>a/2</sub> = W<sub>α&#39;</sub>. For S&#39;^L = W<sub>α&#39;</sub> + W̄<sub>β−1</sub>: the move B<sub>1,2</sub> leaves H(a) + V(b − 3) ≡ W<sub>α&#39;</sub> + W̄<sub>β−1</sub>. (The move A<sub>b−1</sub>, which covers the corner, does not work: it leaves H(a − 1) ≡ W<sub>α&#39;−1</sub>, and for a = 2 that is W<sub>0</sub> = 0, which is not comparable with W<sub>1</sub>. That is why one plays from row 1.)</p>
+<p><em>(b)</em> Let Γ<sup>R</sup> be a Right move. We look for S&#39;^R ≤ Γ<sup>R</sup>.</p>
+<ul>
+<li>Γ<sup>R</sup> = C<sub>t</sub>: it is W̄<sub>β</sub> + W<sub>x</sub> with x = ⌊(a − 1 − t)/2⌋ ≤ ⌊(a − 2)/2⌋ = α&#39; − 1 (a is even). If x = 0, it equals S&#39;^R = W̄<sub>β</sub>; if x ≥ 1, by (P) W<sub>α&#39;−1</sub> ≤ W<sub>x</sub> and S&#39;^R = W<sub>α&#39;−1</sub> + W̄<sub>β</sub> ≤ Γ<sup>R</sup>.</li>
+<li>Γ<sup>R</sup> = D<sub>s,t</sub>: Γ(s, b) + H(a − 1 − t), with y = ⌊s/2⌋, x = ⌊(a − 1 − t)/2⌋ and y + x ≤ ⌊(a − 2)/2⌋ = α&#39; − 1. By the induction hypothesis (E1 or E2), Γ(s, b) ≥ W<sub>y</sub> + W̄<sub>β</sub>, and the rest is the same as in Theorem 5. □</li>
+</ul>
+<p><strong>Order of the induction.</strong> At level n = a + b one proves Theorem 5 (a, b odd) and the first statement of Theorem 6 (a even, b odd); the second statement of Theorem 6 is the conjugate of the first and follows right after. Theorem 5 at level n uses only the induction hypothesis at smaller levels: Γ(s, b) with s &lt; a (cases E1 and E2) and Γ(a, s) with s &lt; b (E1 and the conjugate of E2 at Γ(s, a), of level s + a &lt; n). Theorem 6 at level n uses only Γ(s, b), s &lt; a. The base cases are the strips Γ(1, b) and Γ(a, 1).</p>
+<h3>What this says</h3>
+<ul>
+<li>In a corner with both arms odd, the corner cell is <strong>free</strong>: the corner is worth the same as the two arms separately, and a position made only of such corners is worth the same as a position made only of strips (Parts 1 to 3 apply). The 5-cell L and every corner whose two arms are equal and odd are worth 0, that is, they change the outcome of no position.</li>
+<li>If one arm is even, the corner is better for Left than the separate strips when the even arm is the horizontal one, and worse when it is the vertical one (Theorem 6); that it is always strictly so, or incomparable when both are even, is only computed.</li>
+</ul>
+<h2>Part 5. The exact value of corners: the corner cell is a waiting move</h2>
+<p><a href="explicacoes.html?lang=en#parte5">This part explained with examples and drawings</a></p>
+<p>Part 4 treats the corners with both arms odd (they equal the separate arms) and gives only inequalities when one arm is even. Here is the <strong>exact</strong> value of every corner Γ(a, b) with a, b ≥ 3. We use the notation of Part 4: H(n) ≡ W<sub>⌊n/2⌋</sub>, V(n) ≡ W̄<sub>⌊n/2⌋</sub>, and the moves A<sub>t</sub>, B<sub>s,t</sub>, C<sub>t</sub>, D<sub>s,t</sub> of Γ(a, b).</p>
+<p>Let x = ⌊(a − 1)/2⌋, y = ⌊(b − 1)/2⌋ and</p>
+<p>C = W<sub>x</sub> + W̄<sub>y</sub> ≡ H(a − 1) + V(b − 1),</p>
+<p>that is, the corner <strong>without the corner cell</strong>: the two arms, each without that cell. We write C<sup>L</sup> for Left&#39;s moves in C (W<sub>x</sub> + W̄<sub>y−1</sub> and W<sub>x</sub>) and C<sup>R</sup> for Right&#39;s (W̄<sub>y</sub> and W<sub>x−1</sub> + W̄<sub>y</sub>).</p>
+<p><strong>Theorem 7.</strong> For a, b ≥ 3, Γ(a, b) ≡<sub>E</sub> F(a, b), where F(a, b) is the game whose moves are:</p>
+<ul>
+<li>for Left: those of C, <strong>plus the move to C if b is even</strong>;</li>
+<li>for Right: those of C, <strong>plus the move to C if a is even</strong>.</li>
+</ul>
+<p>This also holds for a = b = 2. In words: <strong>the corner cell is a waiting move</strong> (a pass, leaving the same C): it belongs to Left if his arm (b, the vertical one) has even length, and to Right if his arm (a, the horizontal one) has even length. If both arms are odd nobody has it, and F = C: that is Theorem 5.</p>
+<p>Examples (with W<sub>1</sub> + W̄<sub>1</sub> ≡ 0):</p>
+<ul>
+<li>Γ(3, 3) ≡ C = W<sub>1</sub> + W̄<sub>1</sub> ≡ 0.</li>
+<li>Γ(4, 3) ≡ { W<sub>1</sub> | W̄<sub>1</sub>, W<sub>1</sub> + W̄<sub>1</sub> }: Right has a waiting move.</li>
+<li>Γ(4, 4) ≡ { W<sub>1</sub>, 0 | 0, W̄<sub>1</sub> }: both have a waiting move.</li>
+</ul>
+<p><strong>What it does not cover.</strong> The corners with a = 2 or b = 2 (and the other ≥ 3) do <strong>not</strong> follow this formula: in that case the move B<sub>1,t</sub> (which leaves the whole arm, W<sub>a/2</sub>) is no longer dominated by the moves A<sub>t</sub>, because W<sub>0</sub> = 0 and W<sub>1</sub> are not comparable. It was computed by program that the formula fails exactly in those cases (for a, b ≤ 12); there is no formula for them here.</p>
+<h3>Lemma 8 (the bounds)</h3>
+<p>(L1) For a ≥ 1 and b ≥ 3: Γ(a, b) ≥<sub>E</sub> W<sub>⌊a/2⌋</sub> + W̄<sub>⌊(b−1)/2⌋</sub>.
+(L2) For a ≥ 3 and b ≥ 1: Γ(a, b) ≤<sub>E</sub> W<sub>⌊(a−1)/2⌋</sub> + W̄<sub>⌊b/2⌋</sub>.</p>
+<p>(L2) is the conjugate of (L1) (K). These bounds generalise Theorem 6.</p>
+<p><em>Proof of (L1).</em> Induction on a, with b fixed, y = ⌊(b − 1)/2⌋ ≥ 1 and p = ⌊a/2⌋. If a = 1, Γ(1, b) = V(b) ≡ W̄<sub>⌊b/2⌋</sub> ≥ W̄<sub>y</sub> by (P). Let a ≥ 2 (p ≥ 1) and G0 = W<sub>p</sub> + W̄<sub>y</sub>, whose moves are G0^L = W<sub>p</sub> or W<sub>p</sub> + W̄<sub>y−1</sub>, and G0^R = W̄<sub>y</sub> or W<sub>p−1</sub> + W̄<sub>y</sub>. We apply (R).</p>
+<ul>
+<li><em>Proviso.</em> o<sup>L</sup>(Γ) = L by Lemma 7(i) (a ≥ 2, b ≥ 3), and o<sup>R</sup>(Γ) ≥ R always; so ô(Γ) ≥ (L, R) = ô(G0), the latter by Lemma 7(iii) (p, y ≥ 1).</li>
+<li><em>(a)</em> The move B<sub>1, b−1</sub> leaves H(a) ≡ W<sub>p</sub>. The move B<sub>1,2</sub> leaves H(a) + V(b − 3) ≡ W<sub>p</sub> + W̄<sub>y−1</sub>, because ⌊(b − 3)/2⌋ = y − 1.</li>
+<li><em>(b)</em> Let Γ<sup>R</sup> be a Right move. Put u = ⌊(a − 1 − t)/2⌋ ≤ ⌊(a − 2)/2⌋ = p − 1:<ul>
+<li>Γ<sup>R</sup> = C<sub>t</sub>: it is W̄<sub>y</sub> + W<sub>u</sub> (because ⌊(b − 1)/2⌋ = y). If u = 0 it is G0^R = W̄<sub>y</sub>. If u ≥ 1, by (P) W<sub>p−1</sub> ≤ W<sub>u</sub>, and G0^R = W<sub>p−1</sub> + W̄<sub>y</sub> ≤ Γ<sup>R</sup>.</li>
+<li>Γ<sup>R</sup> = D<sub>s,t</sub>: it is Γ(s, b) + H(a − 1 − t), with s &lt; a. By induction Γ(s, b) ≥ W<sub>⌊s/2⌋</sub> + W̄<sub>y</sub>, and ⌊s/2⌋ + u ≤ ⌊(s + a − 1 − t)/2⌋ ≤ p − 1. If ⌊s/2⌋ + u = 0, Γ<sup>R</sup> ≥ W̄<sub>y</sub> = G0^R; otherwise, by (P), W<sub>⌊s/2⌋</sub> + W<sub>u</sub> ≥ W<sub>p−1</sub> and Γ<sup>R</sup> ≥ W<sub>p−1</sub> + W̄<sub>y</sub> = G0^R. □</li>
+</ul>
+</li>
+</ul>
+<h3>Proof of Theorem 7</h3>
+<p>Let a, b ≥ 3, so x, y ≥ 1. The game F = F(a, b) is in E: all its followers are sums of W and W̄, which are ends with no moves for one side. Let z = ⌊(b − 2)/2⌋ (which is y − 1 if b is odd and y if b is even) and x&#39; = ⌊(a − 2)/2⌋ (which is x − 1 if a is odd and x if a is even).</p>
+<p><strong>Proviso.</strong> o<sup>L</sup>(F) = L: Left moves to W<sub>x</sub> (it exists in F), where only Right has moves, and wins as in Lemma 7 (also with W<sub>m</sub> added). o<sup>R</sup>(F) = R: Right moves to W̄<sub>y</sub> and wins. So ô(F) = (L, R) = ô(Γ), by Lemma 7 (i) and (ii); the proviso holds in both directions.</p>
+<p><strong>Γ ≥ F.</strong></p>
+<ul>
+<li><em>(a)</em> For F<sup>L</sup> = W<sub>x</sub>: the move A<sub>b−1</sub> leaves H(a − 1) ≡ W<sub>x</sub>. For F<sup>L</sup> = W<sub>x</sub> + W̄<sub>y−1</sub>: the move A<sub>2</sub> leaves H(a − 1) + V(b − 3) ≡ W<sub>x</sub> + W̄<sub>⌊(b−3)/2⌋</sub>, and ⌊(b − 3)/2⌋ = y − 1. For F<sup>L</sup> = C (b even): the move A<sub>1</sub> leaves H(a − 1) + V(b − 2) ≡ W<sub>x</sub> + W̄<sub>(b−2)/2</sub> = C.</li>
+<li><em>(b)</em> Let Γ<sup>R</sup> be a Right move. We look for F<sup>R</sup> ≤ Γ<sup>R</sup>. Put u = ⌊(a − 1 − t)/2⌋ ≤ x&#39;. The game W<sub>x&#39;</sub> + W̄<sub>y</sub> is a Right move in F: it is W<sub>x−1</sub> + W̄<sub>y</sub> if a is odd and C if a is even.<ul>
+<li>Γ<sup>R</sup> = C<sub>t</sub>: it is W̄<sub>y</sub> + W<sub>u</sub>. If u = 0, it equals the move F<sup>R</sup> = W̄<sub>y</sub>. If u ≥ 1, by (P) W<sub>x&#39;</sub> ≤ W<sub>u</sub>, and F<sup>R</sup> = W<sub>x&#39;</sub> + W̄<sub>y</sub> ≤ Γ<sup>R</sup>.</li>
+<li>Γ<sup>R</sup> = D<sub>s,t</sub>: by (L1), Γ(s, b) + H(a − 1 − t) ≥ W<sub>⌊s/2⌋</sub> + W<sub>u</sub> + W̄<sub>y</sub>, with ⌊s/2⌋ + u ≤ x&#39;. If the sum is 0, it is ≥ W̄<sub>y</sub> = F<sup>R</sup>; otherwise, by (P), it is ≥ W<sub>x&#39;</sub> + W̄<sub>y</sub> = F<sup>R</sup>.</li>
+</ul>
+</li>
+</ul>
+<p><strong>F ≥ Γ.</strong></p>
+<ul>
+<li><em>(a)</em> Let Γ<sup>L</sup> be a Left move. We look for F<sup>L</sup> ≥ Γ<sup>L</sup>. The game W<sub>x</sub> + W̄<sub>z</sub> is one of F&#39;s moves (it is W<sub>x</sub> + W̄<sub>y−1</sub> if b is odd and C if b is even), and so is W<sub>x</sub>.<ul>
+<li>Γ<sup>L</sup> = A<sub>t</sub>: it is W<sub>x</sub> + W̄<sub>z<sub>t</sub></sub>, with z<sub>t</sub> = ⌊(b − 1 − t)/2⌋ ≤ z. If z<sub>t</sub> = 0 it equals W<sub>x</sub>; otherwise, by (P), W̄<sub>z<sub>t</sub></sub> ≤ W̄<sub>z</sub> and Γ<sup>L</sup> ≤ W<sub>x</sub> + W̄<sub>z</sub>.</li>
+<li>Γ<sup>L</sup> = B<sub>s,t</sub>: it is Γ(a, s) + V(b − 1 − t). By (L2), Γ(a, s) ≤ W<sub>x</sub> + W̄<sub>⌊s/2⌋</sub>, and with u = ⌊(b − 1 − t)/2⌋ we have ⌊s/2⌋ + u ≤ z. If the sum is 0, Γ<sup>L</sup> ≤ W<sub>x</sub>; otherwise, by (P), W̄<sub>⌊s/2⌋</sub> + W̄<sub>u</sub> ≤ W̄<sub>z</sub> and Γ<sup>L</sup> ≤ W<sub>x</sub> + W̄<sub>z</sub>.</li>
+</ul>
+</li>
+<li><em>(b)</em> For F<sup>R</sup> = W̄<sub>y</sub>: the move C<sub>a−1</sub> leaves V(b − 1) ≡ W̄<sub>y</sub>. For F<sup>R</sup> = W<sub>x−1</sub> + W̄<sub>y</sub>: if a is odd, the move C<sub>1</sub> leaves V(b − 1) + H(a − 2) ≡ W̄<sub>y</sub> + W<sub>x−1</sub>; if a is even, the move C<sub>3</sub> (it exists, a ≥ 4) leaves V(b − 1) + H(a − 4) ≡ W̄<sub>y</sub> + W<sub>a/2−2</sub>, and a/2 − 2 = x − 1. For F<sup>R</sup> = C (a even): the move C<sub>1</sub> leaves V(b − 1) + H(a − 2) ≡ W̄<sub>y</sub> + W<sub>a/2−1</sub> = C.</li>
+</ul>
+<p>By (R), Γ(a, b) ≡<sub>E</sub> F(a, b). For a = b = 2, Γ(2, 2) = { 0 | 0 } = F(2, 2) directly. □</p>
+<p>Note that (L1) and (L2) are proved by induction on one index only and do not depend on Theorem 7; Theorem 7 needs no induction of its own.</p>
+<h3>What this says</h3>
+<ul>
+<li><strong>The corner cell is a tempo (a waiting move) for the player whose arm is even.</strong> Theorem 5 is the case where nobody has it. With both arms even both players have it: Γ(2p, 2q) ≡ { C<sup>L</sup>, C | C<sup>R</sup>, C }.</li>
+<li><strong>The value comes out of a formula.</strong> For instance, in Γ(4, 3) Right may &quot;pass&quot; once; the value is obtained from this formula, without search, for any length.</li>
+<li><strong>Only computed (not proved):</strong> with 2 ≤ a, b ≤ 14 and the two arms not both odd, the corners Γ(a, b) all have different values, except Γ(2p, 2p + 1) ≡ Γ(2p + 1, 2p + 2) and its conjugate Γ(2p + 1, 2p) ≡ Γ(2p + 2, 2p + 1) (for instance Γ(2, 3) ≡ Γ(3, 4) and Γ(4, 5) ≡ Γ(5, 6)). With a, b ≤ 9 there are 63 value classes in all, listed by <code>python3 cantos_classes.py 9</code>. In that computation no corner with an even arm fell in the same class as a sum of up to 2 pieces from {W<sub>1</sub> to W<sub>4</sub>, W̄<sub>1</sub> to W̄<sub>4</sub>, 2×2 square}; it is not proved that no corner with an even arm is a sum of strips.</li>
+</ul>
 <h2>What was checked by program</h2>
+<p><a href="explicacoes.html?lang=en#verificacao">The checks explained simply</a></p>
 <p><a href="prova_tira.py">prova_tira.py</a> implements the comparison (S) (games with Right moves only: G ≥ H if each move of G is ≥ some move of H, and G = 0 only if H = 0) and builds the strips Q<sub>n</sub> from the rules (all moves Q<sub>a</sub> + Q<sub>b</sub>, removing dominated options). With <code>python3 prova_tira.py 14 80</code>:</p>
 <ul>
 <li>W<sub>1</sub> and 0 are incomparable; W<sub>n</sub> ≥ W<sub>n+1</sub> and W<sub>n+1</sub> ≱ W<sub>n</sub>, for 1 ≤ n ≤ 14;</li>
@@ -272,19 +821,24 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <li>the reduced strip Q<sub>n</sub> is literally W<sub>⌊n/2⌋</sub> for every n ≤ 80.</li>
 </ul>
 <p>Theorem 2 (Part 2) was checked by <a href="prova_somas.py">prova_somas.py</a>: it compared the statement with criterion (S) applied to the actual games (373 multisets with total up to 13, 139,129 pairs, 0 disagreements; no two different multisets give the same game), and it tested the response rule and the forward step on all multisets with total up to 18 (2,685,356 cases, 0 failures).</p>
-<p>This tests the proof but does not replace it: the program uses the same criterion (S) on which the proof rests.</p>
+<p>Theorems 3 and 4 (Part 3) were checked by <a href="prova_extremos.py">prova_extremos.py</a>: Theorem 3 on 119,134 states of the extreme zones (piles up to 7, up to 4 per side, up to 4 squares), and Theorem 4 on 332,100 states with only short strips (up to 89 per side and 40 squares); 0 failures. A separate check of the model against real boards gave 0 differences on 1786 positions.</p>
+<p>Theorems 5 and 6 (Part 4) were checked by <a href="prova_cantos.py">prova_cantos.py</a> (which uses <a href="regioes_dead.py">regioes_dead.py</a>): (1) it replays the case analysis of the proof, with the criterion of Theorem 2 for the pieces, for all odd a, b up to 61 (900 pairs, Theorem 5) and even a up to 60 with odd b up to 61 (900 pairs, Theorem 6), 0 failures; (2) it confirms, on real boards up to 13×13, that the moves of Γ(a, b) are exactly the types A, B, C, D (169 regions); (3) it confirms Lemma 7 on real boards (136 tests); (4) it runs the comparison test (R) on the real regions for 2 ≤ a, b ≤ 7 (the table of Part 4 was computed up to 9 with the same engine, slower and with several GB of memory): Theorems 5 and 6 confirmed; (5) with odd arms, Γ(a, b) and H(a) + V(b) give the same result in 91 small contexts, and with even arms there are explicit contexts that tell them apart, found by direct search without using (R).</p>
+<p>Lemma 8 and Theorem 7 (Part 5) were checked by <a href="prova_cantos2.py">prova_cantos2.py</a> (which uses <a href="prova_cantos.py">prova_cantos.py</a> and <a href="jogos_abs.py">jogos_abs.py</a>): (1) it replays the case analysis of Lemma 8 (3,599 pairs) and of Theorem 7 (3,481 pairs, with a, b ≥ 3 up to 61), 0 failures; (2) a second comparison engine, independent of the regions engine (abstract games built from the moves A, B, C, D, with the strips replaced by their W), confirms Γ(a, b) ≡ F(a, b) for all 1 ≤ a, b ≤ 12 and that the formula fails exactly when one arm is 2 and the other ≥ 3; the same engine reproduces the table of Part 4, and with 2 ≤ a, b ≤ 14 (arms not both odd) the 133 corners give 121 classes, whose only coincidences are those of Part 5 (12 pairs); (3) <code>python3 cantos_classes.py</code> classifies the corners with the regions engine (63 classes with the arms up to 9; no corner with an even arm falls in the class of a sum of up to 2 pieces).</p>
+<p>This tests the proof but does not replace it: the program uses the same criterion (S) (and, in Part 4, the test (R)) on which the proof rests.</p>
 <h2>Was it already known?</h2>
 <ul>
 <li>The waiting games W<sub>k</sub> (in the preprint, &quot;perfect murders&quot;) are due to Larsson, Milley, Nowakowski, Renault and Santos. Theorem 5 of the preprint (Theorem 6 in GONC 6) is Lemma 2.</li>
 <li>Siegel (GONC 6, Theorem 6.1) computes the values of the 1×n strips of <strong>Domineering</strong> in the dead-ending universe (each move covers exactly 2 cells): the value has period 6 and is much more complicated. It is not this game: in Quelhas each move covers 2 <strong>or more</strong>.</li>
 <li>Davies (<em>On factorisations of Left dead ends</em>, arXiv 2409.17871; Alfie Davies is a co-author of Quelhas) shows that every sum of waiting games has a unique factorisation (Theorem 7.8). This comes close to Corollary 1 (different sums of W are not equivalent), but I have not checked that it implies it: that depends on the W<sub>k</sub> being atoms of the monoid. As for Theorem 2 (the full order, by weak majorization), I did not find it in the papers I read.</li>
 <li>In the 10 papers I read I did not find Part 1 (the value of strips where 2 or more cells are covered). But I have not read everything that exists, and the authors of the W<sub>k</sub> may have noticed it. The proof is short, and it may well be already known.</li>
+<li>In the papers I read I did not find Theorems 5, 6 and 7 (corners). The comparison test they use is from Larsson et al., and the proof is a short induction on it; I do not know whether it has been done before.</li>
 </ul>
 <h2>Points that deserve an outside look</h2>
 <ol>
 <li>(S) is cited, not reproved here. The version in GONC 6 (MSRI Publ. 71) and the preprint (arXiv 2312.16259) have the same numbering (Theorem 3.1, Lemma 3.7).</li>
 <li>The step from Q<sub>a</sub> + Q<sub>b</sub> to W<sub>i</sub> + W<sub>j</sub> uses (C), which is the definition of ≡<sub>E</sub>: it holds because all Quelhas positions are in E.</li>
 <li>An &quot;isolated&quot; strip is a component of the sum. Splitting the board into independent regions assumes that no cell of one region has a free neighbour in another.</li>
+<li>Theorems 5 to 7 depend on the comparison test (R) (GONC 6, Theorem 8; preprint, Theorem 17), cited and not reproved here, and on the definition of the waiting protected outcome, which Lemma 7 handles by hand. The strict inequalities and the incomparability in the table of Part 4 and the coincidences of values in Part 5 are not proved: only computed and confirmed by witnesses in small cases.</li>
 </ol>
 
 </section>
@@ -305,7 +859,7 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
     var as=document.querySelectorAll('a[href]');
     for(var j=0;j<as.length;j++){
       var h=as[j].getAttribute("href");
-      if(/^(index|demonstracao)\.html/.test(h)){as[j].setAttribute("href",h.split("?")[0]+"?lang="+l)}
+      if(/^(index|demonstracao|explicacoes)\.html/.test(h)){var k=h.indexOf("#"),a=k<0?"":h.slice(k);as[j].setAttribute("href",h.split(/[?#]/)[0]+"?lang="+l+a)}
     }
     if(guardar){try{localStorage.setItem(chave,l)}catch(e){}}
     try{var u=new URL(location.href);u.searchParams.set("lang",l);history.replaceState(null,"",u)}catch(e){}

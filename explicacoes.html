@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quelhas: explicações com exemplos</title>
+<style>
+:root{--fundo:#fafaf7;--texto:#1d1f23;--suave:#5b616b;--linha:#e2e2dc;--destaque:#1f4e79;--cartao:#ffffff;--casa:#ffffff;--borda:#8a8f98;--tapada:#d9822b;--ocupada:#b9bcc2}
+@media (prefers-color-scheme: dark){:root{--fundo:#16181c;--texto:#e8e8e3;--suave:#a0a6af;--linha:#2d3138;--destaque:#8fb8e6;--cartao:#1d2025;--casa:#2a2e35;--borda:#6b717c;--tapada:#e0a052;--ocupada:#555b65}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font:17px/1.65 Georgia,"Times New Roman",serif}
+main{max-width:46rem;margin:0 auto;padding:1.2rem 1.2rem 4rem}
+h1,h2,h3{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.25}
+h2{font-size:1.35rem;margin:2.6rem 0 .7rem;padding-top:1.2rem;border-top:1px solid var(--linha)}
+h3{font-size:1.08rem;margin:1.8rem 0 .4rem}
+a{color:var(--destaque)}
+.lingua{display:flex;justify-content:flex-end;gap:.4rem;font:14px system-ui,sans-serif}
+.lingua button{cursor:pointer;border:1px solid var(--linha);background:var(--cartao);color:var(--texto);padding:.35rem .8rem;border-radius:6px;font:inherit}
+.lingua button[aria-pressed="true"]{background:var(--destaque);border-color:var(--destaque);color:var(--fundo);font-weight:700}
+.caixa{background:var(--cartao);border:1px solid var(--linha);border-radius:10px;padding:.8rem 1rem;margin:1rem 0}
+.caixa p{margin:.3rem 0}
+.linha{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:.6rem 0}
+.t{display:inline-grid;gap:0;padding-left:1px;padding-top:1px;vertical-align:middle}
+.t i{width:var(--c,1.9rem);height:var(--c,1.9rem);border:1px solid var(--borda);background:var(--casa);margin:-1px 0 0 -1px}
+.t i.x{background:var(--tapada)}
+.t i.o{background:var(--ocupada)}
+.t i.n{border-color:transparent;background:transparent}
+.t.g{--c:1.15rem}
+.nota{font:15px system-ui,sans-serif;color:var(--suave)}
+.tabela{overflow-x:auto}
+table{border-collapse:collapse;font:15px system-ui,sans-serif}
+th,td{border:1px solid var(--linha);padding:.3rem .7rem;text-align:center}
+sub{font-size:.75em;line-height:0}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<main>
+<div class="lingua" role="group" aria-label="Língua / Language">
+<button type="button" data-l="pt" aria-pressed="true">Português</button>
+<button type="button" data-l="en" aria-pressed="false">English</button>
+</div>
+
+<section data-l="pt" lang="pt">
+<p><a href="index.html?lang=pt">← Resultados</a> · <a href="demonstracao.html?lang=pt">Demonstrações completas</a></p>
+<h1>Explicações com exemplos e desenhos</h1>
+<p>Para quem sabe jogar Quelhas mas não conhece a matemática por trás. Explica a ideia de cada resultado. Não substitui as demonstrações completas.</p>
+<div class="caixa"><p><strong>Atenção:</strong> as demonstrações ainda não foram revistas por ninguém. Podem ter erros.</p></div>
+<p><strong>Nos desenhos:</strong> <span class="t" data-b="."></span> casa livre, <span class="t" data-b="x"></span> o que a jogada tapa, <span class="t" data-b="#"></span> casa já ocupada. O <strong>Vertical</strong> joga em colunas, o <strong>Horizontal</strong> em linhas. Quem faz a última jogada <strong>perde</strong>.</p>
+<p><a href="#parte1">Parte 1</a> · <a href="#parte2">Parte 2</a> · <a href="#parte3">Parte 3</a> · <a href="#parte4">Parte 4</a> · <a href="#parte5">Parte 5</a> · <a href="#verificacao">Verificações</a> · <a href="#troca">Troca</a> · <a href="#dez">10×10</a> · <a href="#aberturas">Aberturas</a> · <a href="#retangulos">Retângulos</a> · <a href="#exclusivas">Só tiras</a> · <a href="#formula">Fórmula</a> · <a href="#duaslinhas">2×n</a> · <a href="#solver">Solver</a></p>
+
+<h2 data-s="parte1">Parte 1. Quanto vale uma tira</h2>
+<h3>O que é uma tira</h3>
+<p>É uma fila de casas livres que só um jogador consegue usar: o <strong>dono</strong>. Uma tira de 5 casas:</p>
+<div class="linha"><span class="t" data-b="....."></span></div>
+<p>O dono tapa 2 ou mais casas seguidas. O adversário não pode lá jogar.</p>
+<h3>Porque é que isto importa</h3>
+<p>Se chega a tua vez e não tens onde jogar, ganhas.</p>
+<div class="caixa">
+<div class="linha"><span class="t" data-b=".."></span><span>Só tu tens uma tira, e é a tua vez. Tens de a tapar. Foste o último: <strong>perdes</strong>.</span></div>
+<div class="linha"><span><span class="t" data-b=".."></span> tua &nbsp; <span class="t" data-b="./."></span> do adversário</span></div>
+<p>É a tua vez. Tapas a tua. O adversário tem de tapar a dele e foi o último: <strong>ganhas</strong>.</p>
+</div>
+<h3>O resultado</h3>
+<div class="caixa"><p><strong>Uma tira de n casas vale metade de n, arredondada para baixo.</strong></p></div>
+<div class="linha"><span class="t" data-b=".."></span><span class="t" data-b="..."></span><span>2 ou 3 casas valem <strong>1</strong></span></div>
+<div class="linha"><span class="t" data-b="...."></span><span class="t" data-b="....."></span><span>4 ou 5 casas valem <strong>2</strong></span></div>
+<div class="linha"><span class="t" data-b="......"></span><span>6 casas valem <strong>3</strong></span></div>
+<p>«Valer o mesmo» quer dizer: em qualquer posição, podes trocar uma tira pela outra e quem ganha não muda.</p>
+<h3>O jogo de espera</h3>
+<p>Os matemáticos chamam a este valor <strong>jogo de espera de ordem k</strong>, W<sub>k</sub>. Só o dono joga nele, e tem no máximo duas escolhas: acabar com ele de uma vez, ou gastar uma jogada e ficar com um de ordem k − 1. Com ordem 0 não há nada para jogar.</p>
+<h3>Exemplo: porque é que 4 casas valem 2</h3>
+<div class="caixa">
+<div class="linha"><span class="t" data-b="xxxx"></span><span>Tapa tudo: sobra nada.</span></div>
+<div class="linha"><span class="t" data-b="xxx."></span><span>Tapa 3: sobra 1 casa, que não serve para nada.</span></div>
+<div class="linha"><span class="t" data-b=".xx."></span><span>Tapa o meio: sobram duas casas soltas.</span></div>
+<div class="linha"><span class="t" data-b="xx.."></span><span>Tapa 2 na ponta: sobra uma tira de 2, que vale 1.</span></div>
+</div>
+<p>Só há dois destinos: <strong>acabar</strong> ou <strong>ficar com valor 1</strong>. É o jogo de espera de ordem 2.</p>
+<h3>A parte difícil: 6 casas ou mais</h3>
+<p>Aparece uma jogada nova: cortar a tira em <strong>duas</strong> tiras úteis.</p>
+<div class="caixa">
+<div class="linha"><span class="t" data-b="xx...."></span><span>Na ponta: sobra uma tira de 4, que vale 2.</span></div>
+<div class="linha"><span class="t" data-b="..xx.."></span><span>Ao meio: sobram duas tiras de 2, que valem 1 cada.</span></div>
+</div>
+<p>O corte ao meio <strong>nunca é melhor</strong> para o dono do que a jogada na ponta. Pode ser ignorado, e sobra outra vez o jogo de espera.</p>
+<h3>Como a demonstração faz isto</h3>
+<ol>
+<li><strong>Contar jogadas.</strong> No jogo de ordem k, o dono faz no máximo k jogadas seguidas. Em dois juntos, de ordens i e j, faz i + j.</li>
+<li><strong>O jogo de espera é o melhor para o dono</strong> entre todas as posições em que só ele joga, que não estão vazias e permitem no máximo k jogadas.</li>
+<li><strong>Aplicar ao corte.</strong> As duas partes juntas permitem menos jogadas, por isso não são melhores do que a jogada na ponta.</li>
+</ol>
+<p class="nota">Usa uma regra de comparação publicada por Siegel (Games of No Chance 6, Teorema 3.1), citada e não demonstrada de novo.</p>
+
+<h2 data-s="parte2">Parte 2. Várias tiras do mesmo dono</h2>
+<p>Agora o dono tem várias tiras. Que conjunto é melhor para ele? Escreve o valor (a metade) de cada tira, da maior para a menor.</p>
+<div class="caixa"><p>O conjunto B é <strong>pelo menos tão bom</strong> para o dono como o conjunto A quando: B não tem mais tiras; a maior de B não é menor do que a maior de A; as duas maiores de B somam pelo menos o mesmo que as duas maiores de A; e assim por diante.</p><p>Em poucas palavras: <strong>menos tiras, e mais compridas</strong>.</p></div>
+<h3>Exemplo 1</h3>
+<div class="linha"><span class="t" data-b="..-.."></span><span>duas de 2: valores 1 e 1</span></div>
+<div class="linha"><span class="t" data-b="...."></span><span>uma de 4: valor 2. É <strong>melhor</strong> para o dono.</span></div>
+<h3>Exemplo 2: o mesmo total de casas</h3>
+<div class="linha"><span class="t" data-b="......-......"></span><span>6 e 6: valores 3 e 3</span></div>
+<div class="linha"><span class="t" data-b="........-...."></span><span>8 e 4: valores 4 e 2. Melhor para o dono.</span></div>
+<h3>Quando não dá para comparar</h3>
+<p>Uma tira de 2 e duas tiras de 2: nenhuma é sempre melhor. Depende do resto do tabuleiro, porque ter uma jogada a mais muda quem fica com a última.</p>
+<p>Também não há atalhos: dois conjuntos só valem o mesmo se tiverem exatamente os mesmos valores. Duas tiras de 2 <strong>não</strong> valem uma de 4.</p>
+<p class="nota">A demonstração mostra como responder: a cada jogada num conjunto há uma jogada no outro (reduzir ou fechar a tira mais pequena) que mantém a vantagem.</p>
+
+<h2 data-s="parte3">Parte 3. Tiras e quadrados 2×2</h2>
+<p>Um quadrado livre isolado serve aos <strong>dois</strong> jogadores. Quem lá joga fica com uma tira de 2 casas só sua.</p>
+<div class="linha"><span class="t" data-b="../.."></span><span>antes</span><span class="t" data-b="x./x."></span><span>o Vertical joga; a coluna que sobra só ele a usa</span></div>
+<p>Chama <strong>d</strong> ao número de tuas tiras menos o número das do adversário, e <strong>n</strong> ao número de quadrados. É a tua vez.</p>
+<h3>Grande diferença (tiras de qualquer comprimento)</h3>
+<div class="caixa">
+<p>Se tens pelo menos 2n tiras <strong>a menos</strong>: <strong>ganhas</strong>.</p>
+<p>Se tens pelo menos 2n + 1 tiras <strong>a mais</strong>: <strong>perdes</strong>.</p>
+</div>
+<p>Exemplo com 1 quadrado: sem tiras contra 2 do adversário, ganhas. Com 3 tiras contra nenhuma, perdes.</p>
+<h3>Só com tiras de 2 ou 3 casas</h3>
+<p>Aqui sabe-se sempre quem ganha. Com <strong>um</strong> quadrado:</p>
+<div class="tabela"><table>
+<tr><th>d</th><td>−2 ou menos</td><td>−1</td><td>0</td><td>1</td><td>2</td><td>3 ou mais</td></tr>
+<tr><th>quem joga</th><td>ganha</td><td>perde</td><td>perde</td><td>ganha</td><td>ganha</td><td>perde</td></tr>
+</table></div>
+<p>Podes confirmar o caso do meio à mão: só um quadrado e nada mais. Jogas nele, ficas com uma tira, o adversário não tem onde jogar e ganha.</p>
+<p>No geral, a regra repete-se de 4 em 4: fora dos casos de grande diferença, ganhas quando o resto de (2n − d) a dividir por 4 é 0 ou 1.</p>
+<p class="nota">Entre os dois extremos, com tiras de 4 ou mais casas, esta parte não decide.</p>
+
+<h2 data-s="parte4">Parte 4. Cantos com braços ímpares</h2>
+<p>Um canto é uma região em L: o Horizontal usa a linha, o Vertical usa a coluna, e a casa do canto serve aos dois. Os comprimentos dos braços <strong>contam o canto</strong>.</p>
+<div class="linha"><span class="t" data-b=".../.--/.--"></span><span>braços de 3 e 3 (o L de 5 casas)</span></div>
+<h3>Os dois braços ímpares</h3>
+<div class="caixa"><p>O canto vale o mesmo que <strong>os dois braços separados</strong>, cada um inteiro.</p></div>
+<div class="linha"><span class="t" data-b=".../.--/.--"></span><span>vale o mesmo que</span><span class="t" data-b="..."></span><span>do Horizontal e</span><span class="t" data-b="././."></span><span>do Vertical</span></div>
+<p>Cada tira de 3 vale 1, uma para cada lado. Anulam-se: <strong>o L de 5 casas vale zero</strong>. Podes ignorá-lo ao pensar em quem ganha, mesmo com outras coisas no tabuleiro.</p>
+<h3>Um braço par</h3>
+<div class="linha"><span class="t" data-b="..../.---/.---"></span><span>linha de 4, coluna de 3</span></div>
+<p>Aqui o canto é pelo menos tão bom <strong>para o jogador do braço ímpar</strong> (o Vertical, neste desenho) como os dois braços separados. O valor certo vem na Parte 5.</p>
+<p class="nota">Apoia-se num teste de comparação de Larsson, Milley, Nowakowski, Renault e Santos (Games of No Chance 6, Teorema 8), citado e não demonstrado de novo.</p>
+
+<h2 data-s="parte5">Parte 5. O valor exato dos cantos</h2>
+<p>Vale para braços de <strong>3 ou mais</strong> casas (e também para o canto de 2 com 2).</p>
+<div class="caixa"><p>1. Tira a casa do canto e fica com as duas tiras que sobram.</p><p>2. Se o braço de um jogador tem comprimento <strong>par</strong> (contando o canto), esse jogador ganha ainda <strong>uma jogada de reserva</strong>: pode «passar» uma vez, deixando só as duas tiras.</p></div>
+<h3>Exemplo: linha de 4, coluna de 3</h3>
+<div class="linha"><span class="t" data-b="..../.---/.---"></span><span>o canto</span></div>
+<div class="linha"><span class="t" data-b="#.../.---/.---"></span><span>sem a casa do canto: linha de 3 e coluna de 2</span></div>
+<p>A linha (4) é par, a coluna (3) é ímpar. Só o Horizontal tem a jogada de reserva.</p>
+<ul>
+<li>3 e 3: ninguém tem reserva (é o caso da Parte 4).</li>
+<li>4 e 4: os dois têm reserva.</li>
+</ul>
+<p class="nota">Não contradiz a Parte 4: lá compara-se o canto com os dois braços <strong>inteiros</strong>; aqui parte-se dos braços <strong>sem</strong> a casa do canto. A jogada de reserva não chega para compensar o que o braço par perde ao ficar sem essa casa.</p>
+<p>Não está coberto o canto em que um braço tem 2 casas e o outro 3 ou mais: aí a fórmula falha.</p>
+
+<h2 data-s="verificacao">Como foi verificado</h2>
+<p>Cada parte tem um programa que experimenta milhares de casos pequenos e procura um contraexemplo. Não encontrou nenhum.</p>
+<p><strong>Isto testa, mas não substitui, uma revisão.</strong> O programa usa as mesmas regras de comparação em que a demonstração se apoia, e só chega até certos tamanhos.</p>
+
+<h2 data-s="troca">A regra da troca (demonstrado)</h2>
+<p>Não há empates. Depois do primeiro lance, a posição já é ganha por um dos lados, com jogo perfeito. O segundo jogador escolhe esse lado: troca se o primeiro lance foi bom, não troca se foi mau. Logo ganha sempre o <strong>segundo</strong> jogador, se jogar perfeitamente.</p>
+<p class="nota">Isto diz que ele ganha, não diz como. Na prática, escolhem-se aberturas difíceis de avaliar.</p>
+
+<h2 data-s="dez">O 10×10 sem troca (calculado)</h2>
+<p>Quem começa ganha. Estas são aberturas vencedoras:</p>
+<div class="linha">
+<span class="t g" data-b="....x...../....x...../....x...../....x...../....x...../....x...../....x...../....x...../....x...../....x....."></span><span>Vertical: E1-E10</span>
+</div>
+<div class="linha">
+<span class="t g" data-b="........../........../........../........../xxxxxxxxxx/........../........../........../........../.........."></span><span>Horizontal: A5-J5</span>
+</div>
+<p>Não há uma explicação curta de porquê: o computador percorreu as respostas e encontrou sempre uma réplica ganhadora.</p>
+
+<h2 data-s="aberturas">Aberturas (calculado)</h2>
+<p>De 2×2 a 9×9 todas as aberturas do Vertical estão decididas. No 10×10 só 15 das 125 classes (aberturas iguais por espelho contam como uma).</p>
+<div class="linha"><span class="t g" data-b=".x......../.x......../.x......../.x......../.x......../.x......../.x......../.x......../.x......../.........."></span><span><strong>B1-B9 perde</strong> para o Vertical, mas a coluna B inteira (B1-B10) ganha.</span></div>
+<p>Vencem: as colunas inteiras B, C, D, E, e E1-E9. A coluna A inteira perde.</p>
+<p class="nota">B1-B10, B1-B9 e E1-E9 vêm de um só cálculo cada.</p>
+
+<h2 data-s="retangulos">Tabuleiros retangulares (calculado)</h2>
+<p>A tabela dos resultados usa quatro letras. Exemplos que se veem à mão:</p>
+<div class="caixa">
+<div class="linha"><span class="t" data-b=".."></span><span><strong>L</strong> (ganha o Vertical): só o Horizontal cabe aqui.</span></div>
+<div class="linha"><span class="t" data-b="./."></span><span><strong>R</strong> (ganha o Horizontal): só o Vertical cabe aqui.</span></div>
+<div class="linha"><span class="t" data-b="x./x."></span><span><strong>P</strong> (ganha o segundo): no 2×2, quem começa deixa uma tira só sua e o outro fica sem jogada.</span></div>
+<div class="linha"><span class="t" data-b="."></span><span><strong>N</strong> (ganha quem começa): numa só casa ninguém joga, e quem tem a vez ganha.</span></div>
+</div>
+<p><a href="index.html?lang=pt">Ver a tabela nos resultados</a>.</p>
+
+<h2 data-s="exclusivas">Quando só restam tiras (demonstrado)</h2>
+<div class="caixa"><p><strong>Quem tem a vez ganha se não tiver mais tiras do que o adversário.</strong> O comprimento não interessa.</p></div>
+<div class="linha"><span><span class="t" data-b="....."></span> tua &nbsp; <span class="t" data-b="./."></span> <span class="t" data-b="././."></span> do adversário</span></div>
+<p>Tens 1, ele tem 2: ganhas. Como? Fecha cada tira numa só jogada, para não ganhar jogadas novas para ti.</p>
+<p class="nota">É um caso particular do Lema 5.3.1 da tese de Rebecca Milley (Dalhousie, 2013).</p>
+
+<h2 data-s="formula">A fórmula de tiras e quadrados (com ajuda do computador)</h2>
+<p>Para posições só com tiras e quadrados 2×2 isolados há uma fórmula que diz quem ganha. Conta a diferença de tiras, o número de quadrados e duas contagens sobre as tiras de 4 ou mais casas.</p>
+<ul>
+<li>Um passo da demonstração foi decidido pelo programa Z3, que verifica afirmações lógicas.</li>
+<li>Foi confirmada em 13 762 854 posições que cabem num 10×10.</li>
+<li>Só vale com tiras de 2 a 11 casas; com 12 ou 13 há contraexemplos.</li>
+</ul>
+<p>Podes experimentar na <a href="calculadora.html?lang=pt">calculadora de finais</a>.</p>
+
+<h2 data-s="duaslinhas">Tabuleiros 2×n (em parte demonstrado)</h2>
+<div class="linha"><span class="t" data-b="x...../x....."></span><span>o Vertical abre na primeira coluna do 2×6</span></div>
+<ul>
+<li><strong>Demonstrado:</strong> com 4 ou mais colunas, o Horizontal ganha se começar. Com 5 ou mais, o Vertical perde se abrir numa ponta (como no desenho).</li>
+<li><strong>Calculado:</strong> de 5 a 54 colunas o Horizontal ganha, comece quem começar.</li>
+<li><strong>Em aberto:</strong> será assim para qualquer número de colunas?</li>
+</ul>
+<p class="nota">Aqui damos só o resultado; a ideia desta demonstração ainda não tem explicação nesta página.</p>
+
+<h2 data-s="solver">O que quer dizer «calculado»</h2>
+<p>O programa (solver) experimenta as jogadas e as respostas até saber quem ganha com jogo perfeito. Para ser mais rápido:</p>
+<ul>
+<li>separa o tabuleiro em zonas que não se tocam;</li>
+<li>reconhece zonas iguais por espelho;</li>
+<li>guarda o que já resolveu.</li>
+</ul>
+<p>Um resultado calculado é exato se o programa não tiver erros. Não há um certificado independente.</p>
+</section>
+
+<section data-l="en" lang="en" hidden>
+<p><a href="index.html?lang=en">← Results</a> · <a href="demonstracao.html?lang=en">Full proofs</a></p>
+<h1>Explanations with examples and drawings</h1>
+<p>For people who know how to play Quelhas but not the mathematics behind it. It explains the idea of each result. It does not replace the full proofs.</p>
+<div class="caixa"><p><strong>Please note:</strong> the proofs have not been reviewed by anyone yet. They may contain mistakes.</p></div>
+<p><strong>In the drawings:</strong> <span class="t" data-b="."></span> free cell, <span class="t" data-b="x"></span> what the move covers, <span class="t" data-b="#"></span> cell already taken. <strong>Vertical</strong> plays in columns, <strong>Horizontal</strong> in rows. Whoever makes the last move <strong>loses</strong>.</p>
+<p><a href="#parte1">Part 1</a> · <a href="#parte2">Part 2</a> · <a href="#parte3">Part 3</a> · <a href="#parte4">Part 4</a> · <a href="#parte5">Part 5</a> · <a href="#verificacao">Checks</a> · <a href="#troca">Pie rule</a> · <a href="#dez">10×10</a> · <a href="#aberturas">Openings</a> · <a href="#retangulos">Rectangles</a> · <a href="#exclusivas">Only strips</a> · <a href="#formula">Formula</a> · <a href="#duaslinhas">2×n</a> · <a href="#solver">Solver</a></p>
+
+<h2 data-s="parte1">Part 1. What a strip is worth</h2>
+<h3>What a strip is</h3>
+<p>A line of free cells that only one player can use: its <strong>owner</strong>. A strip of 5 cells:</p>
+<div class="linha"><span class="t" data-b="....."></span></div>
+<p>The owner covers 2 or more consecutive cells. The opponent cannot play there.</p>
+<h3>Why it matters</h3>
+<p>If it is your turn and you have nowhere to play, you win.</p>
+<div class="caixa">
+<div class="linha"><span class="t" data-b=".."></span><span>Only you have a strip, and it is your turn. You must cover it. You moved last: <strong>you lose</strong>.</span></div>
+<div class="linha"><span><span class="t" data-b=".."></span> yours &nbsp; <span class="t" data-b="./."></span> opponent's</span></div>
+<p>Your turn. You cover yours. The opponent must cover theirs and moved last: <strong>you win</strong>.</p>
+</div>
+<h3>The result</h3>
+<div class="caixa"><p><strong>A strip of n cells is worth half of n, rounded down.</strong></p></div>
+<div class="linha"><span class="t" data-b=".."></span><span class="t" data-b="..."></span><span>2 or 3 cells are worth <strong>1</strong></span></div>
+<div class="linha"><span class="t" data-b="...."></span><span class="t" data-b="....."></span><span>4 or 5 cells are worth <strong>2</strong></span></div>
+<div class="linha"><span class="t" data-b="......"></span><span>6 cells are worth <strong>3</strong></span></div>
+<p>"Worth the same" means: in any position you can swap one strip for the other and the winner does not change.</p>
+<h3>The waiting game</h3>
+<p>Mathematicians call this value the <strong>waiting game of rank k</strong>, W<sub>k</sub>. Only the owner plays in it, with at most two choices: end it at once, or spend one move and keep one of rank k − 1. Rank 0 has nothing to play.</p>
+<h3>Example: why 4 cells are worth 2</h3>
+<div class="caixa">
+<div class="linha"><span class="t" data-b="xxxx"></span><span>Cover all: nothing left.</span></div>
+<div class="linha"><span class="t" data-b="xxx."></span><span>Cover 3: 1 useless cell left.</span></div>
+<div class="linha"><span class="t" data-b=".xx."></span><span>Cover the middle: two single cells left.</span></div>
+<div class="linha"><span class="t" data-b="xx.."></span><span>Cover 2 at the end: a strip of 2 left, worth 1.</span></div>
+</div>
+<p>There are only two destinations: <strong>finished</strong> or <strong>worth 1</strong>. That is the waiting game of rank 2.</p>
+<h3>The hard part: 6 cells or more</h3>
+<p>A new move appears: cutting the strip into <strong>two</strong> useful strips.</p>
+<div class="caixa">
+<div class="linha"><span class="t" data-b="xx...."></span><span>At the end: a strip of 4 left, worth 2.</span></div>
+<div class="linha"><span class="t" data-b="..xx.."></span><span>In the middle: two strips of 2, worth 1 each.</span></div>
+</div>
+<p>The middle cut is <strong>never better</strong> for the owner than the end move. It can be ignored, and we are back to the waiting game.</p>
+<h3>How the proof does it</h3>
+<ol>
+<li><strong>Count moves.</strong> In rank k the owner makes at most k moves in a row. In two together, of ranks i and j, i + j.</li>
+<li><strong>The waiting game is the best for the owner</strong> among all non-empty positions where only they play and at most k moves are possible.</li>
+<li><strong>Apply it to the cut.</strong> The two pieces together allow fewer moves, so they are no better than the end move.</li>
+</ol>
+<p class="nota">It uses a comparison rule published by Siegel (Games of No Chance 6, Theorem 3.1), cited and not proved again.</p>
+
+<h2 data-s="parte2">Part 2. Several strips of one owner</h2>
+<p>Now the owner has several strips. Which set is better for them? Write the value (the half) of each strip, largest first.</p>
+<div class="caixa"><p>Set B is <strong>at least as good</strong> for the owner as set A when: B has no more strips; B's largest is not smaller than A's largest; B's two largest add up to at least A's two largest; and so on.</p><p>In short: <strong>fewer strips, and longer ones</strong>.</p></div>
+<h3>Example 1</h3>
+<div class="linha"><span class="t" data-b="..-.."></span><span>two of 2: values 1 and 1</span></div>
+<div class="linha"><span class="t" data-b="...."></span><span>one of 4: value 2. <strong>Better</strong> for the owner.</span></div>
+<h3>Example 2: same number of cells</h3>
+<div class="linha"><span class="t" data-b="......-......"></span><span>6 and 6: values 3 and 3</span></div>
+<div class="linha"><span class="t" data-b="........-...."></span><span>8 and 4: values 4 and 2. Better for the owner.</span></div>
+<h3>When they cannot be compared</h3>
+<p>One strip of 2 and two strips of 2: neither is always better. It depends on the rest of the board, because one extra move changes who ends up moving last.</p>
+<p>There are no shortcuts either: two sets are worth the same only if they have exactly the same values. Two strips of 2 are <strong>not</strong> worth one of 4.</p>
+<p class="nota">The proof shows how to reply: to each move in one set there is a move in the other (reduce or close the smallest strip) that keeps the advantage.</p>
+
+<h2 data-s="parte3">Part 3. Strips and 2×2 squares</h2>
+<p>An isolated free square serves <strong>both</strong> players. Whoever plays there gets a private strip of 2 cells.</p>
+<div class="linha"><span class="t" data-b="../.."></span><span>before</span><span class="t" data-b="x./x."></span><span>Vertical plays; only they can use the other column</span></div>
+<p>Call <strong>d</strong> your number of strips minus the opponent's, and <strong>n</strong> the number of squares. It is your turn.</p>
+<h3>Large difference (strips of any length)</h3>
+<div class="caixa">
+<p>If you have at least 2n strips <strong>fewer</strong>: <strong>you win</strong>.</p>
+<p>If you have at least 2n + 1 strips <strong>more</strong>: <strong>you lose</strong>.</p>
+</div>
+<p>Example with 1 square: no strips against 2, you win. With 3 strips against none, you lose.</p>
+<h3>Only strips of 2 or 3 cells</h3>
+<p>Here the winner is always known. With <strong>one</strong> square:</p>
+<div class="tabela"><table>
+<tr><th>d</th><td>−2 or less</td><td>−1</td><td>0</td><td>1</td><td>2</td><td>3 or more</td></tr>
+<tr><th>player to move</th><td>wins</td><td>loses</td><td>loses</td><td>wins</td><td>wins</td><td>loses</td></tr>
+</table></div>
+<p>You can check the middle case by hand: one square and nothing else. You play in it, keep a strip, the opponent has nowhere to play and wins.</p>
+<p>In general the rule repeats every 4: outside the large-difference cases, you win when the remainder of (2n − d) divided by 4 is 0 or 1.</p>
+<p class="nota">Between the two extremes, with strips of 4 or more cells, this part does not decide.</p>
+
+<h2 data-s="parte4">Part 4. Corners with odd arms</h2>
+<p>A corner is an L-shaped region: Horizontal uses the row, Vertical uses the column, and the corner cell serves both. Arm lengths <strong>include the corner</strong>.</p>
+<div class="linha"><span class="t" data-b=".../.--/.--"></span><span>arms of 3 and 3 (the 5-cell L)</span></div>
+<h3>Both arms odd</h3>
+<div class="caixa"><p>The corner is worth the same as <strong>the two arms separately</strong>, each one whole.</p></div>
+<div class="linha"><span class="t" data-b=".../.--/.--"></span><span>is worth the same as</span><span class="t" data-b="..."></span><span>for Horizontal and</span><span class="t" data-b="././."></span><span>for Vertical</span></div>
+<p>Each strip of 3 is worth 1, one for each side. They cancel: <strong>the 5-cell L is worth zero</strong>. You can ignore it when thinking about who wins, even with other things on the board.</p>
+<h3>One even arm</h3>
+<div class="linha"><span class="t" data-b="..../.---/.---"></span><span>row of 4, column of 3</span></div>
+<p>Here the corner is at least as good <strong>for the player with the odd arm</strong> (Vertical in this drawing) as the two separate arms. The exact value is in Part 5.</p>
+<p class="nota">It relies on a comparison test by Larsson, Milley, Nowakowski, Renault and Santos (Games of No Chance 6, Theorem 8), cited and not proved again.</p>
+
+<h2 data-s="parte5">Part 5. The exact value of corners</h2>
+<p>For arms of <strong>3 or more</strong> cells (and also the 2 with 2 corner).</p>
+<div class="caixa"><p>1. Remove the corner cell and keep the two strips that remain.</p><p>2. If a player's arm has <strong>even</strong> length (counting the corner), that player also gets <strong>one spare move</strong>: they can "pass" once, leaving just the two strips.</p></div>
+<h3>Example: row of 4, column of 3</h3>
+<div class="linha"><span class="t" data-b="..../.---/.---"></span><span>the corner</span></div>
+<div class="linha"><span class="t" data-b="#.../.---/.---"></span><span>without the corner cell: row of 3 and column of 2</span></div>
+<p>The row (4) is even, the column (3) is odd. Only Horizontal has the spare move.</p>
+<ul>
+<li>3 and 3: nobody has a spare move (the Part 4 case).</li>
+<li>4 and 4: both have one.</li>
+</ul>
+<p class="nota">This does not contradict Part 4: there the corner is compared with the two <strong>whole</strong> arms; here we start from the arms <strong>without</strong> the corner cell. The spare move does not fully make up for what the even arm loses without that cell.</p>
+<p>Not covered: a corner with one arm of 2 cells and the other of 3 or more. The formula fails there.</p>
+
+<h2 data-s="verificacao">How it was checked</h2>
+<p>Each part has a program that tries thousands of small cases looking for a counterexample. It found none.</p>
+<p><strong>This tests, but does not replace, a review.</strong> The program uses the same comparison rules the proof relies on, and only reaches certain sizes.</p>
+
+<h2 data-s="troca">The pie rule (proved)</h2>
+<p>There are no draws. After the first move, the position is already won by one side with perfect play. The second player picks that side: swaps if the first move was good, stays if it was bad. So the <strong>second</strong> player always wins with perfect play.</p>
+<p class="nota">This says that they win, not how. In practice, openers choose moves that are hard to judge.</p>
+
+<h2 data-s="dez">10×10 without the pie rule (computed)</h2>
+<p>The first player wins. These openings win:</p>
+<div class="linha">
+<span class="t g" data-b="....x...../....x...../....x...../....x...../....x...../....x...../....x...../....x...../....x...../....x....."></span><span>Vertical: E1-E10</span>
+</div>
+<div class="linha">
+<span class="t g" data-b="........../........../........../........../xxxxxxxxxx/........../........../........../........../.........."></span><span>Horizontal: A5-J5</span>
+</div>
+<p>There is no short explanation why: the computer went through the replies and always found a winning answer.</p>
+
+<h2 data-s="aberturas">Openings (computed)</h2>
+<p>From 2×2 to 9×9 every Vertical opening is decided. On 10×10 only 15 of the 125 classes (mirror images count as one).</p>
+<div class="linha"><span class="t g" data-b=".x......../.x......../.x......../.x......../.x......../.x......../.x......../.x......../.x......../.........."></span><span><strong>B1-B9 loses</strong> for Vertical, but the whole column B (B1-B10) wins.</span></div>
+<p>Winning: the whole columns B, C, D, E, and E1-E9. The whole column A loses.</p>
+<p class="nota">B1-B10, B1-B9 and E1-E9 come from a single computation each.</p>
+
+<h2 data-s="retangulos">Rectangular boards (computed)</h2>
+<p>The results table uses four letters. Examples you can see by hand:</p>
+<div class="caixa">
+<div class="linha"><span class="t" data-b=".."></span><span><strong>L</strong> (Vertical wins): only Horizontal fits here.</span></div>
+<div class="linha"><span class="t" data-b="./."></span><span><strong>R</strong> (Horizontal wins): only Vertical fits here.</span></div>
+<div class="linha"><span class="t" data-b="x./x."></span><span><strong>P</strong> (second player wins): on 2×2 the first player leaves a private strip and the other has no move.</span></div>
+<div class="linha"><span class="t" data-b="."></span><span><strong>N</strong> (first player wins): nobody can play on one cell, and the player to move wins.</span></div>
+</div>
+<p><a href="index.html?lang=en">See the table in the results</a>.</p>
+
+<h2 data-s="exclusivas">When only strips remain (proved)</h2>
+<div class="caixa"><p><strong>The player to move wins if they have no more strips than the opponent.</strong> Length does not matter.</p></div>
+<div class="linha"><span><span class="t" data-b="....."></span> yours &nbsp; <span class="t" data-b="./."></span> <span class="t" data-b="././."></span> opponent's</span></div>
+<p>You have 1, they have 2: you win. How? Close each strip in a single move, so you create no new moves for yourself.</p>
+<p class="nota">A special case of Lemma 5.3.1 in Rebecca Milley's thesis (Dalhousie, 2013).</p>
+
+<h2 data-s="formula">The strips and squares formula (computer-assisted)</h2>
+<p>For positions with only isolated strips and 2×2 squares there is a formula that says who wins. It uses the difference in strips, the number of squares and two counts about strips of 4 or more cells.</p>
+<ul>
+<li>One step of the proof was decided by Z3, a program that checks logical statements.</li>
+<li>It was confirmed on 13 762 854 positions that fit on a 10×10.</li>
+<li>It only holds for strips of 2 to 11 cells; with 12 or 13 there are counterexamples.</li>
+</ul>
+<p>You can try the <a href="calculadora.html?lang=en">endgame calculator</a>.</p>
+
+<h2 data-s="duaslinhas">2×n boards (partly proved)</h2>
+<div class="linha"><span class="t" data-b="x...../x....."></span><span>Vertical opens in the first column of 2×6</span></div>
+<ul>
+<li><strong>Proved:</strong> with 4 or more columns, Horizontal wins if moving first. With 5 or more, Vertical loses by opening at an end (as drawn).</li>
+<li><strong>Computed:</strong> from 5 to 54 columns Horizontal wins whoever starts.</li>
+<li><strong>Open:</strong> is this true for any number of columns?</li>
+</ul>
+<p class="nota">Only the result is given here; the idea of this proof is not explained on this page yet.</p>
+
+<h2 data-s="solver">What "computed" means</h2>
+<p>The program (solver) tries moves and replies until it knows who wins with perfect play. To be faster it:</p>
+<ul>
+<li>splits the board into areas that do not touch;</li>
+<li>recognises mirror-image areas;</li>
+<li>remembers what it has already solved.</li>
+</ul>
+<p>A computed result is exact if the program has no bugs. There is no independent certificate.</p>
+</section>
+</main>
+<script>
+(function () {
+  document.querySelectorAll('.t').forEach(function (t) {
+    var linhas = t.getAttribute('data-b').split('/');
+    t.style.gridTemplateColumns = 'repeat(' + linhas[0].length + ',var(--c,1.9rem))';
+    var tapadas = 0, casas = 0;
+    linhas.forEach(function (l) {
+      for (var i = 0; i < l.length; i++) {
+        var c = document.createElement('i');
+        if (l[i] === 'x') { c.className = 'x'; tapadas++; }
+        if (l[i] === '#') c.className = 'o';
+        if (l[i] === '-') c.className = 'n'; else casas++;
+        t.appendChild(c);
+      }
+    });
+    var en = t.closest('section').lang === 'en';
+    t.setAttribute('role', 'img');
+    t.setAttribute('aria-label', (en ? 'drawing, cells: ' : 'desenho, casas: ') + casas + (tapadas ? (en ? ', covered: ' : ', tapadas: ') + tapadas : ''));
+  });
+  var seccoes = document.querySelectorAll('section[data-l]');
+  function ir(ancora) {
+    var alvo = ancora && document.getElementById(ancora);
+    if (alvo) alvo.scrollIntoView();
+  }
+  function escolher(l, guardar) {
+    if (l !== 'pt' && l !== 'en') l = 'pt';
+    seccoes.forEach(function (s) {
+      var ativa = s.getAttribute('data-l') === l;
+      s.hidden = !ativa;
+      s.querySelectorAll('[data-s]').forEach(function (h) {
+        if (ativa) h.id = h.getAttribute('data-s'); else h.removeAttribute('id');
+      });
+    });
+    document.documentElement.lang = l;
+    document.title = l === 'pt' ? 'Quelhas: explicações com exemplos' : 'Quelhas: explanations with examples';
+    document.querySelectorAll('.lingua button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.l === l ? 'true' : 'false');
+    });
+    if (guardar) { try { localStorage.setItem('quelhas_lingua', l); } catch (e) {} }
+    try { var u = new URL(location.href); u.searchParams.set('lang', l); history.replaceState(null, '', u); } catch (e) {}
+  }
+  var inicial = null;
+  try { inicial = new URL(location.href).searchParams.get('lang'); } catch (e) {}
+  if (!inicial) { try { inicial = localStorage.getItem('quelhas_lingua'); } catch (e) {} }
+  if (!inicial) inicial = /^pt/i.test(navigator.language || '') ? 'pt' : 'en';
+  escolher(inicial, false);
+  ir(location.hash.slice(1));
+  window.addEventListener('hashchange', function () { ir(location.hash.slice(1)); });
+  document.querySelector('.lingua').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (b) escolher(b.dataset.l, true);
+  });
+})();
+</script>
+</body>
+</html>
