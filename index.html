@@ -278,13 +278,14 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 </ul>
 <p>Há também a comparação de posições com várias tiras do mesmo dono: o dono prefere menos tiras, e mais concentradas e compridas (as somas parciais das metades ⌊n/2⌋ decidem, por majorização fraca), e duas posições só são equivalentes se tiverem as mesmas metades, por isso as somas não se simplificam. A demonstração tem uma página e apoia-se num só resultado publicado, o Teorema 3.1 de Siegel (<em>Games of No Chance 6</em>) sobre a comparação de jogos dead-end; o resto é indução. Foi também verificada por programa até n = 80. Os jogos de espera W são de Larsson, Milley, Nowakowski, Renault e Santos. Não foi revista por ninguém, e é possível que já seja conhecido.</p>
 <p><a href="demonstracao.html">Ver a demonstração completa</a></p>
-<h2>8. Tabuleiros 2×n (em parte demonstrado, em parte calculado)</h2>
+<h2>8. Tabuleiros 2×n (demonstrado com ajuda do computador)</h2>
 <p><a href="explicacoes.html?lang=pt#duaslinhas">Explicação com exemplos e desenhos</a></p>
 <ul>
-<li><strong>Demonstrado</strong>: para n ≥ 4, o Horizontal a começar ganha; para n ≥ 5, o Vertical perde se abrir na primeira ou na última coluna, e para n ≥ 6 também na segunda ou na penúltima.</li>
-<li><strong>Calculado</strong>: o Horizontal ganha o 2×n, comece quem começar, para todo n de 5 a 54; e o 3×n para todo n de 7 a 20.</li>
-<li><strong>Problema em aberto</strong>: o Horizontal ganha o 2×n para todo n ≥ 5?</li>
+<li><strong>Demonstrado à mão</strong>: para n ≥ 4, o Horizontal a começar ganha.</li>
+<li><strong>Demonstrado com ajuda do computador</strong> (Z3, não revisto por ninguém): para n ≥ 5, o Vertical a começar perde. Logo o Horizontal ganha o 2×n, comece quem começar, para todo n ≥ 5. Não pesquisámos se já é conhecido.</li>
+<li><strong>Calculado</strong>: o Horizontal ganha o 3×n, comece quem começar, para todo n de 7 a 20.</li>
 </ul>
+<p><a href="demonstracao.html">Ver a demonstração</a></p>
 <h2>9. O solver</h2>
 <p><a href="explicacoes.html?lang=pt#solver">Explicação com exemplos e desenhos</a></p>
 <ul>
@@ -304,7 +305,7 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 </ul>
 <h2>Problemas em aberto</h2>
 <ol>
-<li>O 2×n é do Horizontal para todo n ≥ 5?</li>
+<li>O 3×n é do Horizontal, comece quem começar, para todo n ≥ 7?</li>
 <li>As 110 classes de aberturas do 10×10 que ainda não estão decididas.</li>
 <li>O 10×11 e o 11×11.</li>
 <li>Uma teoria para as zonas disputadas, que são o meio-jogo real.</li>
@@ -551,13 +552,14 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 </ul>
 <p>There is also a comparison of positions with several strips of the same owner: the owner prefers fewer strips, more concentrated and longer ones (the partial sums of the halves ⌊n/2⌋ decide, by weak majorization), and two positions are equivalent only if they have the same halves, so sums do not simplify. The proof takes one page and rests on a single published result, Theorem 3.1 of Siegel (<em>Games of No Chance 6</em>) on comparing dead-end games; the rest is induction. It was also checked by program up to n = 80. The waiting games W are due to Larsson, Milley, Nowakowski, Renault and Santos. Nobody has reviewed it, and it may well be already known.</p>
 <p><a href="demonstracao.html">See the full proof</a></p>
-<h2>8. 2×n boards (partly proved, partly computed)</h2>
+<h2>8. 2×n boards (proved with computer help)</h2>
 <p><a href="explicacoes.html?lang=en#duaslinhas">Explained with examples and drawings</a></p>
 <ul>
-<li><strong>Proved</strong>: for n ≥ 4, Horizontal wins when starting; for n ≥ 5, Vertical loses if they open in the first or the last column, and for n ≥ 6 also in the second or the second-to-last.</li>
-<li><strong>Computed</strong>: Horizontal wins 2×n, whoever starts, for every n from 5 to 54; and 3×n for every n from 7 to 20.</li>
-<li><strong>Open problem</strong>: does Horizontal win 2×n for every n ≥ 5?</li>
+<li><strong>Proved by hand</strong>: for n ≥ 4, Horizontal wins when starting.</li>
+<li><strong>Proved with computer help</strong> (Z3, not reviewed by anyone): for n ≥ 5, Vertical loses when starting. So Horizontal wins 2×n, whoever starts, for every n ≥ 5. We have not searched whether this is already known.</li>
+<li><strong>Computed</strong>: Horizontal wins 3×n, whoever starts, for every n from 7 to 20.</li>
 </ul>
+<p><a href="demonstracao.html">See the proof</a></p>
 <h2>9. The solver</h2>
 <p><a href="explicacoes.html?lang=en#solver">Explained with examples and drawings</a></p>
 <ul>
@@ -577,7 +579,7 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 </ul>
 <h2>Open problems</h2>
 <ol>
-<li>Does Horizontal win 2×n for every n ≥ 5?</li>
+<li>Does Horizontal win 3×n, whoever starts, for every n ≥ 7?</li>
 <li>The 110 classes of 10×10 openings that are still undecided.</li>
 <li>10×11 and 11×11.</li>
 <li>A theory for contested zones, which are the real middle game.</li>

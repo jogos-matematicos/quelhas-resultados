@@ -201,14 +201,22 @@ sub{font-size:.75em;line-height:0}
 </ul>
 <p>Podes experimentar na <a href="calculadora.html?lang=pt">calculadora de finais</a>.</p>
 
-<h2 data-s="duaslinhas">Tabuleiros 2×n (em parte demonstrado)</h2>
-<div class="linha"><span class="t" data-b="x...../x....."></span><span>o Vertical abre na primeira coluna do 2×6</span></div>
+<h2 data-s="duaslinhas">Tabuleiros 2×n (demonstrado com ajuda do computador)</h2>
+<p>Com 5 ou mais colunas, o Horizontal ganha, comece quem começar. O caso difícil é quando o Vertical começa.</p>
+<p>A ideia tem dois tempos. <strong>Criar</strong>: o Horizontal tapa a linha de cima de um grupo de colunas livres, e as casas de baixo ficam só dele. <strong>Fechar</strong>: na jogada seguinte tapa essa linha. Assim o grupo desaparece quase todo, e o Vertical só gasta duas colunas.</p>
+<h3>Exemplo com 7 colunas</h3>
+<div class="linha"><span class="t" data-b="..#..../..#...."></span><span>o Vertical abre na 3.ª coluna: ficam um grupo de 2 e um de 4</span></div>
+<div class="linha"><span class="t" data-b="..#xxxx/..#...."></span><span>o Horizontal cria no grupo de 4</span></div>
+<div class="linha"><span class="t" data-b="x.#####/x.#...."></span><span>o Vertical joga na 1.ª coluna</span></div>
+<div class="linha"><span class="t" data-b="#.#####/#.#xxxx"></span><span>o Horizontal fecha a linha</span></div>
+<div class="linha"><span class="t" data-b="#x#####/#x#####"></span><span>o Vertical só tem a 2.ª coluna. Depois o Horizontal fica sem jogada: o Vertical fez a última e <strong>perde</strong></span></div>
+<p>Ao criar, o Horizontal pode também deixar 1 ou 2 colunas do grupo por tapar. Uma fórmula que conta os grupos pequenos e as colunas soltas diz qual criação serve.</p>
 <ul>
-<li><strong>Demonstrado:</strong> com 4 ou mais colunas, o Horizontal ganha se começar. Com 5 ou mais, o Vertical perde se abrir numa ponta (como no desenho).</li>
-<li><strong>Calculado:</strong> de 5 a 54 colunas o Horizontal ganha, comece quem começar.</li>
-<li><strong>Em aberto:</strong> será assim para qualquer número de colunas?</li>
+<li><strong>À mão:</strong> o Horizontal ganha se começar (4 ou mais colunas), e os casos com grupos muito grandes ou muitos grupos.</li>
+<li><strong>Com o computador (Z3):</strong> os restantes 165 casos.</li>
+<li>Não foi revisto por ninguém, e não pesquisámos se já é conhecido.</li>
 </ul>
-<p class="nota">Aqui damos só o resultado; a ideia desta demonstração ainda não tem explicação nesta página.</p>
+<p><a href="demonstracao.html?lang=pt">Demonstração completa</a> (Parte 6).</p>
 
 <h2 data-s="solver">O que quer dizer «calculado»</h2>
 <p>O programa (solver) experimenta as jogadas e as respostas até saber quem ganha com jogo perfeito. Para ser mais rápido:</p>
@@ -380,14 +388,22 @@ sub{font-size:.75em;line-height:0}
 </ul>
 <p>You can try the <a href="calculadora.html?lang=en">endgame calculator</a>.</p>
 
-<h2 data-s="duaslinhas">2×n boards (partly proved)</h2>
-<div class="linha"><span class="t" data-b="x...../x....."></span><span>Vertical opens in the first column of 2×6</span></div>
+<h2 data-s="duaslinhas">2×n boards (proved with computer help)</h2>
+<p>With 5 or more columns, Horizontal wins whoever starts. The hard case is when Vertical starts.</p>
+<p>The idea has two steps. <strong>Create</strong>: Horizontal covers the top row of a group of free columns, so the bottom cells belong to Horizontal only. <strong>Close</strong>: on the next turn Horizontal covers that line. The group almost disappears, and Vertical only uses up two columns.</p>
+<h3>Example with 7 columns</h3>
+<div class="linha"><span class="t" data-b="..#..../..#...."></span><span>Vertical opens in the 3rd column, leaving a group of 2 and a group of 4</span></div>
+<div class="linha"><span class="t" data-b="..#xxxx/..#...."></span><span>Horizontal creates in the group of 4</span></div>
+<div class="linha"><span class="t" data-b="x.#####/x.#...."></span><span>Vertical plays the 1st column</span></div>
+<div class="linha"><span class="t" data-b="#.#####/#.#xxxx"></span><span>Horizontal closes the line</span></div>
+<div class="linha"><span class="t" data-b="#x#####/#x#####"></span><span>Vertical only has the 2nd column. Then Horizontal has no move: Vertical moved last and <strong>loses</strong></span></div>
+<p>When creating, Horizontal may also leave 1 or 2 columns of the group uncovered. A formula counting the small groups and single columns says which creation works.</p>
 <ul>
-<li><strong>Proved:</strong> with 4 or more columns, Horizontal wins if moving first. With 5 or more, Vertical loses by opening at an end (as drawn).</li>
-<li><strong>Computed:</strong> from 5 to 54 columns Horizontal wins whoever starts.</li>
-<li><strong>Open:</strong> is this true for any number of columns?</li>
+<li><strong>By hand:</strong> Horizontal wins when starting (4 or more columns), and the cases with very large or many groups.</li>
+<li><strong>By computer (Z3):</strong> the remaining 165 cases.</li>
+<li>Nobody has reviewed it, and we have not searched whether it is already known.</li>
 </ul>
-<p class="nota">Only the result is given here; the idea of this proof is not explained on this page yet.</p>
+<p><a href="demonstracao.html?lang=en">Full proof</a> (Part 6).</p>
 
 <h2 data-s="solver">What "computed" means</h2>
 <p>The program (solver) tries moves and replies until it knows who wins with perfect play. To be faster it:</p>

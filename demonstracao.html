@@ -410,6 +410,43 @@ Só usamos a primeira alternativa de (a) e de (b); a segunda nunca é precisa.</
 <li><strong>O valor sai de uma fórmula.</strong> Por exemplo, em Γ(4, 3) o Right pode &quot;passar&quot; uma vez; o valor obtém-se desta fórmula, sem pesquisa, para qualquer comprimento.</li>
 <li><strong>Só calculado (não demonstrado):</strong> com 2 ≤ a, b ≤ 14 e os dois braços não ambos ímpares, os cantos Γ(a, b) têm todos valores diferentes, exceto Γ(2p, 2p + 1) ≡ Γ(2p + 1, 2p + 2) e o seu conjugado Γ(2p + 1, 2p) ≡ Γ(2p + 2, 2p + 1) (por exemplo Γ(2, 3) ≡ Γ(3, 4) e Γ(4, 5) ≡ Γ(5, 6)). Com a, b ≤ 9 há 63 classes de valor no total, listadas por <code>python3 cantos_classes.py 9</code>. Nesse cálculo nenhum canto com um braço par ficou na mesma classe que uma soma de até 2 peças de {W<sub>1</sub> a W<sub>4</sub>, W̄<sub>1</sub> a W̄<sub>4</sub>, quadrado 2×2}; não está demonstrado que nenhum canto com um braço par seja uma soma de tiras.</li>
 </ul>
+<h2>Parte 6. No 2×n, com n ≥ 5, o Vertical que começa perde</h2>
+<p><strong>Teorema 8</strong> (com ajuda do computador). No tabuleiro de 2 linhas e n ≥ 5 colunas, o Vertical a começar perde.</p>
+<p><strong>Teorema 9</strong> (à mão). Para n ≥ 4, o Horizontal a começar ganha: tapa a linha de cima das colunas 1 a n − 2. O Vertical só pode jogar na coluna n − 1 ou n. Se jogar na n, o Horizontal tapa a linha de baixo de 1 a n − 2 e sobra a coluna n − 1, isolada; se jogar na n − 1, sobra a n. Nos dois casos o Horizontal fica sem jogadas e o Vertical faz a última.</p>
+<p>Os dois juntos: o Horizontal ganha o 2×n, comece quem começar, para todo n ≥ 5.</p>
+<h3>Posições e estratégia</h3>
+<p>Um <strong>bloco</strong> são m ≥ 2 colunas seguidas totalmente livres, separado do resto. Uma <strong>coluna</strong> é uma coluna livre isolada, onde só o Vertical pode jogar. O estado é a lista dos tamanhos dos blocos e o número c de colunas.</p>
+<p>A estratégia do Horizontal, na sua vez e sem linha criada:</p>
+<ol>
+<li><strong>Criar</strong>: escolher um bloco de m colunas e f em {0, 1, 2} com m − f ≥ 2, e tapar a linha de cima de m − f colunas a partir de uma ponta. As casas de baixo dessas colunas ficam só dele.</li>
+<li>O Vertical joga.</li>
+<li><strong>Fechar</strong>: tapar essa linha toda.</li>
+<li>O Vertical joga.</li>
+</ol>
+<p><strong>Lema 9.</strong> Depois dos passos 1 a 4 sobram de novo só blocos e colunas: o bloco de m colunas passou a f colunas (nada, uma coluna ou um bloco de 2) e o Vertical tirou duas colunas, uma de cada vez, podendo partir blocos. O Vertical só joga em colunas totalmente livres, e ao fechar o Horizontal tapa exatamente as casas da linha. Se o Vertical não tiver jogada no passo 2 ou no 4, ganha.</p>
+<h3>O conjunto W</h3>
+<p>Sejam x o número de blocos de 2, y o de blocos de 3 e c o de colunas. Um estado está em W se:</p>
+<ul>
+<li>não há blocos; ou</li>
+<li>há um bloco de 4 ou mais; ou</li>
+<li>y ≥ 4; ou</li>
+<li>y = 0 e não se tem (c ≤ 2x − 1 e (2x − 1 − c) mod 4 em {0, 1}); ou</li>
+<li>1 ≤ y ≤ 3 e não se tem (c ≤ t e (t − c) mod 4 = 0), com t = 2x + y − 1.</li>
+</ul>
+<p>A condição é suficiente. Não demonstrámos que fora de W o Horizontal perde.</p>
+<h3>O Horizontal, a jogar num estado de W, ganha</h3>
+<p>Indução no número de colunas livres. Sem blocos, o Horizontal não tem jogada e ganha. Com blocos, basta haver uma criação depois da qual o Vertical tem sempre as duas jogadas e o estado fica em W.</p>
+<ul>
+<li><strong>Há um bloco de 12 ou mais e outro bloco.</strong> Criar no outro com f = 0. O Vertical tira no máximo duas colunas do bloco grande: ficam pelo menos 10 em no máximo 3 partes, logo uma tem 4 ou mais.</li>
+<li><strong>Há 4 ou mais blocos de 4 ou mais.</strong> Criar num deles com f = 0. Ficam pelo menos 3, e o Vertical com duas jogadas mexe no máximo em 2.</li>
+<li><strong>O único bloco tem 12 ou mais.</strong> Criar nele dá os mesmos estados que criar num bloco de 4, que está no caso seguinte.</li>
+<li><strong>No máximo 3 blocos de 4 ou mais, todos até 11.</strong> Verificado por <a href="prova_z3.py">prova_z3.py</a>: x, y e c são variáveis sem limite e percorrem-se os 165 conjuntos de blocos grandes. Em todos, o Z3 mostra que não existe estado de W sem uma boa criação.</li>
+</ul>
+<h3>Conclusão</h3>
+<p>O Vertical abre numa coluna e deixa partes de a e b colunas, com a + b = n − 1. Para n ≥ 8, a + b ≥ 7 e uma parte tem 4 ou mais. Para n = 5, 6, 7, ou há uma parte de 4 ou mais, ou (a, b) é (1,3), (2,2), (2,3) ou (3,3), e os quatro estão em W. ∎</p>
+<p>A ideia da estratégia (fechar a linha criada e só criar quando não há nenhuma) é de Alexandre Santos. A fórmula de W foi encontrada por observação; o que a justifica é a verificação acima. Nada disto foi revisto por ninguém, e não pesquisámos se já é conhecido.</p>
+<h3>Verificações da Parte 6</h3>
+<p><a href="prova_z3.py">prova_z3.py</a> (com o argumento <code>perturbar</code> a fórmula é estragada de propósito e o Z3 encontra um contraexemplo); <a href="verificar_formula.mjs">verificar_formula.mjs</a>, o mesmo passo noutra codificação em mais de 1,3 milhões de estados, 0 falhas; <a href="jogar_estrategia.mjs">jogar_estrategia.mjs</a>, que joga a estratégia no tabuleiro real contra todas as jogadas do Vertical para n de 5 a 18. Os dois últimos usam <a href="jogo_numeros.mjs">jogo_numeros.mjs</a> e <a href="verificar_formula_base.mjs">verificar_formula_base.mjs</a>.</p>
 <h2>O que se verificou por programa</h2>
 <p><a href="explicacoes.html?lang=pt#verificacao">Explicação simples das verificações</a></p>
 <p><a href="prova_tira.py">prova_tira.py</a> implementa a comparação (S) (jogos só com jogadas do Right: G ≥ H se cada jogada de G é ≥ alguma jogada de H, e G = 0 só se H = 0) e constrói as tiras Q<sub>n</sub> a partir das regras (todas as jogadas Q<sub>a</sub> + Q<sub>b</sub>, eliminando opções dominadas). Com <code>python3 prova_tira.py 14 80</code>:</p>
@@ -812,6 +849,43 @@ We only use the first alternative of (a) and of (b); the second is never needed.
 <li><strong>The value comes out of a formula.</strong> For instance, in Γ(4, 3) Right may &quot;pass&quot; once; the value is obtained from this formula, without search, for any length.</li>
 <li><strong>Only computed (not proved):</strong> with 2 ≤ a, b ≤ 14 and the two arms not both odd, the corners Γ(a, b) all have different values, except Γ(2p, 2p + 1) ≡ Γ(2p + 1, 2p + 2) and its conjugate Γ(2p + 1, 2p) ≡ Γ(2p + 2, 2p + 1) (for instance Γ(2, 3) ≡ Γ(3, 4) and Γ(4, 5) ≡ Γ(5, 6)). With a, b ≤ 9 there are 63 value classes in all, listed by <code>python3 cantos_classes.py 9</code>. In that computation no corner with an even arm fell in the same class as a sum of up to 2 pieces from {W<sub>1</sub> to W<sub>4</sub>, W̄<sub>1</sub> to W̄<sub>4</sub>, 2×2 square}; it is not proved that no corner with an even arm is a sum of strips.</li>
 </ul>
+<h2>Part 6. On 2×n, with n ≥ 5, Vertical loses when starting</h2>
+<p><strong>Theorem 8</strong> (with computer help). On the board with 2 rows and n ≥ 5 columns, Vertical loses when moving first.</p>
+<p><strong>Theorem 9</strong> (by hand). For n ≥ 4, Horizontal wins when moving first: cover the top row of columns 1 to n − 2. Vertical can only play column n − 1 or n. If Vertical plays n, Horizontal covers the bottom row from 1 to n − 2 and column n − 1 is left, isolated; if Vertical plays n − 1, column n is left. Either way Horizontal runs out of moves and Vertical makes the last one.</p>
+<p>Together: Horizontal wins 2×n, whoever starts, for every n ≥ 5.</p>
+<h3>Positions and strategy</h3>
+<p>A <strong>block</strong> is a run of m ≥ 2 completely free columns, separated from the rest. A <strong>column</strong> is an isolated free column, where only Vertical can play. The state is the list of block sizes and the number c of columns.</p>
+<p>Horizontal&#39;s strategy, on their turn with no created line:</p>
+<ol>
+<li><strong>Create</strong>: choose a block of m columns and f in {0, 1, 2} with m − f ≥ 2, and cover the top row of m − f columns from one end. The bottom cells of those columns now belong to Horizontal only.</li>
+<li>Vertical moves.</li>
+<li><strong>Close</strong>: cover that whole line.</li>
+<li>Vertical moves.</li>
+</ol>
+<p><strong>Lemma 9.</strong> After steps 1 to 4 only blocks and columns remain: the block of m columns has become f columns (nothing, one column or a block of 2) and Vertical has removed two columns, one at a time, possibly splitting blocks. Vertical only plays in completely free columns, and closing covers exactly the cells of the line. If Vertical has no move at step 2 or 4, Vertical wins.</p>
+<h3>The set W</h3>
+<p>Let x be the number of blocks of 2, y of blocks of 3 and c of columns. A state is in W if:</p>
+<ul>
+<li>there are no blocks; or</li>
+<li>there is a block of 4 or more; or</li>
+<li>y ≥ 4; or</li>
+<li>y = 0 and it is not the case that (c ≤ 2x − 1 and (2x − 1 − c) mod 4 in {0, 1}); or</li>
+<li>1 ≤ y ≤ 3 and it is not the case that (c ≤ t and (t − c) mod 4 = 0), with t = 2x + y − 1.</li>
+</ul>
+<p>The condition is sufficient. We have not proved that Horizontal loses outside W.</p>
+<h3>Horizontal, moving in a state of W, wins</h3>
+<p>Induction on the number of free columns. With no blocks, Horizontal has no move and wins. With blocks, it is enough to find a creation after which Vertical always has both moves and the state stays in W.</p>
+<ul>
+<li><strong>There is a block of 12 or more and another block.</strong> Create in the other one with f = 0. Vertical removes at most two columns of the big block: at least 10 remain in at most 3 parts, so one has 4 or more.</li>
+<li><strong>There are 4 or more blocks of 4 or more.</strong> Create in one of them with f = 0. At least 3 remain, and two Vertical moves touch at most 2.</li>
+<li><strong>The only block has 12 or more.</strong> Creating in it gives the same states as creating in a block of 4, covered by the next case.</li>
+<li><strong>At most 3 blocks of 4 or more, all up to 11.</strong> Checked by <a href="prova_z3.py">prova_z3.py</a>: x, y and c are unbounded variables and the 165 multisets of big blocks are enumerated. In every one, Z3 shows that no state of W lacks a good creation.</li>
+</ul>
+<h3>Conclusion</h3>
+<p>Vertical opens in a column, leaving parts of a and b columns, with a + b = n − 1. For n ≥ 8, a + b ≥ 7 and one part has 4 or more. For n = 5, 6, 7, either a part has 4 or more, or (a, b) is (1,3), (2,2), (2,3) or (3,3), and all four are in W. ∎</p>
+<p>The idea of the strategy (close the created line, and create only when there is none) is Alexandre Santos&#39;s. The formula for W was found by observation; what justifies it is the check above. Nobody has reviewed any of this, and we have not searched whether it is already known.</p>
+<h3>Checks for Part 6</h3>
+<p><a href="prova_z3.py">prova_z3.py</a> (with the argument <code>perturbar</code> the formula is broken on purpose and Z3 finds a counterexample); <a href="verificar_formula.mjs">verificar_formula.mjs</a>, the same step in a different encoding on more than 1.3 million states, 0 failures; <a href="jogar_estrategia.mjs">jogar_estrategia.mjs</a>, which plays the strategy on the real board against every Vertical move for n from 5 to 18. The last two use <a href="jogo_numeros.mjs">jogo_numeros.mjs</a> and <a href="verificar_formula_base.mjs">verificar_formula_base.mjs</a>.</p>
 <h2>What was checked by program</h2>
 <p><a href="explicacoes.html?lang=en#verificacao">The checks explained simply</a></p>
 <p><a href="prova_tira.py">prova_tira.py</a> implements the comparison (S) (games with Right moves only: G ≥ H if each move of G is ≥ some move of H, and G = 0 only if H = 0) and builds the strips Q<sub>n</sub> from the rules (all moves Q<sub>a</sub> + Q<sub>b</sub>, removing dominated options). With <code>python3 prova_tira.py 14 80</code>:</p>
