@@ -25,7 +25,7 @@ em{color:var(--suave)}
 sub,sup{font-size:.75em;line-height:0}
 .tabela{overflow-x:auto;margin:1.2rem 0}
 table{border-collapse:collapse;font:15px system-ui,sans-serif;min-width:100%}
-th,td{border:1px solid var(--linha);padding:.35rem .6rem;text-align:center}
+th,td{border:1px solid var(--linha);padding:.35rem .45rem;text-align:center}
 th{background:var(--codigo)}
 tbody tr:nth-child(even){background:var(--cartao)}
 footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
@@ -69,10 +69,10 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <p><a href="explicacoes.html?lang=pt#aberturas">Explicação com exemplos e desenhos</a></p>
 <ul>
 <li><strong>De 2×2 a 9×9</strong>: todas as aberturas estão decididas. Nenhuma abertura vencedora está numa coluna da borda e nenhuma tem só 2 casas (observado de 4×4 a 9×9).</li>
-<li><strong>10×10</strong>: há 450 aberturas do Vertical, em 125 classes (a menos de reflexões). Estão decididas 15:<ul>
-<li>vencem: B1-B10, C1-C10, D1-D10, E1-E10, E1-E9;</li>
-<li>perdem: A1-A10, B1-B9, A1-A2, A1-A3, A1-A4, A1-A5, A1-A9, E1-E2, E1-E6, E4-E5.</li>
-<li>B1-B10, B1-B9 e E1-E9 vêm de um só cálculo cada, ainda não repetido. As restantes ficaram por decidir com o tempo e a memória disponíveis (até cerca de uma hora cada).</li>
+<li><strong>10×10</strong>: há 450 aberturas do Vertical, em 125 classes (a menos de reflexões). <strong>Estão todas decididas: 19 vencem e 106 perdem</strong> (dezembro de 2026).<ul>
+<li>Vencem: B1-B10, C1-C8, C1-C9, C1-C10, C2-C9, D1-D7, D1-D8, D1-D9, D1-D10, D2-D7, D2-D8, D2-D9, D3-D8, E1-E8, E1-E9, E1-E10, E2-E8, E2-E9, E3-E8.</li>
+<li>Todas as outras perdem. Com a regra da troca, o segundo jogador deve trocar nas 19 que vencem e não trocar nas restantes.</li>
+<li>São cálculos, não demonstrações. As 14 aberturas vencedoras mais recentes foram repetidas sem os atalhos teóricos, com o mesmo programa; as novas aberturas que perdem não foram repetidas, e algumas das antigas vêm de um só cálculo. O programa foi feito com colaboradores.</li>
 </ul>
 </li>
 </ul>
@@ -94,11 +94,21 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <th>9</th>
 <th>10</th>
 <th>11</th>
+<th>12</th>
+<th>13</th>
+<th>14</th>
+<th>15</th>
+<th>16</th>
 </tr>
 </thead>
 <tbody><tr>
 <td><strong>1</strong></td>
 <td>N</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
 <td>L</td>
 <td>L</td>
 <td>L</td>
@@ -123,6 +133,11 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <td>R</td>
 <td>R</td>
 <td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
 </tr>
 <tr>
 <td><strong>3</strong></td>
@@ -132,6 +147,11 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <td>L</td>
 <td>N</td>
 <td>N</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
 <td>R</td>
 <td>R</td>
 <td>R</td>
@@ -151,6 +171,11 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <td>R</td>
 <td>R</td>
 <td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
 </tr>
 <tr>
 <td><strong>5</strong></td>
@@ -161,6 +186,11 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <td>N</td>
 <td>N</td>
 <td>N</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
 <td>R</td>
 <td>R</td>
 <td>R</td>
@@ -179,6 +209,11 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <td>N</td>
 <td>N</td>
 <td>N</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
 </tr>
 <tr>
 <td><strong>7</strong></td>
@@ -193,6 +228,11 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <td>N</td>
 <td>N</td>
 <td>N</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>?</td>
 </tr>
 <tr>
 <td><strong>8</strong></td>
@@ -207,6 +247,11 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <td>N</td>
 <td>N</td>
 <td>N</td>
+<td>N</td>
+<td>N</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
 </tr>
 <tr>
 <td><strong>9</strong></td>
@@ -221,6 +266,11 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <td>N</td>
 <td>N</td>
 <td>N</td>
+<td>N</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
 </tr>
 <tr>
 <td><strong>10</strong></td>
@@ -234,6 +284,11 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <td>N</td>
 <td>N</td>
 <td>N</td>
+<td>N</td>
+<td>N</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
 <td>?</td>
 </tr>
 <tr>
@@ -247,11 +302,119 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <td>N</td>
 <td>N</td>
 <td>N</td>
+<td>N</td>
+<td>N</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td><strong>12</strong></td>
+<td>R</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>?</td>
+<td>N</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td><strong>13</strong></td>
+<td>R</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>N</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td><strong>14</strong></td>
+<td>R</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td><strong>15</strong></td>
+<td>R</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td><strong>16</strong></td>
+<td>R</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
 <td>?</td>
 <td>?</td>
 </tr>
 </tbody></table></div>
-<p>A coluna 11 e a linha 11 são novas (dezembro de 2026). O 4×11 foi confirmado por um segundo programa, independente. O 10×11 e o 11×11 ficaram por decidir: a abertura F1-F11 do 11×11 não ficou decidida numa noite de cálculo.</p>
+<p><strong>Como se sabe cada casa</strong> (tabela aumentada de 11×11 para 16×16 em dezembro de 2026):</p>
+<ul>
+<li><strong>Linhas ou colunas de 2 a 6:</strong> os teoremas da secção 8 dão o resultado para qualquer comprimento (não revistos por ninguém de fora).</li>
+<li><strong>As restantes, até 128 casas:</strong> calculadas por computador, com um programa feito com colaboradores, que usa atalhos ainda não revistos. Deu o mesmo que a tabela anterior em todos os casos até 9×9.</li>
+<li><strong>7×12 a 7×15:</strong> calculadas abertura a abertura.</li>
+<li><strong>10×11, 10×12 e 11×11</strong> deixaram de estar por decidir: ganha quem começa.</li>
+<li><strong>12×12:</strong> ganha quem começa, provado por um colaborador; ainda não foi repetido.</li>
+<li><strong>?</strong> = por decidir. Quase todas têm mais de 128 casas, que o programa não aceita.</li>
+</ul>
 <h2>5. Só casas exclusivas: contam-se as tiras (demonstrado)</h2>
 <p><a href="explicacoes.html?lang=pt#exclusivas">Explicação com exemplos e desenhos</a></p>
 <p>Uma casa é <strong>exclusiva</strong> de um jogador quando só ele lá pode jogar. As casas exclusivas do Vertical formam tiras verticais, e as do Horizontal tiras horizontais. Quando todas as casas livres são exclusivas (ou isoladas): <strong>quem tem a vez ganha se e só se não tem mais tiras do que o adversário.</strong> O comprimento das tiras não interessa; quem está a ganhar fecha cada tira numa só jogada.</p>
@@ -278,14 +441,53 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 </ul>
 <p>Há também a comparação de posições com várias tiras do mesmo dono: o dono prefere menos tiras, e mais concentradas e compridas (as somas parciais das metades ⌊n/2⌋ decidem, por majorização fraca), e duas posições só são equivalentes se tiverem as mesmas metades, por isso as somas não se simplificam. A demonstração tem uma página e apoia-se num só resultado publicado, o Teorema 3.1 de Siegel (<em>Games of No Chance 6</em>) sobre a comparação de jogos dead-end; o resto é indução. Foi também verificada por programa até n = 80. Os jogos de espera W são de Larsson, Milley, Nowakowski, Renault e Santos. Não foi revista por ninguém, e é possível que já seja conhecido.</p>
 <p><a href="demonstracao.html">Ver a demonstração completa</a></p>
-<h2>8. Tabuleiros 2×n (demonstrado com ajuda do computador)</h2>
+<h2>8. Tabuleiros estreitos, de 2 a 6 linhas (demonstrado com ajuda do computador, não revisto)</h2>
 <p><a href="explicacoes.html?lang=pt#duaslinhas">Explicação com exemplos e desenhos</a></p>
-<ul>
-<li><strong>Demonstrado à mão</strong>: para n ≥ 4, o Horizontal a começar ganha.</li>
-<li><strong>Demonstrado com ajuda do computador</strong> (Z3, não revisto por ninguém): para n ≥ 5, o Vertical a começar perde. Logo o Horizontal ganha o 2×n, comece quem começar, para todo n ≥ 5. Não pesquisámos se já é conhecido.</li>
-<li><strong>Calculado</strong>: o Horizontal ganha o 3×n, comece quem começar, para todo n de 7 a 20.</li>
-</ul>
-<p><a href="demonstracao.html">Ver a demonstração</a></p>
+<p>A partir de um certo comprimento, <strong>o Horizontal ganha, comece quem começar</strong>:</p>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Linhas</th>
+<th>Ganha o Horizontal para todo</th>
+<th>Com o Vertical a começar: parte à mão</th>
+<th>O resto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2</td>
+<td>n ≥ 5</td>
+<td>n ≥ 5 (com o solver Z3, ou à mão pela regra dos restos)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>3</td>
+<td>n ≥ 7</td>
+<td>n ≥ 16</td>
+<td>programa para alguns casos até 15</td>
+</tr>
+<tr>
+<td>4</td>
+<td>n ≥ 9</td>
+<td>n ≥ 38</td>
+<td>cálculo exato e programas de 9 a 37</td>
+</tr>
+<tr>
+<td>5</td>
+<td>n ≥ 8</td>
+<td>n ≥ 40</td>
+<td>cálculo exato e programas de 8 a 39</td>
+</tr>
+<tr>
+<td>6</td>
+<td>n ≥ 12</td>
+<td>n ≥ 51 (com uma tabela conferida por programa)</td>
+<td>cálculo exato e programas de 12 a 50</td>
+</tr>
+</tbody></table></div>
+<p>Estes resultados dizem respeito ao tabuleiro sem troca. <strong>Ninguém de fora os reviu</strong>, e as demonstrações de 3 a 6 linhas ainda não estão nesta página. Não dizemos que são novos: não fizemos uma pesquisa a fundo.</p>
+<p><a href="demonstracao.html">Ver a demonstração do 2×n</a></p>
+<h3>Qualquer altura (demonstrado, verificado em Lean)</h3>
+<p>Para cada número de linhas m ≥ 2 há um comprimento a partir do qual o Horizontal ganha todos os tabuleiros m×n, comece quem começar. A demonstração é à mão e o mesmo enunciado foi verificado no assistente de demonstrações Lean. O comprimento que a demonstração garante é enorme; não é o menor possível.</p>
 <h2>9. O solver</h2>
 <p><a href="explicacoes.html?lang=pt#solver">Explicação com exemplos e desenhos</a></p>
 <ul>
@@ -296,7 +498,7 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <li>O código está no arquivo da nota técnica no Zenodo.</li>
 </ul>
 <h2>10. O bot e o site</h2>
-<p>O site (<a href="https://quelhas-privado.asantos-prog.workers.dev">https://quelhas-privado.asantos-prog.workers.dev</a>) tem o Quelhas e os outros jogos do CNJM, para jogar contra um bot ou contra outras pessoas. Está na página de treino do CNJM 2027 da Fábrica Ciência Viva de Aveiro.</p>
+<p>O site (<a href="https://jogos.matematicos.workers.dev">https://jogos.matematicos.workers.dev</a>) tem o Quelhas e os outros jogos do CNJM, para jogar contra um bot ou contra outras pessoas. Está na página de treino do CNJM 2027 da Fábrica Ciência Viva de Aveiro.</p>
 <ul>
 <li><strong>Bot</strong>: vários níveis. O mais forte junta uma pesquisa por tempo, uma rede pequena treinada com posições resolvidas pelo solver e o solver exato no fim do jogo.</li>
 <li><strong>Bot perfeito para o 10×10</strong>: no modo perfeito abre com E1-E10 e daí em diante só faz jogadas com vitória provada.</li>
@@ -305,9 +507,9 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 </ul>
 <h2>Problemas em aberto</h2>
 <ol>
-<li>O 3×n é do Horizontal, comece quem começar, para todo n ≥ 7?</li>
-<li>As 110 classes de aberturas do 10×10 que ainda não estão decididas.</li>
-<li>O 10×11 e o 11×11.</li>
+<li>Qual é o comprimento a partir do qual o Horizontal ganha, em 7 linhas ou mais? Os casos de 2 a 6 linhas estão na secção 8.</li>
+<li>O 7×16 e os tabuleiros com 12 ou mais de cada lado que ainda têm «?» na tabela.</li>
+<li>Ganha a coluna do meio inteira em todos os tabuleiros quadrados?</li>
 <li>Uma teoria para as zonas disputadas, que são o meio-jogo real.</li>
 </ol>
 
@@ -343,10 +545,10 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <p><a href="explicacoes.html?lang=en#aberturas">Explained with examples and drawings</a></p>
 <ul>
 <li><strong>From 2×2 to 9×9</strong>: every opening is decided. No winning opening is in an edge column and none has only 2 cells (observed from 4×4 to 9×9).</li>
-<li><strong>10×10</strong>: there are 450 Vertical openings, in 125 classes (up to reflections). 15 are decided:<ul>
-<li>win: B1-B10, C1-C10, D1-D10, E1-E10, E1-E9;</li>
-<li>lose: A1-A10, B1-B9, A1-A2, A1-A3, A1-A4, A1-A5, A1-A9, E1-E2, E1-E6, E4-E5.</li>
-<li>B1-B10, B1-B9 and E1-E9 each come from a single computation, not yet repeated. The rest remained undecided with the time and memory available (up to about an hour each).</li>
+<li><strong>10×10</strong>: there are 450 Vertical openings, in 125 classes (up to reflections). <strong>All of them are decided: 19 win and 106 lose</strong> (December 2026).<ul>
+<li>Winning: B1-B10, C1-C8, C1-C9, C1-C10, C2-C9, D1-D7, D1-D8, D1-D9, D1-D10, D2-D7, D2-D8, D2-D9, D3-D8, E1-E8, E1-E9, E1-E10, E2-E8, E2-E9, E3-E8.</li>
+<li>All others lose. With the pie rule, the second player should swap on the 19 winning ones and not swap on the rest.</li>
+<li>These are computations, not proofs. The 14 most recent winning openings were repeated without the theoretical shortcuts, with the same program; the new losing openings were not repeated, and some of the older ones come from a single computation. The program was built with collaborators.</li>
 </ul>
 </li>
 </ul>
@@ -368,11 +570,21 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <th>9</th>
 <th>10</th>
 <th>11</th>
+<th>12</th>
+<th>13</th>
+<th>14</th>
+<th>15</th>
+<th>16</th>
 </tr>
 </thead>
 <tbody><tr>
 <td><strong>1</strong></td>
 <td>N</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
 <td>L</td>
 <td>L</td>
 <td>L</td>
@@ -397,6 +609,11 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <td>R</td>
 <td>R</td>
 <td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
 </tr>
 <tr>
 <td><strong>3</strong></td>
@@ -406,6 +623,11 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <td>L</td>
 <td>N</td>
 <td>N</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
 <td>R</td>
 <td>R</td>
 <td>R</td>
@@ -425,6 +647,11 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <td>R</td>
 <td>R</td>
 <td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
 </tr>
 <tr>
 <td><strong>5</strong></td>
@@ -435,6 +662,11 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <td>N</td>
 <td>N</td>
 <td>N</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
 <td>R</td>
 <td>R</td>
 <td>R</td>
@@ -453,6 +685,11 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <td>N</td>
 <td>N</td>
 <td>N</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
 </tr>
 <tr>
 <td><strong>7</strong></td>
@@ -467,6 +704,11 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <td>N</td>
 <td>N</td>
 <td>N</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>?</td>
 </tr>
 <tr>
 <td><strong>8</strong></td>
@@ -481,6 +723,11 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <td>N</td>
 <td>N</td>
 <td>N</td>
+<td>N</td>
+<td>N</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
 </tr>
 <tr>
 <td><strong>9</strong></td>
@@ -495,6 +742,11 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <td>N</td>
 <td>N</td>
 <td>N</td>
+<td>N</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
 </tr>
 <tr>
 <td><strong>10</strong></td>
@@ -508,6 +760,11 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <td>N</td>
 <td>N</td>
 <td>N</td>
+<td>N</td>
+<td>N</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
 <td>?</td>
 </tr>
 <tr>
@@ -521,11 +778,119 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <td>N</td>
 <td>N</td>
 <td>N</td>
+<td>N</td>
+<td>N</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td><strong>12</strong></td>
+<td>R</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>?</td>
+<td>N</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td><strong>13</strong></td>
+<td>R</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>N</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td><strong>14</strong></td>
+<td>R</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td><strong>15</strong></td>
+<td>R</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td><strong>16</strong></td>
+<td>R</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
 <td>?</td>
 <td>?</td>
 </tr>
 </tbody></table></div>
-<p>Column 11 and row 11 are new (December 2026). 4×11 was confirmed by a second, independent program. 10×11 and 11×11 remain undecided: the F1-F11 opening on 11×11 was not decided in one night of computation.</p>
+<p><strong>How each square is known</strong> (table extended from 11×11 to 16×16 in December 2026):</p>
+<ul>
+<li><strong>2 to 6 rows or columns:</strong> the theorems in section 8 give the result for any length (not reviewed by anyone outside).</li>
+<li><strong>The rest, up to 128 cells:</strong> computed with a program built with collaborators, which uses shortcuts that are not yet reviewed. It agreed with the previous table on every board up to 9×9.</li>
+<li><strong>7×12 to 7×15:</strong> computed opening by opening.</li>
+<li><strong>10×11, 10×12 and 11×11</strong> are no longer open: the first player wins.</li>
+<li><strong>12×12:</strong> the first player wins, proved by a collaborator; not yet repeated.</li>
+<li><strong>?</strong> = undecided. Almost all have more than 128 cells, which the program does not accept.</li>
+</ul>
 <h2>5. Only exclusive cells: just count the strips (proved)</h2>
 <p><a href="explicacoes.html?lang=en#exclusivas">Explained with examples and drawings</a></p>
 <p>A cell is <strong>exclusive</strong> to a player when only that player can move there. Vertical&#39;s exclusive cells form vertical strips, and Horizontal&#39;s form horizontal strips. When all free cells are exclusive (or isolated): <strong>the player to move wins if and only if they have no more strips than the opponent.</strong> The length of the strips does not matter; the winning player closes each strip in a single move.</p>
@@ -552,14 +917,53 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 </ul>
 <p>There is also a comparison of positions with several strips of the same owner: the owner prefers fewer strips, more concentrated and longer ones (the partial sums of the halves ⌊n/2⌋ decide, by weak majorization), and two positions are equivalent only if they have the same halves, so sums do not simplify. The proof takes one page and rests on a single published result, Theorem 3.1 of Siegel (<em>Games of No Chance 6</em>) on comparing dead-end games; the rest is induction. It was also checked by program up to n = 80. The waiting games W are due to Larsson, Milley, Nowakowski, Renault and Santos. Nobody has reviewed it, and it may well be already known.</p>
 <p><a href="demonstracao.html">See the full proof</a></p>
-<h2>8. 2×n boards (proved with computer help)</h2>
+<h2>8. Narrow boards, 2 to 6 rows (proved with computer help, not reviewed)</h2>
 <p><a href="explicacoes.html?lang=en#duaslinhas">Explained with examples and drawings</a></p>
-<ul>
-<li><strong>Proved by hand</strong>: for n ≥ 4, Horizontal wins when starting.</li>
-<li><strong>Proved with computer help</strong> (Z3, not reviewed by anyone): for n ≥ 5, Vertical loses when starting. So Horizontal wins 2×n, whoever starts, for every n ≥ 5. We have not searched whether this is already known.</li>
-<li><strong>Computed</strong>: Horizontal wins 3×n, whoever starts, for every n from 7 to 20.</li>
-</ul>
-<p><a href="demonstracao.html">See the proof</a></p>
+<p>From a certain length on, <strong>Horizontal wins whoever starts</strong>:</p>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Rows</th>
+<th>Horizontal wins for every</th>
+<th>Vertical starting: part done by hand</th>
+<th>The rest</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2</td>
+<td>n ≥ 5</td>
+<td>n ≥ 5 (with the Z3 solver, or by hand with the remainder rule)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>3</td>
+<td>n ≥ 7</td>
+<td>n ≥ 16</td>
+<td>program for some cases up to 15</td>
+</tr>
+<tr>
+<td>4</td>
+<td>n ≥ 9</td>
+<td>n ≥ 38</td>
+<td>exact computation and programs, 9 to 37</td>
+</tr>
+<tr>
+<td>5</td>
+<td>n ≥ 8</td>
+<td>n ≥ 40</td>
+<td>exact computation and programs, 8 to 39</td>
+</tr>
+<tr>
+<td>6</td>
+<td>n ≥ 12</td>
+<td>n ≥ 51 (with a table checked by program)</td>
+<td>exact computation and programs, 12 to 50</td>
+</tr>
+</tbody></table></div>
+<p>These results are about the board without the pie rule. <strong>Nobody outside has reviewed them</strong>, and the proofs for 3 to 6 rows are not on this page yet. We do not claim they are new: we have not searched the literature thoroughly.</p>
+<p><a href="demonstracao.html">See the 2×n proof</a></p>
+<h3>Any height (proved, checked in Lean)</h3>
+<p>For every number of rows m ≥ 2 there is a length from which Horizontal wins every m×n board, whoever starts. The proof is by hand and the same statement was checked in the Lean proof assistant. The length guaranteed by the proof is huge; it is not the smallest possible.</p>
 <h2>9. The solver</h2>
 <p><a href="explicacoes.html?lang=en#solver">Explained with examples and drawings</a></p>
 <ul>
@@ -570,7 +974,7 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <li>The code is in the technical note&#39;s archive on Zenodo.</li>
 </ul>
 <h2>10. The bot and the website</h2>
-<p>The website (<a href="https://quelhas-privado.asantos-prog.workers.dev">https://quelhas-privado.asantos-prog.workers.dev</a>) has Quelhas and the other CNJM games, to play against a bot or against other people. It is on the CNJM 2027 training page of the Fábrica Ciência Viva de Aveiro.</p>
+<p>The website (<a href="https://jogos.matematicos.workers.dev">https://jogos.matematicos.workers.dev</a>) has Quelhas and the other CNJM games, to play against a bot or against other people. It is on the CNJM 2027 training page of the Fábrica Ciência Viva de Aveiro.</p>
 <ul>
 <li><strong>Bot</strong>: several levels. The strongest combines a timed search, a small network trained on positions solved by the solver, and the exact solver in the endgame.</li>
 <li><strong>Perfect bot for 10×10</strong>: in perfect mode it opens with E1-E10 and from then on only plays moves with a proven win.</li>
@@ -579,10 +983,10 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 </ul>
 <h2>Open problems</h2>
 <ol>
-<li>Does Horizontal win 3×n, whoever starts, for every n ≥ 7?</li>
-<li>The 110 classes of 10×10 openings that are still undecided.</li>
-<li>10×11 and 11×11.</li>
-<li>A theory for contested zones, which are the real middle game.</li>
+<li>From which length does Horizontal win on 7 rows or more? The cases from 2 to 6 rows are in section 8.</li>
+<li>The 7×16 and the boards with 12 or more on each side that still show &quot;?&quot; in the table.</li>
+<li>Does the whole middle column win on every square board?</li>
+<li>A theory for the contested areas, which are the real middle game.</li>
 </ol>
 
 </section>
