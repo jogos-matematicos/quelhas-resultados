@@ -49,6 +49,7 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 </ul>
 <p>Documentos completos, com as demonstrações, as tabelas e o código para repetir os cálculos:</p>
 <ul>
+<li><strong>Novo (dezembro de 2026), rascunho não revisto:</strong> artigo «Quelhas em tabuleiros compridos: o Horizontal ganha», <a href="artigo_pt.pdf">em português</a> e <a href="artigo_en.pdf">em inglês</a> (PDF)</li>
 <li>Nota técnica (inglês): <a href="https://doi.org/10.5281/zenodo.24634421">https://doi.org/10.5281/zenodo.24634421</a></li>
 <li>Base de Conhecimento (português e inglês): <a href="https://doi.org/10.5281/zenodo.24634038">https://doi.org/10.5281/zenodo.24634038</a></li>
 </ul>
@@ -408,7 +409,7 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 </tbody></table></div>
 <p><strong>Como se sabe cada casa</strong> (tabela aumentada de 11×11 para 16×16 em dezembro de 2026):</p>
 <ul>
-<li><strong>Linhas ou colunas de 2 a 6:</strong> os teoremas da secção 8 dão o resultado para qualquer comprimento (não revistos por ninguém de fora).</li>
+<li><strong>Linhas ou colunas de 2 a 6:</strong> os resultados da secção 8 dizem quem ganha para qualquer comprimento. Os casos mais pequenos são calculados (nada disto foi revisto por ninguém de fora).</li>
 <li><strong>As restantes, até 128 casas:</strong> calculadas por computador, com um programa feito com colaboradores, que usa atalhos ainda não revistos. Deu o mesmo que a tabela anterior em todos os casos até 9×9.</li>
 <li><strong>7×12 a 7×15:</strong> calculadas abertura a abertura.</li>
 <li><strong>10×11, 10×12 e 11×11</strong> deixaram de estar por decidir: ganha quem começa.</li>
@@ -441,53 +442,72 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 </ul>
 <p>Há também a comparação de posições com várias tiras do mesmo dono: o dono prefere menos tiras, e mais concentradas e compridas (as somas parciais das metades ⌊n/2⌋ decidem, por majorização fraca), e duas posições só são equivalentes se tiverem as mesmas metades, por isso as somas não se simplificam. A demonstração tem uma página e apoia-se num só resultado publicado, o Teorema 3.1 de Siegel (<em>Games of No Chance 6</em>) sobre a comparação de jogos dead-end; o resto é indução. Foi também verificada por programa até n = 80. Os jogos de espera W são de Larsson, Milley, Nowakowski, Renault e Santos. Não foi revista por ninguém, e é possível que já seja conhecido.</p>
 <p><a href="demonstracao.html">Ver a demonstração completa</a></p>
-<h2>8. Tabuleiros estreitos, de 2 a 6 linhas (demonstrado com ajuda do computador, não revisto)</h2>
+<h2>8. Tabuleiros compridos: o Horizontal ganha (demonstrado, não revisto)</h2>
 <p><a href="explicacoes.html?lang=pt#duaslinhas">Explicação com exemplos e desenhos</a></p>
-<p>A partir de um certo comprimento, <strong>o Horizontal ganha, comece quem começar</strong>:</p>
+<p><strong>Artigo completo, com as demonstrações e desenhos:</strong> <a href="artigo_pt.pdf">em português (PDF, 53 páginas)</a> ou <a href="artigo_en.pdf">em inglês (PDF, 54 páginas)</a>. <a href="programas-artigo.zip">Programas e verificações em Lean</a> (ZIP).</p>
+<p>A partir de um certo comprimento, <strong>o Horizontal ganha, comece quem começar</strong>. A tabela diz a partir de quantas colunas, e como se sabe:</p>
 <div class="tabela"><table>
 <thead>
 <tr>
 <th>Linhas</th>
-<th>Ganha o Horizontal para todo</th>
-<th>Com o Vertical a começar: parte à mão</th>
-<th>O resto</th>
+<th>O Horizontal ganha para todo</th>
+<th>À mão</th>
+<th>Com programa</th>
+<th>Conferido em Lean</th>
+<th>Só calculado</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>2</td>
 <td>n ≥ 5</td>
-<td>n ≥ 5 (com o solver Z3, ou à mão pela regra dos restos)</td>
+<td>n ≥ 5</td>
+<td>—</td>
+<td>n ≥ 5</td>
 <td>—</td>
 </tr>
 <tr>
 <td>3</td>
 <td>n ≥ 7</td>
 <td>n ≥ 16</td>
-<td>programa para alguns casos até 15</td>
+<td>7 a 15</td>
+<td>n ≥ 7</td>
+<td>—</td>
 </tr>
 <tr>
 <td>4</td>
 <td>n ≥ 9</td>
 <td>n ≥ 38</td>
-<td>cálculo exato e programas de 9 a 37</td>
+<td>28 a 37</td>
+<td>n ≥ 36</td>
+<td>9 a 27</td>
 </tr>
 <tr>
 <td>5</td>
 <td>n ≥ 8</td>
-<td>n ≥ 40</td>
-<td>cálculo exato e programas de 8 a 39</td>
+<td>n ≥ 38</td>
+<td>22 a 37</td>
+<td>n ≥ 36</td>
+<td>8 a 21</td>
 </tr>
 <tr>
 <td>6</td>
 <td>n ≥ 12</td>
-<td>n ≥ 51 (com uma tabela conferida por programa)</td>
-<td>cálculo exato e programas de 12 a 50</td>
+<td>—</td>
+<td>n ≥ 20</td>
+<td>só pelo caso geral</td>
+<td>12 a 19</td>
 </tr>
 </tbody></table></div>
-<p>Estes resultados dizem respeito ao tabuleiro sem troca. <strong>Ninguém de fora os reviu</strong>, e as demonstrações de 3 a 6 linhas ainda não estão nesta página. Não dizemos que são novos: não fizemos uma pesquisa a fundo.</p>
-<p><a href="demonstracao.html">Ver a demonstração do 2×n</a></p>
-<h3>Qualquer altura (demonstrado, verificado em Lean)</h3>
-<p>Para cada número de linhas m ≥ 2 há um comprimento a partir do qual o Horizontal ganha todos os tabuleiros m×n, comece quem começar. A demonstração é à mão e o mesmo enunciado foi verificado no assistente de demonstrações Lean. O comprimento que a demonstração garante é enorme; não é o menor possível.</p>
+<ul>
+<li><strong>À mão:</strong> confere-se com papel e lápis.</li>
+<li><strong>Com programa:</strong> um programa percorre uma lista de casos, e cada um acaba num lema demonstrado no artigo.</li>
+<li><strong>Só calculado:</strong> um solver joga as partidas até ao fim. Não chamamos teorema a estes casos.</li>
+<li><strong>Lean</strong> é um programa que verifica demonstrações passo a passo. No 4×n e no 5×n confirma o resultado por outra demonstração, com contas diferentes das do artigo.</li>
+</ul>
+<p>Estes resultados dizem respeito ao tabuleiro sem troca. <strong>Ninguém de fora os reviu.</strong> A parte menos conferida é o 6×n (apêndice B do artigo). Não dizemos que são novos: não fizemos uma pesquisa a fundo.</p>
+<p>O 2×n tem também uma demonstração mais antiga, com o solver Z3, na <a href="demonstracao.html">página das demonstrações</a>, Parte 6.</p>
+<h3>Qualquer altura (demonstrado à mão, com uma versão verificada em Lean)</h3>
+<p>Num tabuleiro com m ≥ 4 linhas e <strong>n ≥ 250·(m + 1)³ colunas</strong>, o Horizontal ganha, comece quem começar. A demonstração é à mão e está no artigo (capítulo 7 e apêndice C). Com contas mais finas, o Lean confirma o mesmo a partir de 23·(m + 1)³. Estes números não são os menores possíveis: com 4 linhas dão 31 250 e 2875 colunas, e pela tabela bastam 9.</p>
 <h2>9. O solver</h2>
 <p><a href="explicacoes.html?lang=pt#solver">Explicação com exemplos e desenhos</a></p>
 <ul>
@@ -507,7 +527,7 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 </ul>
 <h2>Problemas em aberto</h2>
 <ol>
-<li>Qual é o comprimento a partir do qual o Horizontal ganha, em 7 linhas ou mais? Os casos de 2 a 6 linhas estão na secção 8.</li>
+<li>Qual é o menor comprimento a partir do qual o Horizontal ganha sempre, em 7 linhas ou mais? A secção 8 tem os casos de 2 a 6 linhas e um número que chega para qualquer altura, mas muito maior do que o necessário.</li>
 <li>O 7×16 e os tabuleiros com 12 ou mais de cada lado que ainda têm «?» na tabela.</li>
 <li>Ganha a coluna do meio inteira em todos os tabuleiros quadrados?</li>
 <li>Uma teoria para as zonas disputadas, que são o meio-jogo real.</li>
@@ -525,6 +545,7 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 </ul>
 <p>Full documents, with the proofs, the tables and the code to repeat the computations:</p>
 <ul>
+<li><strong>New (December 2026), unreviewed draft:</strong> article &quot;Quelhas on long boards: Horizontal wins&quot;, <a href="artigo_en.pdf">in English</a> and <a href="artigo_pt.pdf">in Portuguese</a> (PDF)</li>
 <li>Technical note (English): <a href="https://doi.org/10.5281/zenodo.24634421">https://doi.org/10.5281/zenodo.24634421</a></li>
 <li>Knowledge Base (Portuguese and English): <a href="https://doi.org/10.5281/zenodo.24634038">https://doi.org/10.5281/zenodo.24634038</a></li>
 </ul>
@@ -884,7 +905,7 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 </tbody></table></div>
 <p><strong>How each square is known</strong> (table extended from 11×11 to 16×16 in December 2026):</p>
 <ul>
-<li><strong>2 to 6 rows or columns:</strong> the theorems in section 8 give the result for any length (not reviewed by anyone outside).</li>
+<li><strong>2 to 6 rows or columns:</strong> the results in section 8 say who wins for any length. The smallest cases are computed (none of this has been reviewed by anyone outside).</li>
 <li><strong>The rest, up to 128 cells:</strong> computed with a program built with collaborators, which uses shortcuts that are not yet reviewed. It agreed with the previous table on every board up to 9×9.</li>
 <li><strong>7×12 to 7×15:</strong> computed opening by opening.</li>
 <li><strong>10×11, 10×12 and 11×11</strong> are no longer open: the first player wins.</li>
@@ -917,53 +938,72 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 </ul>
 <p>There is also a comparison of positions with several strips of the same owner: the owner prefers fewer strips, more concentrated and longer ones (the partial sums of the halves ⌊n/2⌋ decide, by weak majorization), and two positions are equivalent only if they have the same halves, so sums do not simplify. The proof takes one page and rests on a single published result, Theorem 3.1 of Siegel (<em>Games of No Chance 6</em>) on comparing dead-end games; the rest is induction. It was also checked by program up to n = 80. The waiting games W are due to Larsson, Milley, Nowakowski, Renault and Santos. Nobody has reviewed it, and it may well be already known.</p>
 <p><a href="demonstracao.html">See the full proof</a></p>
-<h2>8. Narrow boards, 2 to 6 rows (proved with computer help, not reviewed)</h2>
+<h2>8. Long boards: Horizontal wins (proved, not reviewed)</h2>
 <p><a href="explicacoes.html?lang=en#duaslinhas">Explained with examples and drawings</a></p>
-<p>From a certain length on, <strong>Horizontal wins whoever starts</strong>:</p>
+<p><strong>Full article, with the proofs and drawings:</strong> <a href="artigo_en.pdf">in English (PDF, 54 pages)</a> or <a href="artigo_pt.pdf">in Portuguese (PDF, 53 pages)</a>. <a href="programas-artigo.zip">Programs and Lean verifications</a> (ZIP, instructions in Portuguese).</p>
+<p>From a certain length on, <strong>Horizontal wins whoever starts</strong>. The table says from how many columns, and how it is known:</p>
 <div class="tabela"><table>
 <thead>
 <tr>
 <th>Rows</th>
 <th>Horizontal wins for every</th>
-<th>Vertical starting: part done by hand</th>
-<th>The rest</th>
+<th>By hand</th>
+<th>With a program</th>
+<th>Checked in Lean</th>
+<th>Only computed</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>2</td>
 <td>n ≥ 5</td>
-<td>n ≥ 5 (with the Z3 solver, or by hand with the remainder rule)</td>
+<td>n ≥ 5</td>
+<td>—</td>
+<td>n ≥ 5</td>
 <td>—</td>
 </tr>
 <tr>
 <td>3</td>
 <td>n ≥ 7</td>
 <td>n ≥ 16</td>
-<td>program for some cases up to 15</td>
+<td>7 to 15</td>
+<td>n ≥ 7</td>
+<td>—</td>
 </tr>
 <tr>
 <td>4</td>
 <td>n ≥ 9</td>
 <td>n ≥ 38</td>
-<td>exact computation and programs, 9 to 37</td>
+<td>28 to 37</td>
+<td>n ≥ 36</td>
+<td>9 to 27</td>
 </tr>
 <tr>
 <td>5</td>
 <td>n ≥ 8</td>
-<td>n ≥ 40</td>
-<td>exact computation and programs, 8 to 39</td>
+<td>n ≥ 38</td>
+<td>22 to 37</td>
+<td>n ≥ 36</td>
+<td>8 to 21</td>
 </tr>
 <tr>
 <td>6</td>
 <td>n ≥ 12</td>
-<td>n ≥ 51 (with a table checked by program)</td>
-<td>exact computation and programs, 12 to 50</td>
+<td>—</td>
+<td>n ≥ 20</td>
+<td>only through the general case</td>
+<td>12 to 19</td>
 </tr>
 </tbody></table></div>
-<p>These results are about the board without the pie rule. <strong>Nobody outside has reviewed them</strong>, and the proofs for 3 to 6 rows are not on this page yet. We do not claim they are new: we have not searched the literature thoroughly.</p>
-<p><a href="demonstracao.html">See the 2×n proof</a></p>
-<h3>Any height (proved, checked in Lean)</h3>
-<p>For every number of rows m ≥ 2 there is a length from which Horizontal wins every m×n board, whoever starts. The proof is by hand and the same statement was checked in the Lean proof assistant. The length guaranteed by the proof is huge; it is not the smallest possible.</p>
+<ul>
+<li><strong>By hand:</strong> it can be checked with pencil and paper.</li>
+<li><strong>With a program:</strong> a program goes through a list of cases, and each one ends in a lemma proved in the article.</li>
+<li><strong>Only computed:</strong> a solver plays the games to the end. We do not call these cases theorems.</li>
+<li><strong>Lean</strong> is a program that verifies proofs step by step. On 4×n and 5×n it confirms the result by a different proof, with different counts from those in the article.</li>
+</ul>
+<p>These results are about the board without the pie rule. <strong>Nobody outside has reviewed them.</strong> The least checked part is 6×n (Appendix B of the article). We do not claim they are new: we have not searched the literature thoroughly.</p>
+<p>The 2×n case also has an older proof, using the Z3 solver, on the <a href="demonstracao.html">proofs page</a>, Part 6.</p>
+<h3>Any height (proved by hand, with a version checked in Lean)</h3>
+<p>On a board with m ≥ 4 rows and <strong>n ≥ 250·(m + 1)³ columns</strong>, Horizontal wins whoever starts. The proof is by hand and is in the article (Chapter 7 and Appendix C). With finer counts, Lean confirms the same from 23·(m + 1)³ on. These numbers are not the smallest possible: with 4 rows they give 31,250 and 2,875 columns, and by the table 9 are enough.</p>
 <h2>9. The solver</h2>
 <p><a href="explicacoes.html?lang=en#solver">Explained with examples and drawings</a></p>
 <ul>
@@ -983,7 +1023,7 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 </ul>
 <h2>Open problems</h2>
 <ol>
-<li>From which length does Horizontal win on 7 rows or more? The cases from 2 to 6 rows are in section 8.</li>
+<li>What is the smallest length from which Horizontal always wins on 7 rows or more? Section 8 has the cases from 2 to 6 rows and a number that is enough for any height, but much larger than necessary.</li>
 <li>The 7×16 and the boards with 12 or more on each side that still show &quot;?&quot; in the table.</li>
 <li>Does the whole middle column win on every square board?</li>
 <li>A theory for the contested areas, which are the real middle game.</li>
