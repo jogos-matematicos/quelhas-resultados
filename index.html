@@ -57,7 +57,7 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <p>Tabuleiro 10×10. O Vertical (começa) e o Horizontal jogam alternadamente. Cada jogada ocupa <strong>2 ou mais</strong> casas livres seguidas: numa coluna, para o Vertical; numa linha, para o Horizontal. <strong>Perde quem faz a última jogada</strong> (misère); quem não tem jogada ganha. Joga-se com a <strong>regra da troca</strong>: depois do primeiro lance, o segundo jogador pode trocar de lado.</p>
 <h2>1. A regra da troca dá a vitória ao segundo jogador (demonstrado)</h2>
 <p><a href="explicacoes.html?lang=pt#troca">Explicação com exemplos e desenhos</a></p>
-<p>Como cada partida acaba e não há empates, cada posição é ganha por um dos jogadores. Depois do primeiro lance, o segundo jogador escolhe o lado que ganha nessa posição. Por isso, com jogo perfeito, ganha sempre o segundo jogador, em qualquer tamanho de tabuleiro. Na prática, quem abre procura aberturas difíceis de avaliar.</p>
+<p>Como cada partida acaba e não há empates, cada posição é ganha por um dos jogadores. Depois do primeiro lance, o segundo jogador escolhe o lado que ganha nessa posição. Por isso, com jogo perfeito, ganha sempre o segundo jogador, em qualquer tabuleiro em que haja primeiro lance. Na prática, quem abre procura aberturas difíceis de avaliar.</p>
 <h2>2. O 10×10 sem troca: ganha quem joga primeiro (calculado)</h2>
 <p><a href="explicacoes.html?lang=pt#dez">Explicação com exemplos e desenhos</a></p>
 <p>Sem a regra da troca, quem joga primeiro ganha, seja qual for o lado:</p>
@@ -410,10 +410,10 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <p><strong>Como se sabe cada casa</strong> (tabela aumentada de 11×11 para 16×16 em dezembro de 2026):</p>
 <ul>
 <li><strong>Linhas ou colunas de 2 a 6:</strong> os resultados da secção 8 dizem quem ganha para qualquer comprimento. Os casos mais pequenos são calculados (nada disto foi revisto por ninguém de fora).</li>
-<li><strong>As restantes, até 128 casas:</strong> calculadas por computador, com um programa feito com colaboradores, que usa atalhos ainda não revistos. Deu o mesmo que a tabela anterior em todos os casos até 9×9.</li>
+<li><strong>As restantes, até 128 casas, salvo as marcadas com «?»:</strong> calculadas por computador, com um programa feito com colaboradores, que usa atalhos ainda não revistos. Deu o mesmo que a tabela anterior em todos os casos até 9×9.</li>
 <li><strong>7×12 a 7×15:</strong> calculadas abertura a abertura.</li>
 <li><strong>10×11, 10×12 e 11×11</strong> deixaram de estar por decidir: ganha quem começa.</li>
-<li><strong>12×12:</strong> ganha quem começa, provado por um colaborador; ainda não foi repetido.</li>
+<li><strong>12×12:</strong> ganha quem começa, calculado por um colaborador; ainda não foi repetido.</li>
 <li><strong>?</strong> = por decidir. Quase todas têm mais de 128 casas, que o programa não aceita.</li>
 </ul>
 <h2>5. Só casas exclusivas: contam-se as tiras (demonstrado)</h2>
@@ -422,14 +422,14 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <p>Este resultado é um caso particular de um lema de Rebecca Milley sobre somas de jogos sem saída (<em>dead ends</em>): tese de doutoramento, Universidade de Dalhousie, 2013, Lema 5.3.1.</p>
 <h2>6. Tiras e quadrados 2×2: uma fórmula fechada (demonstrado com ajuda do computador)</h2>
 <p><a href="explicacoes.html?lang=pt#formula">Explicação com exemplos e desenhos</a></p>
-<p>Para posições feitas só de tiras isoladas e de quadrados 2×2 isolados há uma fórmula que diz quem ganha, a partir de quatro números: a diferença no número de tiras, o número de quadrados, e duas contagens ligadas às tiras de 4 ou mais casas. A fórmula está na nota técnica (Teoremas 7.7 e 7.10).</p>
+<p>Para posições feitas só de tiras isoladas e de quadrados 2×2 isolados há uma fórmula que diz quem ganha, a partir de quatro números: a diferença no número de tiras, o número de quadrados, e duas contagens ligadas às tiras de 4 ou mais casas. Com tiras de 8 ou mais casas é preciso um quinto. A fórmula está na nota técnica (Teoremas 7.7 e 7.10).</p>
 <ul>
 <li>Os casos extremos (quem joga ganha se tem pelo menos 2n tiras menos do que o adversário, e perde se tem 2n + 1 a mais, com n quadrados), para tiras de qualquer comprimento, e o caso só com tiras curtas (resultados que se repetem de 4 em 4) estão demonstrados à mão, sem Z3 (ver a <a href="demonstracao.html">página das demonstrações</a>, Parte 3).</li>
 <li>Numa região em canto (as barras do Left na coluna, as do Right na linha, com o canto comum) com os dois braços ímpares, o canto vale o mesmo que os dois braços separados, e o L de 5 casas vale 0; com um braço par só há desigualdades, também demonstradas à mão (ver a <a href="demonstracao.html">página das demonstrações</a>, Parte 4).</li>
 <li>O valor exato de um canto (regiões em L) com os dois braços de 3 ou mais casas é o dos dois braços sem a casa do canto, com essa casa a valer <strong>uma jogada de espera</strong> para o jogador cujo braço tem comprimento par (ver a <a href="demonstracao.html">página das demonstrações</a>, Parte 5).</li>
-<li>Foi verificada em <strong>todas as 13 762 854 posições</strong> deste tipo que cabem num 10×10.</li>
+<li>Foi verificada por programa em <strong>13 762 854 posições</strong> deste tipo; a demonstração cobre todas as que cabem num 10×10.</li>
 <li>O passo de indução da demonstração foi decidido pelo solver Z3.</li>
-<li>Vale para tiras de 2 a 11 casas. Com tiras de 12 ou 13 casas o Z3 encontra contraexemplos, por isso esse limite é necessário.</li>
+<li>Vale para tiras de 2 a 11 casas que, com os quadrados, ocupem no máximo 100 casas (inclui todas as posições de um 10×10). Com tiras de 12 ou 13 casas, ou com 110 casas ao todo, há contraexemplos.</li>
 <li>Há uma <a href="calculadora.html">calculadora de finais</a> que diz quem ganha e qual é a jogada certa nestas posições. Usa o valor das tiras (secção 7) e percorre todas as continuações, e foi testada contra o cálculo exato em mais de 1700 posições de tabuleiro.</li>
 </ul>
 <h2>7. O valor de uma tira no universo <em>dead-ending</em> (demonstrado, ainda não revisto; talvez já conhecido)</h2>
@@ -515,21 +515,21 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <li>Parte o tabuleiro em <strong>regiões que não interagem</strong> e reconhece regiões iguais a menos de simetria (sem rodar 90°, que trocaria os jogadores).</li>
 <li>Junta regiões que se comportam da mesma forma e guarda os resultados numa tabela partilhada entre várias threads, cada uma a tentar as jogadas por outra ordem.</li>
 <li>Há uma versão em WebAssembly que corre no navegador e prova posições até cerca de 50 casas livres.</li>
-<li>O código está no arquivo da nota técnica no Zenodo.</li>
+<li>A versão de novembro do programa está no arquivo da nota técnica no Zenodo.</li>
 </ul>
 <h2>10. O bot e o site</h2>
 <p>O site (<a href="https://jogos.matematicos.workers.dev">https://jogos.matematicos.workers.dev</a>) tem o Quelhas e os outros jogos do CNJM, para jogar contra um bot ou contra outras pessoas. Está na página de treino do CNJM 2027 da Fábrica Ciência Viva de Aveiro.</p>
 <ul>
 <li><strong>Bot</strong>: vários níveis. O mais forte junta uma pesquisa por tempo, uma rede pequena treinada com posições resolvidas pelo solver e o solver exato no fim do jogo.</li>
-<li><strong>Bot perfeito para o 10×10</strong>: no modo perfeito abre com E1-E10 e daí em diante só faz jogadas com vitória provada.</li>
+<li><strong>Bot perfeito para o 10×10</strong> (de acesso restrito): no modo perfeito abre com E1-E10 e daí em diante só faz jogadas com vitória provada.</li>
 <li><strong>Análise por provas</strong>: na parte final de uma partida que o solver consegue resolver, o site mostra em que lance a partida ficou decidida e que lance deitou fora uma vitória.</li>
 <li>O Quelhas está também descrito para o sistema Ludii (Universidade de Maastricht), em proposta.</li>
 </ul>
 <h2>Problemas em aberto</h2>
 <ol>
 <li>Qual é o menor comprimento a partir do qual o Horizontal ganha sempre, em 7 linhas ou mais? A secção 8 tem os casos de 2 a 6 linhas e um número que chega para qualquer altura, mas muito maior do que o necessário.</li>
-<li>O 7×16 e os tabuleiros com 12 ou mais de cada lado que ainda têm «?» na tabela.</li>
-<li>Ganha a coluna do meio inteira em todos os tabuleiros quadrados?</li>
+<li>Os tabuleiros que ainda têm «?» na tabela.</li>
+<li>Ganha a coluna do meio inteira em todos os tabuleiros quadrados a partir do 4×4? (Nos lados pares, uma das duas do meio.)</li>
 <li>Uma teoria para as zonas disputadas, que são o meio-jogo real.</li>
 </ol>
 
@@ -553,7 +553,7 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <p>10×10 board. Vertical (who starts) and Horizontal play alternately. Each move occupies <strong>2 or more</strong> consecutive free cells: in a column for Vertical, in a row for Horizontal. <strong>The player who makes the last move loses</strong> (misère); a player with no move wins. The game is played with the <strong>pie rule</strong>: after the first move, the second player may swap sides.</p>
 <h2>1. The pie rule gives the win to the second player (proved)</h2>
 <p><a href="explicacoes.html?lang=en#troca">Explained with examples and drawings</a></p>
-<p>Since every game ends and there are no draws, every position is won by one of the players. After the first move, the second player chooses the side that wins that position. So with perfect play the second player always wins, on any board size. In practice, the opener looks for openings that are hard to evaluate.</p>
+<p>Since every game ends and there are no draws, every position is won by one of the players. After the first move, the second player chooses the side that wins that position. So with perfect play the second player always wins, on any board that has a first move. In practice, the opener looks for openings that are hard to evaluate.</p>
 <h2>2. 10×10 without the pie rule: the first player wins (computed)</h2>
 <p><a href="explicacoes.html?lang=en#dez">Explained with examples and drawings</a></p>
 <p>Without the pie rule, the first player wins, whichever side they play:</p>
@@ -906,10 +906,10 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <p><strong>How each square is known</strong> (table extended from 11×11 to 16×16 in December 2026):</p>
 <ul>
 <li><strong>2 to 6 rows or columns:</strong> the results in section 8 say who wins for any length. The smallest cases are computed (none of this has been reviewed by anyone outside).</li>
-<li><strong>The rest, up to 128 cells:</strong> computed with a program built with collaborators, which uses shortcuts that are not yet reviewed. It agreed with the previous table on every board up to 9×9.</li>
+<li><strong>The rest, up to 128 cells, except those marked &quot;?&quot;:</strong> computed with a program built with collaborators, which uses shortcuts that are not yet reviewed. It agreed with the previous table on every board up to 9×9.</li>
 <li><strong>7×12 to 7×15:</strong> computed opening by opening.</li>
 <li><strong>10×11, 10×12 and 11×11</strong> are no longer open: the first player wins.</li>
-<li><strong>12×12:</strong> the first player wins, proved by a collaborator; not yet repeated.</li>
+<li><strong>12×12:</strong> the first player wins, computed by a collaborator; not yet repeated.</li>
 <li><strong>?</strong> = undecided. Almost all have more than 128 cells, which the program does not accept.</li>
 </ul>
 <h2>5. Only exclusive cells: just count the strips (proved)</h2>
@@ -918,14 +918,14 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <p>This result is a special case of a lemma by Rebecca Milley on sums of dead-end games: PhD thesis, Dalhousie University, 2013, Lemma 5.3.1.</p>
 <h2>6. Strips and 2×2 squares: a closed formula (proved with computer help)</h2>
 <p><a href="explicacoes.html?lang=en#formula">Explained with examples and drawings</a></p>
-<p>For positions made only of isolated strips and isolated 2×2 squares there is a formula that says who wins, from four numbers: the difference in the number of strips, the number of squares, and two counts related to the strips of 4 or more cells. The formula is in the technical note (Theorems 7.7 and 7.10).</p>
+<p>For positions made only of isolated strips and isolated 2×2 squares there is a formula that says who wins, from four numbers: the difference in the number of strips, the number of squares, and two counts related to the strips of 4 or more cells. With strips of 8 or more cells a fifth one is needed. The formula is in the technical note (Theorems 7.7 and 7.10).</p>
 <ul>
 <li>The extreme cases (the player to move wins if they have at least 2n strips fewer than the opponent, and loses if they have 2n + 1 more, with n squares), for strips of any length, and the case with only short strips (results that repeat every 4) are proved by hand, without Z3 (see the <a href="demonstracao.html">proofs page</a>, Part 3).</li>
 <li>In a corner region (Left&#39;s bars along the column, Right&#39;s along the row, with a shared corner) with both arms odd, the corner is worth the same as the two arms separately, and the 5-cell L is worth 0; with one even arm there are only inequalities, also proved by hand (see the <a href="demonstracao.html">proofs page</a>, Part 4).</li>
 <li>The exact value of a corner (L-shaped region) with both arms of 3 or more cells is that of the two arms without the corner cell, with that cell worth <strong>a waiting move</strong> for the player whose arm has even length (see the <a href="demonstracao.html">proofs page</a>, Part 5).</li>
-<li>It was checked on <strong>all 13,762,854 positions</strong> of this kind that fit on a 10×10 board.</li>
+<li>It was checked by program on <strong>13,762,854 positions</strong> of this kind; the proof covers every one that fits on a 10×10 board.</li>
 <li>The induction step of the proof was decided by the Z3 solver.</li>
-<li>It holds for strips of 2 to 11 cells. With strips of 12 or 13 cells Z3 finds counterexamples, so this limit is necessary.</li>
+<li>It holds for strips of 2 to 11 cells which, together with the squares, occupy at most 100 cells (this includes every position on a 10×10). With strips of 12 or 13 cells, or with 110 cells in total, there are counterexamples.</li>
 <li>There is an <a href="calculadora.html">endgame calculator</a> that says who wins and which move is right in these positions. It uses the value of the strips (section 7) and goes through all continuations, and was tested against the exact calculation on more than 1700 board positions.</li>
 </ul>
 <h2>7. The value of a strip in the dead-ending universe (proved, not yet reviewed; perhaps already known)</h2>
@@ -1011,21 +1011,21 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <li>It splits the board into <strong>regions that do not interact</strong> and recognises regions that are equal up to symmetry (without rotating by 90°, which would swap the players).</li>
 <li>It merges regions that behave the same way and stores the results in a table shared between several threads, each trying the moves in a different order.</li>
 <li>There is a WebAssembly version that runs in the browser and proves positions with up to about 50 free cells.</li>
-<li>The code is in the technical note&#39;s archive on Zenodo.</li>
+<li>The November version of the program is in the technical note&#39;s archive on Zenodo.</li>
 </ul>
 <h2>10. The bot and the website</h2>
 <p>The website (<a href="https://jogos.matematicos.workers.dev">https://jogos.matematicos.workers.dev</a>) has Quelhas and the other CNJM games, to play against a bot or against other people. It is on the CNJM 2027 training page of the Fábrica Ciência Viva de Aveiro.</p>
 <ul>
 <li><strong>Bot</strong>: several levels. The strongest combines a timed search, a small network trained on positions solved by the solver, and the exact solver in the endgame.</li>
-<li><strong>Perfect bot for 10×10</strong>: in perfect mode it opens with E1-E10 and from then on only plays moves with a proven win.</li>
+<li><strong>Perfect bot for 10×10</strong> (restricted access): in perfect mode it opens with E1-E10 and from then on only plays moves with a proven win.</li>
 <li><strong>Proof-based analysis</strong>: in the final part of a game that the solver can resolve, the site shows at which move the game was decided and which move threw away a win.</li>
 <li>Quelhas is also described for the Ludii system (Maastricht University), as a proposal.</li>
 </ul>
 <h2>Open problems</h2>
 <ol>
 <li>What is the smallest length from which Horizontal always wins on 7 rows or more? Section 8 has the cases from 2 to 6 rows and a number that is enough for any height, but much larger than necessary.</li>
-<li>The 7×16 and the boards with 12 or more on each side that still show &quot;?&quot; in the table.</li>
-<li>Does the whole middle column win on every square board?</li>
+<li>The boards that still show &quot;?&quot; in the table.</li>
+<li>Does the whole middle column win on every square board from 4×4 on? (For even sides, one of the two middle ones.)</li>
 <li>A theory for the contested areas, which are the real middle game.</li>
 </ol>
 
