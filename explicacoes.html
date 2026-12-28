@@ -47,7 +47,7 @@ sub{font-size:.75em;line-height:0}
 <p>Para quem sabe jogar Quelhas mas não conhece a matemática por trás. Explica a ideia de cada resultado. Não substitui as demonstrações completas.</p>
 <div class="caixa"><p><strong>Atenção:</strong> as demonstrações ainda não foram revistas por ninguém. Podem ter erros.</p></div>
 <p><strong>Nos desenhos:</strong> <span class="t" data-b="."></span> casa livre, <span class="t" data-b="x"></span> o que a jogada tapa, <span class="t" data-b="#"></span> casa já ocupada. O <strong>Vertical</strong> joga em colunas, o <strong>Horizontal</strong> em linhas. Quem faz a última jogada <strong>perde</strong>.</p>
-<p><a href="#parte1">Parte 1</a> · <a href="#parte2">Parte 2</a> · <a href="#parte3">Parte 3</a> · <a href="#parte4">Parte 4</a> · <a href="#parte5">Parte 5</a> · <a href="#verificacao">Verificações</a> · <a href="#troca">Troca</a> · <a href="#dez">10×10</a> · <a href="#aberturas">Aberturas</a> · <a href="#retangulos">Retângulos</a> · <a href="#exclusivas">Só tiras</a> · <a href="#formula">Fórmula</a> · <a href="#duaslinhas">2×n</a> · <a href="#solver">Solver</a></p>
+<p><a href="#parte1">Parte 1</a> · <a href="#parte2">Parte 2</a> · <a href="#verificacao">Verificações</a> · <a href="#troca">Troca</a> · <a href="#dez">10×10</a> · <a href="#aberturas">Aberturas</a> · <a href="#retangulos">Retângulos</a> · <a href="#exclusivas">Só tiras</a> · <a href="#formula">Fórmula</a> · <a href="#duaslinhas">2×n</a> · <a href="#solver">Solver</a></p>
 
 <h2 data-s="parte1">Parte 1. Quanto vale uma tira</h2>
 <h3>O que é uma tira</h3>
@@ -106,52 +106,6 @@ sub{font-size:.75em;line-height:0}
 <p>Também não há atalhos: dois conjuntos só valem o mesmo se tiverem exatamente os mesmos valores. Duas tiras de 2 <strong>não</strong> valem uma de 4.</p>
 <p class="nota">A demonstração mostra como responder: a cada jogada num conjunto há uma jogada no outro (reduzir ou fechar a tira mais pequena) que mantém a vantagem.</p>
 
-<h2 data-s="parte3">Parte 3. Tiras e quadrados 2×2</h2>
-<p>Um quadrado livre isolado serve aos <strong>dois</strong> jogadores. Quem lá joga fica com uma tira de 2 casas só sua.</p>
-<div class="linha"><span class="t" data-b="../.."></span><span>antes</span><span class="t" data-b="x./x."></span><span>o Vertical joga; a coluna que sobra só ele a usa</span></div>
-<p>Chama <strong>d</strong> ao número de tuas tiras menos o número das do adversário, e <strong>n</strong> ao número de quadrados. É a tua vez.</p>
-<h3>Grande diferença (tiras de qualquer comprimento)</h3>
-<div class="caixa">
-<p>Se tens pelo menos 2n tiras <strong>a menos</strong>: <strong>ganhas</strong>.</p>
-<p>Se tens pelo menos 2n + 1 tiras <strong>a mais</strong>: <strong>perdes</strong>.</p>
-</div>
-<p>Exemplo com 1 quadrado: sem tiras contra 2 do adversário, ganhas. Com 3 tiras contra nenhuma, perdes.</p>
-<h3>Só com tiras de 2 ou 3 casas</h3>
-<p>Aqui sabe-se sempre quem ganha. Com <strong>um</strong> quadrado:</p>
-<div class="tabela"><table>
-<tr><th>d</th><td>−2 ou menos</td><td>−1</td><td>0</td><td>1</td><td>2</td><td>3 ou mais</td></tr>
-<tr><th>quem joga</th><td>ganha</td><td>perde</td><td>perde</td><td>ganha</td><td>ganha</td><td>perde</td></tr>
-</table></div>
-<p>Podes confirmar o caso do meio à mão: só um quadrado e nada mais. Jogas nele, ficas com uma tira, o adversário não tem onde jogar e ganha.</p>
-<p>No geral, a regra repete-se de 4 em 4: fora dos casos de grande diferença, ganhas quando o resto de (2n − d) a dividir por 4 é 0 ou 1.</p>
-<p class="nota">Entre os dois extremos, com tiras de 4 ou mais casas, esta parte não decide.</p>
-
-<h2 data-s="parte4">Parte 4. Cantos com braços ímpares</h2>
-<p>Um canto é uma região em L: o Horizontal usa a linha, o Vertical usa a coluna, e a casa do canto serve aos dois. Os comprimentos dos braços <strong>contam o canto</strong>.</p>
-<div class="linha"><span class="t" data-b=".../.--/.--"></span><span>braços de 3 e 3 (o L de 5 casas)</span></div>
-<h3>Os dois braços ímpares</h3>
-<div class="caixa"><p>O canto vale o mesmo que <strong>os dois braços separados</strong>, cada um inteiro.</p></div>
-<div class="linha"><span class="t" data-b=".../.--/.--"></span><span>vale o mesmo que</span><span class="t" data-b="..."></span><span>do Horizontal e</span><span class="t" data-b="././."></span><span>do Vertical</span></div>
-<p>Cada tira de 3 vale 1, uma para cada lado. Anulam-se: <strong>o L de 5 casas vale zero</strong>. Podes ignorá-lo ao pensar em quem ganha, mesmo com outras coisas no tabuleiro.</p>
-<h3>Um braço par</h3>
-<div class="linha"><span class="t" data-b="..../.---/.---"></span><span>linha de 4, coluna de 3</span></div>
-<p>Aqui o canto é pelo menos tão bom <strong>para o jogador do braço ímpar</strong> (o Vertical, neste desenho) como os dois braços separados. O valor certo vem na Parte 5.</p>
-<p class="nota">Apoia-se num teste de comparação de Larsson, Milley, Nowakowski, Renault e Santos (Games of No Chance 6, Teorema 8), citado e não demonstrado de novo.</p>
-
-<h2 data-s="parte5">Parte 5. O valor exato dos cantos</h2>
-<p>Vale para braços de <strong>3 ou mais</strong> casas (e também para o canto de 2 com 2).</p>
-<div class="caixa"><p>1. Tira a casa do canto e fica com as duas tiras que sobram.</p><p>2. Se o braço de um jogador tem comprimento <strong>par</strong> (contando o canto), esse jogador ganha ainda <strong>uma jogada de reserva</strong>: pode «passar» uma vez, deixando só as duas tiras.</p></div>
-<h3>Exemplo: linha de 4, coluna de 3</h3>
-<div class="linha"><span class="t" data-b="..../.---/.---"></span><span>o canto</span></div>
-<div class="linha"><span class="t" data-b="#.../.---/.---"></span><span>sem a casa do canto: linha de 3 e coluna de 2</span></div>
-<p>A linha (4) é par, a coluna (3) é ímpar. Só o Horizontal tem a jogada de reserva.</p>
-<ul>
-<li>3 e 3: ninguém tem reserva (é o caso da Parte 4).</li>
-<li>4 e 4: os dois têm reserva.</li>
-</ul>
-<p class="nota">Não contradiz a Parte 4: lá compara-se o canto com os dois braços <strong>inteiros</strong>; aqui parte-se dos braços <strong>sem</strong> a casa do canto. A jogada de reserva não chega para compensar o que o braço par perde ao ficar sem essa casa.</p>
-<p>Não está coberto o canto em que um braço tem 2 casas e o outro 3 ou mais: aí a fórmula falha.</p>
-
 <h2 data-s="verificacao">Como foi verificado</h2>
 <p>Cada parte tem um programa que experimenta milhares de casos pequenos e procura um contraexemplo. Não encontrou nenhum.</p>
 <p><strong>Isto testa, mas não substitui, uma revisão.</strong> O programa usa as mesmas regras de comparação em que a demonstração se apoia, e só chega até certos tamanhos.</p>
@@ -202,8 +156,8 @@ sub{font-size:.75em;line-height:0}
 <p>Podes experimentar na <a href="calculadora.html?lang=pt">calculadora de finais</a>.</p>
 
 <h2 data-s="duaslinhas">Tabuleiros compridos (demonstrado, não revisto)</h2>
-<p>Se o tabuleiro tiver poucas linhas e colunas suficientes, o Horizontal ganha, comece quem começar. As demonstrações de 2 a 6 linhas, e de qualquer altura, estão no <a href="artigo_pt.pdf">artigo (PDF)</a>, com desenhos. No capítulo 2, o 2×n demonstra-se só à mão, com a regra dos restos.</p>
-<p>Aqui fica o caso mais simples, o 2×n, pela demonstração mais antiga.</p>
+<p>Se o tabuleiro tiver poucas linhas e colunas suficientes, o Horizontal ganha, comece quem começar. As demonstrações de 2 a 5 linhas, e de qualquer altura, estão no <a href="artigo_pt.pdf">artigo (PDF)</a>, com desenhos. No capítulo 2, o 2×n demonstra-se só à mão, com a regra dos restos.</p>
+<p>Aqui fica o caso mais simples, o 2×n.</p>
 <h3>Tabuleiros 2×n</h3>
 <p>Com 5 ou mais colunas, o Horizontal ganha, comece quem começar. O caso difícil é quando o Vertical começa.</p>
 <p>A ideia tem dois tempos. <strong>Criar</strong>: o Horizontal tapa a linha de cima de um grupo de colunas livres, e as casas de baixo ficam só dele. <strong>Fechar</strong>: na jogada seguinte tapa essa linha. Assim o grupo desaparece quase todo, e o Vertical só gasta duas colunas.</p>
@@ -213,13 +167,7 @@ sub{font-size:.75em;line-height:0}
 <div class="linha"><span class="t" data-b="x.#####/x.#...."></span><span>o Vertical joga na 1.ª coluna</span></div>
 <div class="linha"><span class="t" data-b="#.#####/#.#xxxx"></span><span>o Horizontal fecha a linha</span></div>
 <div class="linha"><span class="t" data-b="#x#####/#x#####"></span><span>o Vertical só tem a 2.ª coluna. Depois o Horizontal fica sem jogada: o Vertical fez a última e <strong>perde</strong></span></div>
-<p>Ao criar, o Horizontal pode também deixar 1 ou 2 colunas do grupo por tapar. Uma fórmula que conta os grupos pequenos e as colunas soltas diz qual criação serve.</p>
-<ul>
-<li><strong>À mão:</strong> o Horizontal ganha se começar (4 ou mais colunas), e os casos com grupos muito grandes ou muitos grupos.</li>
-<li><strong>Com o computador (Z3):</strong> os restantes 165 casos.</li>
-<li>Não foi revisto por ninguém, e não pesquisámos se já é conhecido.</li>
-</ul>
-<p><a href="demonstracao.html?lang=pt">Demonstração completa</a> (Parte 6).</p>
+<p>A demonstração completa, só à mão, está no capítulo 2 do <a href="artigo_pt.pdf">artigo (PDF)</a>. Diz também quantas casas o Horizontal deve tapar em cada caso.</p>
 
 <h2 data-s="solver">O que quer dizer «calculado»</h2>
 <p>O programa (solver) experimenta as jogadas e as respostas até saber quem ganha com jogo perfeito. Para ser mais rápido:</p>
@@ -237,7 +185,7 @@ sub{font-size:.75em;line-height:0}
 <p>For people who know how to play Quelhas but not the mathematics behind it. It explains the idea of each result. It does not replace the full proofs.</p>
 <div class="caixa"><p><strong>Please note:</strong> the proofs have not been reviewed by anyone yet. They may contain mistakes.</p></div>
 <p><strong>In the drawings:</strong> <span class="t" data-b="."></span> free cell, <span class="t" data-b="x"></span> what the move covers, <span class="t" data-b="#"></span> cell already taken. <strong>Vertical</strong> plays in columns, <strong>Horizontal</strong> in rows. Whoever makes the last move <strong>loses</strong>.</p>
-<p><a href="#parte1">Part 1</a> · <a href="#parte2">Part 2</a> · <a href="#parte3">Part 3</a> · <a href="#parte4">Part 4</a> · <a href="#parte5">Part 5</a> · <a href="#verificacao">Checks</a> · <a href="#troca">Pie rule</a> · <a href="#dez">10×10</a> · <a href="#aberturas">Openings</a> · <a href="#retangulos">Rectangles</a> · <a href="#exclusivas">Only strips</a> · <a href="#formula">Formula</a> · <a href="#duaslinhas">2×n</a> · <a href="#solver">Solver</a></p>
+<p><a href="#parte1">Part 1</a> · <a href="#parte2">Part 2</a> · <a href="#verificacao">Checks</a> · <a href="#troca">Pie rule</a> · <a href="#dez">10×10</a> · <a href="#aberturas">Openings</a> · <a href="#retangulos">Rectangles</a> · <a href="#exclusivas">Only strips</a> · <a href="#formula">Formula</a> · <a href="#duaslinhas">2×n</a> · <a href="#solver">Solver</a></p>
 
 <h2 data-s="parte1">Part 1. What a strip is worth</h2>
 <h3>What a strip is</h3>
@@ -296,52 +244,6 @@ sub{font-size:.75em;line-height:0}
 <p>There are no shortcuts either: two sets are worth the same only if they have exactly the same values. Two strips of 2 are <strong>not</strong> worth one of 4.</p>
 <p class="nota">The proof shows how to reply: to each move in one set there is a move in the other (reduce or close the smallest strip) that keeps the advantage.</p>
 
-<h2 data-s="parte3">Part 3. Strips and 2×2 squares</h2>
-<p>An isolated free square serves <strong>both</strong> players. Whoever plays there gets a private strip of 2 cells.</p>
-<div class="linha"><span class="t" data-b="../.."></span><span>before</span><span class="t" data-b="x./x."></span><span>Vertical plays; only they can use the other column</span></div>
-<p>Call <strong>d</strong> your number of strips minus the opponent's, and <strong>n</strong> the number of squares. It is your turn.</p>
-<h3>Large difference (strips of any length)</h3>
-<div class="caixa">
-<p>If you have at least 2n strips <strong>fewer</strong>: <strong>you win</strong>.</p>
-<p>If you have at least 2n + 1 strips <strong>more</strong>: <strong>you lose</strong>.</p>
-</div>
-<p>Example with 1 square: no strips against 2, you win. With 3 strips against none, you lose.</p>
-<h3>Only strips of 2 or 3 cells</h3>
-<p>Here the winner is always known. With <strong>one</strong> square:</p>
-<div class="tabela"><table>
-<tr><th>d</th><td>−2 or less</td><td>−1</td><td>0</td><td>1</td><td>2</td><td>3 or more</td></tr>
-<tr><th>player to move</th><td>wins</td><td>loses</td><td>loses</td><td>wins</td><td>wins</td><td>loses</td></tr>
-</table></div>
-<p>You can check the middle case by hand: one square and nothing else. You play in it, keep a strip, the opponent has nowhere to play and wins.</p>
-<p>In general the rule repeats every 4: outside the large-difference cases, you win when the remainder of (2n − d) divided by 4 is 0 or 1.</p>
-<p class="nota">Between the two extremes, with strips of 4 or more cells, this part does not decide.</p>
-
-<h2 data-s="parte4">Part 4. Corners with odd arms</h2>
-<p>A corner is an L-shaped region: Horizontal uses the row, Vertical uses the column, and the corner cell serves both. Arm lengths <strong>include the corner</strong>.</p>
-<div class="linha"><span class="t" data-b=".../.--/.--"></span><span>arms of 3 and 3 (the 5-cell L)</span></div>
-<h3>Both arms odd</h3>
-<div class="caixa"><p>The corner is worth the same as <strong>the two arms separately</strong>, each one whole.</p></div>
-<div class="linha"><span class="t" data-b=".../.--/.--"></span><span>is worth the same as</span><span class="t" data-b="..."></span><span>for Horizontal and</span><span class="t" data-b="././."></span><span>for Vertical</span></div>
-<p>Each strip of 3 is worth 1, one for each side. They cancel: <strong>the 5-cell L is worth zero</strong>. You can ignore it when thinking about who wins, even with other things on the board.</p>
-<h3>One even arm</h3>
-<div class="linha"><span class="t" data-b="..../.---/.---"></span><span>row of 4, column of 3</span></div>
-<p>Here the corner is at least as good <strong>for the player with the odd arm</strong> (Vertical in this drawing) as the two separate arms. The exact value is in Part 5.</p>
-<p class="nota">It relies on a comparison test by Larsson, Milley, Nowakowski, Renault and Santos (Games of No Chance 6, Theorem 8), cited and not proved again.</p>
-
-<h2 data-s="parte5">Part 5. The exact value of corners</h2>
-<p>For arms of <strong>3 or more</strong> cells (and also the 2 with 2 corner).</p>
-<div class="caixa"><p>1. Remove the corner cell and keep the two strips that remain.</p><p>2. If a player's arm has <strong>even</strong> length (counting the corner), that player also gets <strong>one spare move</strong>: they can "pass" once, leaving just the two strips.</p></div>
-<h3>Example: row of 4, column of 3</h3>
-<div class="linha"><span class="t" data-b="..../.---/.---"></span><span>the corner</span></div>
-<div class="linha"><span class="t" data-b="#.../.---/.---"></span><span>without the corner cell: row of 3 and column of 2</span></div>
-<p>The row (4) is even, the column (3) is odd. Only Horizontal has the spare move.</p>
-<ul>
-<li>3 and 3: nobody has a spare move (the Part 4 case).</li>
-<li>4 and 4: both have one.</li>
-</ul>
-<p class="nota">This does not contradict Part 4: there the corner is compared with the two <strong>whole</strong> arms; here we start from the arms <strong>without</strong> the corner cell. The spare move does not fully make up for what the even arm loses without that cell.</p>
-<p>Not covered: a corner with one arm of 2 cells and the other of 3 or more. The formula fails there.</p>
-
 <h2 data-s="verificacao">How it was checked</h2>
 <p>Each part has a program that tries thousands of small cases looking for a counterexample. It found none.</p>
 <p><strong>This tests, but does not replace, a review.</strong> The program uses the same comparison rules the proof relies on, and only reaches certain sizes.</p>
@@ -392,8 +294,8 @@ sub{font-size:.75em;line-height:0}
 <p>You can try the <a href="calculadora.html?lang=en">endgame calculator</a>.</p>
 
 <h2 data-s="duaslinhas">Long boards (proved, not reviewed)</h2>
-<p>If the board has few rows and enough columns, Horizontal wins whoever starts. The proofs for 2 to 6 rows, and for any height, are in the <a href="artigo_en.pdf">article (PDF)</a>, with drawings. In Chapter 2 the 2×n case is proved entirely by hand, with the remainder rule.</p>
-<p>Here is the simplest case, 2×n, by the older proof.</p>
+<p>If the board has few rows and enough columns, Horizontal wins whoever starts. The proofs for 2 to 5 rows, and for any height, are in the <a href="artigo_en.pdf">article (PDF)</a>, with drawings. In Chapter 2 the 2×n case is proved entirely by hand, with the remainder rule.</p>
+<p>Here is the simplest case, 2×n.</p>
 <h3>2×n boards</h3>
 <p>With 5 or more columns, Horizontal wins whoever starts. The hard case is when Vertical starts.</p>
 <p>The idea has two steps. <strong>Create</strong>: Horizontal covers the top row of a group of free columns, so the bottom cells belong to Horizontal only. <strong>Close</strong>: on the next turn Horizontal covers that line. The group almost disappears, and Vertical only uses up two columns.</p>
@@ -403,13 +305,7 @@ sub{font-size:.75em;line-height:0}
 <div class="linha"><span class="t" data-b="x.#####/x.#...."></span><span>Vertical plays the 1st column</span></div>
 <div class="linha"><span class="t" data-b="#.#####/#.#xxxx"></span><span>Horizontal closes the line</span></div>
 <div class="linha"><span class="t" data-b="#x#####/#x#####"></span><span>Vertical only has the 2nd column. Then Horizontal has no move: Vertical moved last and <strong>loses</strong></span></div>
-<p>When creating, Horizontal may also leave 1 or 2 columns of the group uncovered. A formula counting the small groups and single columns says which creation works.</p>
-<ul>
-<li><strong>By hand:</strong> Horizontal wins when starting (4 or more columns), and the cases with very large or many groups.</li>
-<li><strong>By computer (Z3):</strong> the remaining 165 cases.</li>
-<li>Nobody has reviewed it, and we have not searched whether it is already known.</li>
-</ul>
-<p><a href="demonstracao.html?lang=en">Full proof</a> (Part 6).</p>
+<p>The full proof, entirely by hand, is in Chapter 2 of the <a href="artigo_en.pdf">article (PDF)</a>. It also says how many cells Horizontal should cover in each case.</p>
 
 <h2 data-s="solver">What "computed" means</h2>
 <p>The program (solver) tries moves and replies until it knows who wins with perfect play. To be faster it:</p>

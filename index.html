@@ -409,7 +409,7 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 </tbody></table></div>
 <p><strong>Como se sabe cada casa</strong> (tabela aumentada de 11×11 para 16×16 em dezembro de 2026):</p>
 <ul>
-<li><strong>Linhas ou colunas de 2 a 6:</strong> os resultados da secção 8 dizem quem ganha para qualquer comprimento. Os casos mais pequenos são calculados (nada disto foi revisto por ninguém de fora).</li>
+<li><strong>Linhas ou colunas de 2 a 5:</strong> os resultados da secção 8 dizem quem ganha para qualquer comprimento. Os casos mais pequenos são calculados (nada disto foi revisto por ninguém de fora).</li>
 <li><strong>As restantes, até 128 casas, salvo as marcadas com «?»:</strong> calculadas por computador, com um programa feito com colaboradores, que usa atalhos ainda não revistos. Deu o mesmo que a tabela anterior em todos os casos até 9×9.</li>
 <li><strong>7×12 a 7×15:</strong> calculadas abertura a abertura.</li>
 <li><strong>10×11, 10×12 e 11×11</strong> deixaram de estar por decidir: ganha quem começa.</li>
@@ -424,9 +424,6 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <p><a href="explicacoes.html?lang=pt#formula">Explicação com exemplos e desenhos</a></p>
 <p>Para posições feitas só de tiras isoladas e de quadrados 2×2 isolados há uma fórmula que diz quem ganha, a partir de quatro números: a diferença no número de tiras, o número de quadrados, e duas contagens ligadas às tiras de 4 ou mais casas. Com tiras de 8 ou mais casas é preciso um quinto. A fórmula está na nota técnica (Teoremas 7.7 e 7.10).</p>
 <ul>
-<li>Os casos extremos (quem joga ganha se tem pelo menos 2n tiras menos do que o adversário, e perde se tem 2n + 1 a mais, com n quadrados), para tiras de qualquer comprimento, e o caso só com tiras curtas (resultados que se repetem de 4 em 4) estão demonstrados à mão, sem Z3 (ver a <a href="demonstracao.html">página das demonstrações</a>, Parte 3).</li>
-<li>Numa região em canto (as barras do Left na coluna, as do Right na linha, com o canto comum) com os dois braços ímpares, o canto vale o mesmo que os dois braços separados, e o L de 5 casas vale 0; com um braço par só há desigualdades, também demonstradas à mão (ver a <a href="demonstracao.html">página das demonstrações</a>, Parte 4).</li>
-<li>O valor exato de um canto (regiões em L) com os dois braços de 3 ou mais casas é o dos dois braços sem a casa do canto, com essa casa a valer <strong>uma jogada de espera</strong> para o jogador cujo braço tem comprimento par (ver a <a href="demonstracao.html">página das demonstrações</a>, Parte 5).</li>
 <li>Foi verificada por programa em <strong>13 762 854 posições</strong> deste tipo; a demonstração cobre todas as que cabem num 10×10.</li>
 <li>O passo de indução da demonstração foi decidido pelo solver Z3.</li>
 <li>Vale para tiras de 2 a 11 casas que, com os quadrados, ocupem no máximo 100 casas (inclui todas as posições de um 10×10). Com tiras de 12 ou 13 casas, ou com 110 casas ao todo, há contraexemplos.</li>
@@ -444,7 +441,7 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <p><a href="demonstracao.html">Ver a demonstração completa</a></p>
 <h2>8. Tabuleiros compridos: o Horizontal ganha (demonstrado, não revisto)</h2>
 <p><a href="explicacoes.html?lang=pt#duaslinhas">Explicação com exemplos e desenhos</a></p>
-<p><strong>Artigo completo, com as demonstrações e desenhos:</strong> <a href="artigo_pt.pdf">em português (PDF, 53 páginas)</a> ou <a href="artigo_en.pdf">em inglês (PDF, 54 páginas)</a>. <a href="programas-artigo.zip">Programas e verificações em Lean</a> (ZIP).</p>
+<p><strong>Artigo completo, com as demonstrações e desenhos:</strong> <a href="artigo_pt.pdf">em português (PDF, 36 páginas)</a> ou <a href="artigo_en.pdf">em inglês (PDF, 36 páginas)</a>. <a href="programas-artigo.zip">Programas e verificações em Lean</a> (ZIP).</p>
 <p>A partir de um certo comprimento, <strong>o Horizontal ganha, comece quem começar</strong>. A tabela diz a partir de quantas colunas, e como se sabe:</p>
 <div class="tabela"><table>
 <thead>
@@ -489,14 +486,6 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <td>n ≥ 36</td>
 <td>8 a 21</td>
 </tr>
-<tr>
-<td>6</td>
-<td>n ≥ 12</td>
-<td>—</td>
-<td>n ≥ 20</td>
-<td>só pelo caso geral</td>
-<td>12 a 19</td>
-</tr>
 </tbody></table></div>
 <ul>
 <li><strong>À mão:</strong> confere-se com papel e lápis.</li>
@@ -504,10 +493,10 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <li><strong>Só calculado:</strong> um solver joga as partidas até ao fim. Não chamamos teorema a estes casos.</li>
 <li><strong>Lean</strong> é um programa que verifica demonstrações passo a passo. No 4×n e no 5×n confirma o resultado por outra demonstração, com contas diferentes das do artigo.</li>
 </ul>
-<p>Estes resultados dizem respeito ao tabuleiro sem troca. <strong>Ninguém de fora os reviu.</strong> A parte menos conferida é o 6×n (apêndice B do artigo). Não dizemos que são novos: não fizemos uma pesquisa a fundo.</p>
-<p>O 2×n tem também uma demonstração mais antiga, com o solver Z3, na <a href="demonstracao.html">página das demonstrações</a>, Parte 6.</p>
+<p><strong>Com 6 linhas</strong> só damos cálculos: quando começa o Vertical, o Horizontal ganha de 12 a 19 colunas. Quando começa o Horizontal, ele tapa a linha 3 e ganha para n ≥ 8, pelo Lema 3 do artigo. A partir de 20 colunas não afirmamos nada aqui, a não ser o resultado de qualquer altura, mais abaixo, que só começa num número muito maior.</p>
+<p>Estes resultados dizem respeito ao tabuleiro sem troca. <strong>Ninguém de fora os reviu.</strong> Não dizemos que são novos: não fizemos uma pesquisa a fundo.</p>
 <h3>Qualquer altura (demonstrado à mão, com uma versão verificada em Lean)</h3>
-<p>Num tabuleiro com m ≥ 4 linhas e <strong>n ≥ 250·(m + 1)³ colunas</strong>, o Horizontal ganha, comece quem começar. A demonstração é à mão e está no artigo (capítulo 7 e apêndice C). Com contas mais finas, o Lean confirma o mesmo a partir de 23·(m + 1)³. Estes números não são os menores possíveis: com 4 linhas dão 31 250 e 2875 colunas, e pela tabela bastam 9.</p>
+<p>Num tabuleiro com m ≥ 4 linhas e <strong>n ≥ 250·(m + 1)³ colunas</strong>, o Horizontal ganha, comece quem começar. A demonstração é à mão e está no artigo (capítulo 6 e apêndice B). Com contas mais finas, o Lean confirma o mesmo a partir de 23·(m + 1)³. Estes números não são os menores possíveis: com 4 linhas dão 31 250 e 2875 colunas, e pela tabela bastam 9.</p>
 <h2>9. O solver</h2>
 <p><a href="explicacoes.html?lang=pt#solver">Explicação com exemplos e desenhos</a></p>
 <ul>
@@ -527,7 +516,7 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 </ul>
 <h2>Problemas em aberto</h2>
 <ol>
-<li>Qual é o menor comprimento a partir do qual o Horizontal ganha sempre, em 7 linhas ou mais? A secção 8 tem os casos de 2 a 6 linhas e um número que chega para qualquer altura, mas muito maior do que o necessário.</li>
+<li>Qual é o menor comprimento a partir do qual o Horizontal ganha sempre, em 6 linhas ou mais? A secção 8 tem os casos de 2 a 5 linhas e um número que chega para qualquer altura, mas muito maior do que o necessário.</li>
 <li>Os tabuleiros que ainda têm «?» na tabela.</li>
 <li>Ganha a coluna do meio inteira em todos os tabuleiros quadrados a partir do 4×4? (Nos lados pares, uma das duas do meio.)</li>
 <li>Uma teoria para as zonas disputadas, que são o meio-jogo real.</li>
@@ -905,7 +894,7 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 </tbody></table></div>
 <p><strong>How each square is known</strong> (table extended from 11×11 to 16×16 in December 2026):</p>
 <ul>
-<li><strong>2 to 6 rows or columns:</strong> the results in section 8 say who wins for any length. The smallest cases are computed (none of this has been reviewed by anyone outside).</li>
+<li><strong>2 to 5 rows or columns:</strong> the results in section 8 say who wins for any length. The smallest cases are computed (none of this has been reviewed by anyone outside).</li>
 <li><strong>The rest, up to 128 cells, except those marked &quot;?&quot;:</strong> computed with a program built with collaborators, which uses shortcuts that are not yet reviewed. It agreed with the previous table on every board up to 9×9.</li>
 <li><strong>7×12 to 7×15:</strong> computed opening by opening.</li>
 <li><strong>10×11, 10×12 and 11×11</strong> are no longer open: the first player wins.</li>
@@ -920,9 +909,6 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <p><a href="explicacoes.html?lang=en#formula">Explained with examples and drawings</a></p>
 <p>For positions made only of isolated strips and isolated 2×2 squares there is a formula that says who wins, from four numbers: the difference in the number of strips, the number of squares, and two counts related to the strips of 4 or more cells. With strips of 8 or more cells a fifth one is needed. The formula is in the technical note (Theorems 7.7 and 7.10).</p>
 <ul>
-<li>The extreme cases (the player to move wins if they have at least 2n strips fewer than the opponent, and loses if they have 2n + 1 more, with n squares), for strips of any length, and the case with only short strips (results that repeat every 4) are proved by hand, without Z3 (see the <a href="demonstracao.html">proofs page</a>, Part 3).</li>
-<li>In a corner region (Left&#39;s bars along the column, Right&#39;s along the row, with a shared corner) with both arms odd, the corner is worth the same as the two arms separately, and the 5-cell L is worth 0; with one even arm there are only inequalities, also proved by hand (see the <a href="demonstracao.html">proofs page</a>, Part 4).</li>
-<li>The exact value of a corner (L-shaped region) with both arms of 3 or more cells is that of the two arms without the corner cell, with that cell worth <strong>a waiting move</strong> for the player whose arm has even length (see the <a href="demonstracao.html">proofs page</a>, Part 5).</li>
 <li>It was checked by program on <strong>13,762,854 positions</strong> of this kind; the proof covers every one that fits on a 10×10 board.</li>
 <li>The induction step of the proof was decided by the Z3 solver.</li>
 <li>It holds for strips of 2 to 11 cells which, together with the squares, occupy at most 100 cells (this includes every position on a 10×10). With strips of 12 or 13 cells, or with 110 cells in total, there are counterexamples.</li>
@@ -940,7 +926,7 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <p><a href="demonstracao.html">See the full proof</a></p>
 <h2>8. Long boards: Horizontal wins (proved, not reviewed)</h2>
 <p><a href="explicacoes.html?lang=en#duaslinhas">Explained with examples and drawings</a></p>
-<p><strong>Full article, with the proofs and drawings:</strong> <a href="artigo_en.pdf">in English (PDF, 54 pages)</a> or <a href="artigo_pt.pdf">in Portuguese (PDF, 53 pages)</a>. <a href="programas-artigo.zip">Programs and Lean verifications</a> (ZIP, instructions in Portuguese).</p>
+<p><strong>Full article, with the proofs and drawings:</strong> <a href="artigo_en.pdf">in English (PDF, 36 pages)</a> or <a href="artigo_pt.pdf">in Portuguese (PDF, 36 pages)</a>. <a href="programas-artigo.zip">Programs and Lean verifications</a> (ZIP, instructions in Portuguese).</p>
 <p>From a certain length on, <strong>Horizontal wins whoever starts</strong>. The table says from how many columns, and how it is known:</p>
 <div class="tabela"><table>
 <thead>
@@ -985,14 +971,6 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <td>n ≥ 36</td>
 <td>8 to 21</td>
 </tr>
-<tr>
-<td>6</td>
-<td>n ≥ 12</td>
-<td>—</td>
-<td>n ≥ 20</td>
-<td>only through the general case</td>
-<td>12 to 19</td>
-</tr>
 </tbody></table></div>
 <ul>
 <li><strong>By hand:</strong> it can be checked with pencil and paper.</li>
@@ -1000,10 +978,10 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 <li><strong>Only computed:</strong> a solver plays the games to the end. We do not call these cases theorems.</li>
 <li><strong>Lean</strong> is a program that verifies proofs step by step. On 4×n and 5×n it confirms the result by a different proof, with different counts from those in the article.</li>
 </ul>
-<p>These results are about the board without the pie rule. <strong>Nobody outside has reviewed them.</strong> The least checked part is 6×n (Appendix B of the article). We do not claim they are new: we have not searched the literature thoroughly.</p>
-<p>The 2×n case also has an older proof, using the Z3 solver, on the <a href="demonstracao.html">proofs page</a>, Part 6.</p>
+<p><strong>With 6 rows</strong> we only give computations: when Vertical starts, Horizontal wins from 12 to 19 columns. When Horizontal starts, Horizontal covers row 3 and wins for n ≥ 8, by Lemma 3 of the article. From 20 columns on we claim nothing here, except the result for any height, below, which only starts at a much larger number.</p>
+<p>These results are about the board without the pie rule. <strong>Nobody outside has reviewed them.</strong> We do not claim they are new: we have not searched the literature thoroughly.</p>
 <h3>Any height (proved by hand, with a version checked in Lean)</h3>
-<p>On a board with m ≥ 4 rows and <strong>n ≥ 250·(m + 1)³ columns</strong>, Horizontal wins whoever starts. The proof is by hand and is in the article (Chapter 7 and Appendix C). With finer counts, Lean confirms the same from 23·(m + 1)³ on. These numbers are not the smallest possible: with 4 rows they give 31,250 and 2,875 columns, and by the table 9 are enough.</p>
+<p>On a board with m ≥ 4 rows and <strong>n ≥ 250·(m + 1)³ columns</strong>, Horizontal wins whoever starts. The proof is by hand and is in the article (Chapter 6 and Appendix B). With finer counts, Lean confirms the same from 23·(m + 1)³ on. These numbers are not the smallest possible: with 4 rows they give 31,250 and 2,875 columns, and by the table 9 are enough.</p>
 <h2>9. The solver</h2>
 <p><a href="explicacoes.html?lang=en#solver">Explained with examples and drawings</a></p>
 <ul>
@@ -1023,7 +1001,7 @@ footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
 </ul>
 <h2>Open problems</h2>
 <ol>
-<li>What is the smallest length from which Horizontal always wins on 7 rows or more? Section 8 has the cases from 2 to 6 rows and a number that is enough for any height, but much larger than necessary.</li>
+<li>What is the smallest length from which Horizontal always wins on 6 rows or more? Section 8 has the cases from 2 to 5 rows and a number that is enough for any height, but much larger than necessary.</li>
 <li>The boards that still show &quot;?&quot; in the table.</li>
 <li>Does the whole middle column win on every square board from 4×4 on? (For even sides, one of the two middle ones.)</li>
 <li>A theory for the contested areas, which are the real middle game.</li>
