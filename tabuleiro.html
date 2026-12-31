@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabuleiro resolvido do Quelhas / Solved Quelhas board</title>
+<meta name="description" content="Joga Quelhas num tabuleiro pequeno contra um adversário perfeito, com cada jogada marcada como ganhadora ou perdedora. / Play Quelhas on a small board against a perfect opponent, with every move marked as winning or losing.">
+<style>
+:root{--fundo:#fafaf7;--texto:#1d1f23;--suave:#5b616b;--linha:#e2e2dc;--destaque:#1f4e79;--cartao:#ffffff;--codigo:#f0f0ea;--bom:#1b6e3c;--mau:#a33a2a;--bomf:#dcefe2;--mauf:#f8e3df;--v:#2f6fb0;--h:#b46a00}
+@media (prefers-color-scheme: dark){:root{--fundo:#16181c;--texto:#e8e8e3;--suave:#a0a6af;--linha:#2d3138;--destaque:#8fb8e6;--cartao:#1d2025;--codigo:#23272d;--bom:#6fcf97;--mau:#f08a7a;--bomf:#1c3a29;--mauf:#43251f;--v:#6fa8dc;--h:#e0a84a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font:17px/1.65 Georgia,"Times New Roman",serif}
+main{max-width:46rem;margin:0 auto;padding:1.2rem 1.2rem 4rem}
+.lingua{display:flex;justify-content:flex-end;gap:.4rem;margin:0 0 1rem;font:14px system-ui,sans-serif}
+button,select{cursor:pointer;font:inherit;color:var(--texto)}
+.lingua button,.simples,select{border:1px solid var(--linha);background:var(--cartao);padding:.4rem .8rem;border-radius:6px}
+select{padding:.4rem .5rem}
+.lingua button[aria-pressed="true"],.primario{background:var(--destaque);border-color:var(--destaque);color:var(--fundo);font-weight:700}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--destaque);outline-offset:1px;z-index:2}
+h1,h2{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.25}
+h1{font-size:2rem;margin:.6rem 0 .6rem}
+h2{font-size:1.3rem;margin:2.4rem 0 .5rem}
+a{color:var(--destaque)}
+.opcoes{display:flex;flex-wrap:wrap;gap:.7rem 1rem;align-items:end;margin:1.2rem 0;font:15px system-ui,sans-serif}
+.opcoes label{display:grid;gap:.2rem;color:var(--suave)}
+.zona{display:grid;grid-template-columns:minmax(0,25rem) minmax(0,1fr);gap:1.4rem;align-items:start;margin:1.2rem 0}
+.tab{display:grid;font:13px system-ui,sans-serif}
+.tab span{display:flex;align-items:center;justify-content:center;color:var(--suave);min-height:1.4rem}
+.tab button{position:relative;aspect-ratio:1;min-width:0;padding:0;border:1px solid var(--linha);border-radius:0;background:var(--cartao);font:700 18px/1 system-ui,sans-serif}
+.tab button[aria-disabled="true"]{cursor:default}
+.tab button.v{background:var(--bomf);color:var(--bom)}
+.tab button.p{background:var(--mauf);color:var(--mau)}
+.tab button.livre{background:var(--codigo)}
+.tab button.ponta{background:var(--destaque)}
+.tab button.pv::after,.tab button.pp::after{content:"";position:absolute;left:50%;top:50%;width:26%;height:26%;transform:translate(-50%,-50%)}
+.tab button.pv::after{background:var(--bom);border-radius:50%}
+.tab button.pp::after{border:2px solid var(--mau);border-radius:2px;width:22%;height:22%}
+.tab button.bv,.tab button.bh{background:var(--codigo)}
+.tab button.bv::before,.tab button.bh::before{content:"";position:absolute}
+.tab button.bv::before{background:var(--v);left:24%;right:24%;top:-1px;bottom:-1px}
+.tab button.bh::before{background:var(--h);top:24%;bottom:24%;left:-1px;right:-1px}
+.tab button.bv.ini::before{top:12%;border-radius:8px 8px 0 0}
+.tab button.bv.fim::before{bottom:12%;border-radius:0 0 8px 8px}
+.tab button.bh.ini::before{left:12%;border-radius:8px 0 0 8px}
+.tab button.bh.fim::before{right:12%;border-radius:0 8px 8px 0}
+.cartao{border:1px solid var(--linha);background:var(--cartao);border-radius:10px;padding:1rem 1.2rem;font:16px/1.5 system-ui,sans-serif}
+.cartao p{margin:.5rem 0 0}
+.vez{font-weight:700;font-size:1.05rem}
+.res{font-weight:800;font-size:1.3rem;line-height:1.25;margin-top:.3rem}
+.res.v{color:var(--bom)}
+.res.p{color:var(--mau)}
+.linha{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+.certo{display:flex !important;grid-auto-flow:column;align-items:center;gap:.5rem;color:var(--texto) !important;padding:.4rem 0}
+.certo input{width:1.15rem;height:1.15rem;accent-color:var(--destaque)}
+.nota{color:var(--suave);font:14px/1.5 system-ui,sans-serif}
+.erro{color:var(--mau)}
+footer{margin-top:3rem;color:var(--suave);font:14px system-ui,sans-serif}
+@media (max-width:640px){main{padding:1rem .9rem 3rem}.zona{grid-template-columns:minmax(0,1fr);gap:1rem}h1{font-size:1.7rem}}
+</style>
+</head>
+<body>
+<main>
+<div class="lingua" role="group" aria-label="Língua / Language">
+<button type="button" data-l="pt" aria-pressed="true">Português</button>
+<button type="button" data-l="en" aria-pressed="false">English</button>
+</div>
+
+<p><a href="index.html">← <span data-t="voltar"></span></a></p>
+<h1 data-t="titulo"></h1>
+<p data-t="intro"></p>
+
+<div class="opcoes">
+<label><span data-t="linhas"></span><select id="linhas"></select></label>
+<label><span data-t="colunas"></span><select id="colunas"></select></label>
+<label><span data-t="jogas"></span><select id="eu"><option value="V"></option><option value="H"></option><option value="X"></option></select></label>
+<button type="button" class="simples primario" id="novo" data-t="novo"></button>
+<label class="certo"><input type="checkbox" id="marcas" checked><span data-t="marcas"></span></label>
+</div>
+
+<div class="zona">
+<div class="tab" id="tab" role="group"></div>
+<div class="cartao">
+<div id="res" aria-live="polite"></div>
+<div class="linha"><button type="button" class="simples" id="voltaatras" data-t="desfazer"></button></div>
+</div>
+</div>
+
+<h2 data-t="h_marcas"></h2>
+<p data-t="marcas_t"></p>
+<h2 data-t="h_como"></h2>
+<p data-t="como"></p>
+<p class="nota" data-t="aviso"></p>
+<footer>Alexandre Santos &middot; 2026</footer>
+</main>
+<script src="solver_tabuleiro.js"></script>
+<script>
+(function(){
+  var MAXCASAS=49,MAXLADO=7,MINLADO=2;
+  var T={
+    pt:{voltar:"Voltar aos resultados",titulo:"Tabuleiro resolvido",titulo_doc:"Tabuleiro resolvido do Quelhas",
+      intro:"Joga num tabuleiro pequeno contra um adversário que nunca erra. O Vertical começa e joga em colunas; o Horizontal joga em linhas. Cada jogada ocupa 2 ou mais casas livres seguidas, e perde quem faz a última jogada. Para jogar, toca nas duas pontas da barra.",
+      linhas:"Linhas",colunas:"Colunas",jogas:"Jogas com",novo:"Novo jogo",marcas:"Mostrar o resultado das jogadas",desfazer:"Voltar atrás",
+      V:"Vertical",H:"Horizontal",X:"Os dois lados",
+      h_marcas:"O que querem dizer as marcas",
+      marcas_t:"Um ponto verde cheio numa casa quer dizer que há uma jogada ganhadora com uma ponta ali. Um quadrado vermelho vazio quer dizer que todas as jogadas com uma ponta ali perdem. Depois de tocares numa casa, ✓ e ✗ mostram se ganhas ou perdes ao levar a barra até cada uma das outras.",
+      h_como:"Como se sabe",
+      como:"Um programa segue todas as jogadas e respostas até ao fim e diz quem ganha com jogo perfeito. Corre no teu navegador, sem internet depois de a página abrir. Nos tabuleiros maiores, as primeiras marcas podem demorar alguns segundos.",
+      aviso:"São resultados calculados por computador, não demonstrações.",
+      tabuleiro:function(r,c){return "Tabuleiro "+r+"×"+c},
+      vez_tua:function(p){return "É a tua vez ("+p+")"},vez_x:function(p){return "Joga o "+p},
+      vez_ele:"O adversário está a pensar…",
+      calcula:function(a,b){return "A calcular: "+a+" de "+b+" jogadas"},
+      ganhas:"Consegues ganhar",perdes:"Estás a perder",ganha_x:"Quem joga ganha",perde_x:"Quem joga perde",
+      ganhas_t:function(n){return n===1?"Só uma jogada ganha.":n+" jogadas ganham."},
+      perdes_t:"Nenhuma jogada ganha se o adversário não errar.",
+      escondido:"As marcas estão desligadas.",
+      escolhe:function(c){return "Uma ponta em "+c+". Toca na outra ponta."},
+      erro_teu:"Essa jogada deitou fora a vitória. Podes voltar atrás.",
+      jogou:function(b){return "O adversário jogou "+b+"."},
+      fim_ganhas:"Ganhaste!",fim_perdes:"Perdeste",fim_x:function(p){return "Ganha o "+p},
+      fim_t:function(p){return "O "+p+" já não tem jogadas, por isso ganha: foi o outro que fez a última jogada."},
+      casa:function(c){return "Casa "+c},livre:"livre",ocupada:"ocupada",ganha:"ganha",perde:"perde",tem_ganha:"tem jogada ganhadora",so_perde:"só jogadas que perdem",
+      falhou:"O cálculo falhou. Começa um novo jogo."},
+    en:{voltar:"Back to the results",titulo:"Solved board",titulo_doc:"Solved Quelhas board",
+      intro:"Play on a small board against an opponent that never makes a mistake. Vertical starts and plays in columns; Horizontal plays in rows. Each move takes 2 or more consecutive free cells, and whoever makes the last move loses. To move, tap both ends of the bar.",
+      linhas:"Rows",colunas:"Columns",jogas:"You play",novo:"New game",marcas:"Show the result of each move",desfazer:"Undo",
+      V:"Vertical",H:"Horizontal",X:"Both sides",
+      h_marcas:"What the marks mean",
+      marcas_t:"A solid green dot on a cell means there is a winning move with an end there. An empty red square means every move with an end there loses. After you tap a cell, ✓ and ✗ show whether you win or lose by taking the bar to each of the others.",
+      h_como:"How this is known",
+      como:"A program follows every move and reply to the end and tells who wins with perfect play. It runs in your browser, with no internet needed once the page is open. On the larger boards the first marks can take a few seconds.",
+      aviso:"These are computer results, not proofs.",
+      tabuleiro:function(r,c){return r+"×"+c+" board"},
+      vez_tua:function(p){return "Your turn ("+p+")"},vez_x:function(p){return p+" to move"},
+      vez_ele:"The opponent is thinking…",
+      calcula:function(a,b){return "Calculating: "+a+" of "+b+" moves"},
+      ganhas:"You can win",perdes:"You are losing",ganha_x:"The player to move wins",perde_x:"The player to move loses",
+      ganhas_t:function(n){return n===1?"Only one move wins.":n+" moves win."},
+      perdes_t:"No move wins unless the opponent makes a mistake.",
+      escondido:"The marks are off.",
+      escolhe:function(c){return "One end at "+c+". Tap the other end."},
+      erro_teu:"That move threw away the win. You can undo it.",
+      jogou:function(b){return "The opponent played "+b+"."},
+      fim_ganhas:"You won!",fim_perdes:"You lost",fim_x:function(p){return p+" wins"},
+      fim_t:function(p){return p+" has no moves left and so wins: the other player made the last move."},
+      casa:function(c){return "Cell "+c},livre:"free",ocupada:"taken",ganha:"wins",perde:"loses",tem_ganha:"has a winning move",so_perde:"only losing moves",
+      falhou:"The calculation failed. Start a new game."}
+  };
+  var $=function(i){return document.getElementById(i)};
+  var tab=$("tab"),res=$("res"),L="pt",R=5,C=5,eu="V",jogadas=[],ponta=null,foco=0,casas=[];
+  var an=null,pedido=0,tarefa=null,trab=null,solver=null,semWorker=false,ultimaDele=null,erroMeu=false,falhou=false;
+
+  function nomeCasa(i){return String.fromCharCode(65+i%C)+(Math.floor(i/C)+1)}
+  function nomeBarra(a,b){return nomeCasa(a)+"-"+nomeCasa(b)}
+  function outro(p){return p==="V"?"H":"V"}
+  function vez(){return jogadas.length%2?"H":"V"}
+  function ocupadas(js){
+    var t=[],i;for(i=0;i<R*C;i++)t.push(0);
+    js.forEach(function(j){celulas(j).forEach(function(x){t[x]=1})});
+    return t;
+  }
+  function celulas(j){var p=j.p==="V"?C:1,o=[],i;for(i=j.from;i<=j.to;i+=p)o.push(i);return o}
+  function legais(t,p){
+    var o=[],i,k,passo=p==="V"?C:1;
+    for(i=0;i<R*C;i++){
+      if(t[i])continue;
+      for(k=i+passo;k<R*C&&!t[k]&&(p==="V"||Math.floor(k/C)===Math.floor(i/C));k+=passo)o.push({from:i,to:k});
+    }
+    return o;
+  }
+  function parar(){
+    pedido++;
+    if(tarefa){tarefa=null;if(trab){trab.terminate();trab=null}}
+  }
+  function analisar(t,p,cadaUma,fim,erro){
+    var id=++pedido,q={id:id,rows:R,cols:C,taken:t,player:p};
+    tarefa=id;
+    function acabou(f,x){if(tarefa===id){tarefa=null;f(x)}}
+    function local(){
+      semWorker=true;
+      setTimeout(function(){
+        if(tarefa!==id)return;
+        try{
+          if(!solver)solver=SmallSolver.create();
+          var r=solver.analyse({rows:q.rows,cols:q.cols,taken:q.taken,player:q.player});
+          acabou(fim,r);
+        }catch(e){acabou(erro,e)}
+      },30);
+    }
+    if(semWorker||typeof Worker==="undefined"){local();return}
+    try{
+      if(!trab)trab=new Worker("tabuleiro_worker.js");
+      trab.onmessage=function(e){
+        var d=e.data;if(d.id!==tarefa)return;
+        if(d.type==="move")cadaUma(d.move);
+        else if(d.type==="done")acabou(fim,d);
+        else acabou(erro,d);
+      };
+      trab.onerror=function(){trab=null;if(tarefa===id)local()};
+      trab.postMessage(q);
+    }catch(e){trab=null;local()}
+  }
+  function guardar(m){an.mapa[m.from+"-"+m.to]=m.wins;an.feitas++;if(m.wins)an.boas++}
+  function posicao(){
+    parar();ponta=null;falhou=false;
+    var t=ocupadas(jogadas),p=vez(),ls=legais(t,p);
+    an={t:t,p:p,ls:ls,mapa:{},feitas:0,boas:0,fim:!ls.length};
+    if(ls.length){
+      var a=an;
+      analisar(t,p,function(m){guardar(m);if(minha())desenhar()},function(r){
+        a.mapa={};a.feitas=0;a.boas=0;r.moves.forEach(guardar);a.fim=true;
+        if(minha())desenhar();else responder(r.moves);
+      },function(){falhou=true;desenhar()});
+    }
+    desenhar();
+  }
+  function minha(){return eu==="X"||eu===vez()}
+  function responder(ms){
+    var t0=ocupadas(jogadas),p=vez(),boas=ms.filter(function(m){return m.wins}),n=jogadas.length;
+    function joga(m){setTimeout(function(){
+      if(jogadas.length!==n||minha())return;
+      ultimaDele={from:m.from,to:m.to};jogadas.push({p:p,from:m.from,to:m.to});posicao();
+    },350)}
+    if(boas.length){joga(boas[0]);return}
+    var livres=t0.filter(function(x){return !x}).length;
+    if(livres>20){joga(ms.slice().sort(function(a,b){return (a.to-a.from)-(b.to-b.from)})[0]);return}
+    var i=0,melhor=null,menos=1e9;
+    (function passo(){
+      if(i>=ms.length){joga(melhor);return}
+      var m=ms[i++],t=t0.slice();
+      celulas({p:p,from:m.from,to:m.to}).forEach(function(x){t[x]=1});
+      analisar(t,outro(p),function(){},function(r){
+        var k=r.moves.filter(function(x){return x.wins}).length;
+        if(!r.moves.length)k=1e8;
+        else k=k/r.moves.length;
+        if(k<menos){menos=k;melhor=m}
+        passo();
+      },function(){joga(melhor||m)});
+    })();
+  }
+  function alcance(i){
+    var o={},p=an.p;
+    an.ls.forEach(function(m){if(m.from===i)o[m.to]=m.from+"-"+m.to;if(m.to===i)o[m.from]=m.from+"-"+m.to});
+    return o;
+  }
+  function criar(){
+    tab.innerHTML="";casas=[];foco=0;
+    tab.style.gridTemplateColumns="1.5rem repeat("+C+",minmax(0,3.6rem))";
+    var i,s;
+    tab.appendChild(document.createElement("span"));
+    for(i=0;i<C;i++){s=document.createElement("span");s.textContent=String.fromCharCode(65+i);tab.appendChild(s)}
+    for(i=0;i<R*C;i++){
+      if(i%C===0){s=document.createElement("span");s.textContent=i/C+1;tab.appendChild(s)}
+      s=document.createElement("button");s.type="button";s.dataset.i=i;casas.push(s);tab.appendChild(s);
+    }
+  }
+  function desenhar(){
+    var t=T[L],ver=$("marcas").checked&&minha(),i,b,classes=[],textos=[],rot=[];
+    for(i=0;i<R*C;i++){classes[i]="";textos[i]="";rot[i]=t.casa(nomeCasa(i))+", "+(an.t[i]?t.ocupada:t.livre)}
+    jogadas.forEach(function(j){
+      celulas(j).forEach(function(x){classes[x]=(j.p==="V"?"bv":"bh")+(x===j.from?" ini":"")+(x===j.to?" fim":"")});
+    });
+    if(minha()&&!falhou){
+      if(ponta!==null){
+        var al=alcance(ponta);
+        classes[ponta]="ponta";
+        Object.keys(al).forEach(function(k){
+          var w=an.mapa[al[k]];
+          if(ver&&w!==undefined){classes[k]=w?"v":"p";textos[k]=w?"✓":"✗";rot[k]+=", "+(w?t.ganha:t.perde)}
+          else classes[k]="livre";
+        });
+      }else if(ver){
+        var est={};
+        an.ls.forEach(function(m){
+          var w=an.mapa[m.from+"-"+m.to];
+          [m.from,m.to].forEach(function(x){
+            if(w)est[x]="v";
+            else if(est[x]!=="v"){if(w===undefined)est[x]="?";else if(!est[x])est[x]="p"}
+          });
+        });
+        Object.keys(est).forEach(function(x){
+          if(est[x]==="v"){classes[x]="pv";rot[x]+=", "+t.tem_ganha}
+          else if(est[x]==="p"){classes[x]="pp";rot[x]+=", "+t.so_perde}
+        });
+      }
+    }
+    for(i=0;i<R*C;i++){
+      b=casas[i];b.className=classes[i];b.textContent=textos[i];b.tabIndex=i===foco?0:-1;
+      b.setAttribute("aria-label",rot[i]);b.setAttribute("aria-disabled",an.t[i]||!minha()||!an.ls.length?"true":"false");
+    }
+    var h="",p=an.p,rx=eu==="X";
+    if(falhou)h='<div class="res p">'+t.falhou+"</div>";
+    else if(!an.ls.length){
+      h='<div class="res '+(rx||p===eu?"v":"p")+'">'+(rx?t.fim_x(t[p]):p===eu?t.fim_ganhas:t.fim_perdes)+"</div><p>"+t.fim_t(t[p])+"</p>";
+    }else if(!minha()){
+      h='<div class="vez">'+t.vez_ele+"</div>";
+      if(erroMeu&&$("marcas").checked)h+='<p class="erro">'+t.erro_teu+"</p>";
+    }else{
+      h='<div class="vez">'+(rx?t.vez_x(t[p]):t.vez_tua(t[p]))+"</div>";
+      if(ultimaDele&&!rx)h+="<p>"+t.jogou(nomeBarra(ultimaDele.from,ultimaDele.to))+"</p>";
+      if(erroMeu&&ver)h+='<p class="erro">'+t.erro_teu+"</p>";
+      if(!ver)h+='<p class="nota">'+t.escondido+"</p>";
+      else if(an.boas)h+='<div class="res v">'+(rx?t.ganha_x:t.ganhas)+"</div>"+(an.fim?"<p>"+t.ganhas_t(an.boas)+"</p>":"");
+      else if(an.fim)h+='<div class="res p">'+(rx?t.perde_x:t.perdes)+"</div><p>"+t.perdes_t+"</p>";
+      if(ver&&!an.fim)h+='<p class="nota">'+t.calcula(an.feitas,an.ls.length)+"</p>";
+      if(ponta!==null)h+="<p>"+t.escolhe(nomeCasa(ponta))+"</p>";
+    }
+    if(res.innerHTML!==h)res.innerHTML=h;
+    $("voltaatras").disabled=!(eu==="X"?jogadas.length:jogadas.some(function(j){return j.p===eu}));
+  }
+  function tocar(i){
+    foco=i;
+    if(!minha()||an.t[i]||!an.ls.length||falhou)return;
+    if(ponta===i){ponta=null;desenhar();return}
+    if(ponta!==null){
+      var k=alcance(ponta)[i];
+      if(k){
+        var w=an.mapa[k],q=k.split("-");
+        erroMeu=w===false&&an.boas>0;
+        ultimaDele=null;
+        jogadas.push({p:an.p,from:+q[0],to:+q[1]});posicao();return;
+      }
+    }
+    ponta=i;desenhar();
+  }
+  function atras(){
+    if(!jogadas.length)return;
+    if(eu==="X")jogadas.pop();
+    else{
+      if(!jogadas.some(function(j){return j.p===eu}))return;
+      while(jogadas.length&&jogadas[jogadas.length-1].p!==eu)jogadas.pop();
+      jogadas.pop();
+    }
+    var u=jogadas[jogadas.length-1];
+    ultimaDele=u&&eu!=="X"?{from:u.from,to:u.to}:null;erroMeu=false;posicao();
+  }
+  function novo(){
+    R=+$("linhas").value;C=+$("colunas").value;eu=$("eu").value;
+    jogadas=[];ultimaDele=null;erroMeu=false;criar();
+    tab.setAttribute("aria-label",T[L].tabuleiro(R,C));posicao();
+  }
+  function lados(){
+    var a=$("linhas"),b=$("colunas"),i,o;
+    [a,b].forEach(function(s){for(i=MINLADO;i<=MAXLADO;i++){o=document.createElement("option");o.value=o.textContent=i;s.appendChild(o)}s.value=5});
+  }
+  function limitar(mudou,outroLado){while(+mudou.value*+outroLado.value>MAXCASAS)outroLado.value=+outroLado.value-1}
+  function lingua(l,guardarL){
+    L=l==="en"?"en":"pt";
+    if(guardarL){try{localStorage.setItem("quelhas_lingua",L)}catch(e){}}
+    try{var u=new URL(location.href);u.searchParams.set("lang",L);history.replaceState(null,"",u)}catch(e){}
+    var i,els=document.querySelectorAll("[data-t]");
+    for(i=0;i<els.length;i++)els[i].textContent=T[L][els[i].dataset.t];
+    els=$("eu").options;for(i=0;i<els.length;i++)els[i].textContent=T[L][els[i].value];
+    document.documentElement.lang=L;document.title=T[L].titulo_doc;
+    els=document.querySelectorAll(".lingua button");
+    for(i=0;i<els.length;i++)els[i].setAttribute("aria-pressed",els[i].dataset.l===L?"true":"false");
+    document.querySelector('a[href^="index.html"]').setAttribute("href","index.html?lang="+L);
+    tab.setAttribute("aria-label",T[L].tabuleiro(R,C));
+    if(an)desenhar();
+  }
+  tab.addEventListener("click",function(e){var b=e.target.closest("button");if(b)tocar(+b.dataset.i)});
+  tab.addEventListener("keydown",function(e){
+    var d={ArrowUp:-C,ArrowDown:C,ArrowLeft:-1,ArrowRight:1}[e.key];
+    if(e.key==="Escape"&&ponta!==null){ponta=null;desenhar();return}
+    if(!d)return;
+    e.preventDefault();
+    var n=foco+d;
+    if(n<0||n>=R*C||(Math.abs(d)===1&&Math.floor(n/C)!==Math.floor(foco/C)))return;
+    casas[foco].tabIndex=-1;foco=n;casas[n].tabIndex=0;casas[n].focus();
+  });
+  tab.addEventListener("focusin",function(e){var b=e.target.closest("button");if(b)foco=+b.dataset.i});
+  $("novo").addEventListener("click",novo);
+  $("linhas").addEventListener("change",function(){limitar($("linhas"),$("colunas"));novo()});
+  $("colunas").addEventListener("change",function(){limitar($("colunas"),$("linhas"));novo()});
+  $("eu").addEventListener("change",novo);
+  $("marcas").addEventListener("change",desenhar);
+  $("voltaatras").addEventListener("click",atras);
+  document.querySelector(".lingua").addEventListener("click",function(e){var b=e.target.closest("button");if(b)lingua(b.dataset.l,true)});
+  lados();
+  var u=null;
+  try{u=new URL(location.href).searchParams.get("lang")||localStorage.getItem("quelhas_lingua")}catch(e){}
+  lingua(u||(/^pt/i.test(navigator.language||"")?"pt":"en"),false);
+  novo();
+})();
+</script>
+</body>
+</html>
